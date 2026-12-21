@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<base href="https://bainarinoakaunto.github.io/bainariweb/">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>るあ（バイナリ）[公式] | Link</title>
+
+<link rel="icon" type="image/png" href="243101166.png">
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html,
+body{
+    width:100%;
+    min-height:100%;
+}
+
+body{
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Arial,
+        "Noto Sans JP",
+        sans-serif;
+
+    color:white;
+    background:#111;
+}
+
+
+/* =========================
+   HEADER / NAV
+========================= */
+
+header{
+    position:fixed;
+    top:0;
+    right:0;
+    width:100%;
+
+    padding:4px 15px;
+
+    z-index:1000;
+
+    display:flex;
+    justify-content:flex-end;
+    align-items:flex-start;
+}
+
+nav{
+    width:max-content;
+    max-width:calc(100vw - 30px);
+    height:58px;
+
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+
+    background:#006F68;
+
+    padding:0;
+    margin:0;
+
+    border-radius:8px;
+    overflow:hidden;
+
+    box-shadow:0 3px 12px rgba(0,0,0,.20);
+}
+
+nav a{
+    height:58px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:6px;
+
+    padding:0 10px;
+
+    color:white;
+    text-decoration:none;
+
+    font-size:13px;
+    font-weight:bold;
+
+    white-space:nowrap;
+
+    transition:.2s;
+}
+
+nav a:hover{
+    background:rgba(255,255,255,.14);
+}
+
+
+/* =========================
+   ICON
+========================= */
+
+.icon{
+    width:19px;
+    height:19px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+}
+
+.icon svg{
+    width:19px;
+    height:19px;
+
+    fill:none;
+
+    stroke:currentColor;
+
+    stroke-width:1.8;
+
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+
+/* =========================
+   MOBILE MENU BUTTON
+========================= */
+
+.menu-button{
+    display:none;
+
+    position:absolute;
+
+    top:4px;
+    right:15px;
+
+    width:50px;
+    height:50px;
+
+    border:0;
+    border-radius:8px;
+
+    background:#006F68;
+    color:white;
+
+    cursor:pointer;
+
+    align-items:center;
+    justify-content:center;
+
+    flex-direction:column;
+
+    gap:3px;
+
+    box-shadow:0 3px 12px rgba(0,0,0,.20);
+}
+
+.hamburger{
+    width:21px;
+    height:16px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+}
+
+.hamburger span{
+    width:21px;
+    height:2px;
+
+    display:block;
+
+    background:white;
+
+    border-radius:2px;
+
+    transition:.25s;
+}
+
+.menu-text{
+    font-size:8px;
+    line-height:8px;
+    font-weight:bold;
+}
+
+.menu-button.active .hamburger span:nth-child(1){
+    transform:translateY(7px) rotate(45deg);
+}
+
+.menu-button.active .hamburger span:nth-child(2){
+    opacity:0;
+}
+
+.menu-button.active .hamburger span:nth-child(3){
+    transform:translateY(-7px) rotate(-45deg);
+}
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+.mobile-menu{
+    display:none;
+
+    position:absolute;
+
+    top:62px;
+    right:15px;
+
+    width:250px;
+
+    padding:5px;
+
+    background:#006F68;
+
+    border-radius:8px;
+
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+}
+
+.mobile-menu.active{
+    display:block;
+}
+
+.mobile-menu a{
+    width:100%;
+    min-height:47px;
+
+    padding:11px 14px;
+
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+
+    color:white;
+    text-decoration:none;
+
+    font-size:14px;
+    font-weight:bold;
+
+    border-radius:5px;
+}
+
+.mobile-menu a:hover{
+    background:rgba(255,255,255,.14);
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+
+    padding-top:140px;
+    padding-bottom:70px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    isolation:isolate;
+}
+
+
+/* =========================
+   BACKGROUND VIDEO
+========================= */
+
+.bg-video{
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    width:100vw;
+    height:56.25vw;
+
+    min-width:177.78vh;
+    min-height:100vh;
+
+    transform:translate(-50%,-50%);
+
+    border:0;
+
+    pointer-events:none;
+
+    z-index:-2;
+}
+
+
+/* =========================
+   DARK FILTER
+========================= */
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    top:0;
+    left:0;
+
+    background:rgba(0,0,0,.45);
+
+    z-index:-1;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.content{
+    text-align:center;
+
+    padding:0 20px;
+}
+
+.content h1{
+    font-size:80px;
+
+    letter-spacing:10px;
+
+    font-weight:800;
+}
+
+.content p{
+    font-size:22px;
+
+    margin-top:20px;
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+.links{
+    max-width:1100px;
+
+    margin:60px auto 0;
+
+    padding:20px;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+}
+
+
+.link-box{
+    display:block;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:rgba(255,255,255,.15);
+
+    border:1px solid rgba(255,255,255,.3);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    backdrop-filter:blur(10px);
+
+    -webkit-backdrop-filter:blur(10px);
+
+    transition:.3s;
+}
+
+.link-box:hover{
+    transform:translateY(-8px);
+
+    background:rgba(255,255,255,.25);
+}
+
+.link-box h2{
+    font-size:22px;
+
+    line-height:1.5;
+}
+
+.link-box p{
+    margin-top:10px;
+
+    opacity:.85;
+
+    font-size:16px;
+
+    line-height:1.6;
+}
+
+.alpha-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 26px;
+    margin-right: 8px;
+    background: #e53935;
+    color: #ffffff;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+/* =========================
+   NEW
+========================= */
+
+.new{
+    display:inline-block;
+
+    background:red;
+
+    padding:4px 10px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    margin-bottom:10px;
+
+    font-weight:bold;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1100px){
+
+    nav a{
+        padding:0 7px;
+        font-size:11px;
+    }
+
+    .icon,
+    .icon svg{
+        width:17px;
+        height:17px;
+    }
+
+}
+
+
+@media(max-width:900px){
+
+    .links{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    header{
+        padding:4px 8px;
+    }
+
+    nav{
+        display:none;
+    }
+
+    .menu-button{
+        display:flex;
+        right:8px;
+    }
+
+    .mobile-menu{
+        top:62px;
+        right:8px;
+    }
+
+    .hero{
+        padding-top:105px;
+        padding-bottom:50px;
+    }
+
+    .content h1{
+        font-size:45px;
+
+        letter-spacing:6px;
+    }
+
+    .content p{
+        font-size:18px;
+
+        margin-top:15px;
+    }
+
+    .links{
+        grid-template-columns:1fr;
+
+        margin-top:35px;
+
+        padding:15px;
+    }
+
+    .link-box{
+        padding:25px 20px;
+
+        border-radius:16px;
+    }
+
+    .link-box h2{
+        font-size:20px;
+    }
+
+}
+
+
+@media(max-width:400px){
+
+    .content h1{
+        font-size:38px;
+        letter-spacing:4px;
+    }
+
+    .content p{
+        font-size:16px;
+    }
+
+}
+
+
+
+/* =========================
+   ACCESS RECORD NOTICE
+   ========================= */
+.access-consent{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:99999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    padding:14px 20px;
+    background:rgba(0,0,0,.92);
+    color:#fff;
+    box-shadow:0 -3px 15px rgba(0,0,0,.25);
+}
+.access-consent-text{font-size:12px;line-height:1.6;}
+.access-consent button{
+    flex-shrink:0;
+    padding:9px 24px;
+    border:0;
+    border-radius:20px;
+    background:#fff;
+    color:#006F68;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.access-consent button:hover{opacity:.85;}
+@media(max-width:700px){
+    .access-consent{gap:10px;padding:10px 12px;}
+    .access-consent-text{font-size:10px;}
+    .access-consent button{padding:8px 18px;font-size:12px;}
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+
+<!-- =========================
+     PC NAV
+========================= -->
+
+<nav>
+
+
+<a href="https://bainarinoakaunto.github.io/">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M3 11.5L12 4l9 7.5"/>
+<path d="M5 10.5V20h14v-9.5"/>
+<path d="M9 20v-6h6v6"/>
+</svg>
+</span>
+
+Home
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/about.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="8" r="3"/>
+<path d="M5 21c0-3.5 3-6 7-6s7 2.5 7 6"/>
+</svg>
+</span>
+
+About
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/projects.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="4" width="18" height="16" rx="2"/>
+<path d="M8 9l3 3-3 3"/>
+<path d="M13 15h4"/>
+</svg>
+</span>
+
+Projects
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/videos.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="M10 8l6 4-6 4z"/>
+</svg>
+</span>
+
+License
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/news.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M4 5h16v14H4z"/>
+<path d="M7 8h10"/>
+<path d="M7 12h10"/>
+<path d="M7 16h6"/>
+</svg>
+</span>
+
+News
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/documents.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M6 3h9l4 4v14H6z"/>
+<path d="M14 3v5h5"/>
+<path d="M9 13h6"/>
+<path d="M9 17h6"/>
+</svg>
+</span>
+
+Documents
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/link.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.2"/>
+<path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7.1 7.1l1.2-1.2"/>
+</svg>
+</span>
+
+Link
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/status.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M4 19V9"/>
+<path d="M10 19V5"/>
+<path d="M16 19v-7"/>
+<path d="M22 19V3"/>
+</svg>
+</span>
+
+Status
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/qa.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M4 5h16v12H4z"/>
+<path d="M8 9h8"/>
+<path d="M8 13h5"/>
+<path d="M7 17l-2 4 5-4"/>
+</svg>
+</span>
+
+Q&amp;A
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/contact.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="M3 7l9 6 9-6"/>
+</svg>
+</span>
+
+Contact
+
+</a>
+
+
+</nav>
+
+
+<!-- =========================
+     MOBILE BUTTON
+========================= -->
+
+<button
+    class="menu-button"
+    id="menuButton"
+    aria-label="メニュー"
+    aria-expanded="false">
+
+    <span class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </span>
+
+    <span class="menu-text">
+        MENU
+    </span>
+
+</button>
+
+
+<!-- =========================
+     MOBILE MENU
+========================= -->
+
+<div
+    class="mobile-menu"
+    id="mobileMenu">
+
+
+<a href="https://bainarinoakaunto.github.io/">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M3 11.5L12 4l9 7.5"/>
+<path d="M5 10.5V20h14v-9.5"/>
+<path d="M9 20v-6h6v6"/>
+</svg>
+</span>
+
+Home
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/about.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="8" r="3"/>
+<path d="M5 21c0-3.5 3-6 7-6s7 2.5 7 6"/>
+</svg>
+</span>
+
+About
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/projects.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="4" width="18" height="16" rx="2"/>
+<path d="M8 9l3 3-3 3"/>
+<path d="M13 15h4"/>
+</svg>
+</span>
+
+Projects
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/videos.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="M10 8l6 4-6 4z"/>
+</svg>
+</span>
+
+License
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/news.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M4 5h16v14H4z"/>
+<path d="M7 8h10"/>
+<path d="M7 12h10"/>
+<path d="M7 16h6"/>
+</svg>
+</span>
+
+News
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/documents.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M6 3h9l4 4v14H6z"/>
+<path d="M14 3v5h5"/>
+<path d="M9 13h6"/>
+<path d="M9 17h6"/>
+</svg>
+</span>
+
+Documents
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/link.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.2"/>
+<path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7.1 7.1l1.2-1.2"/>
+</svg>
+</span>
+
+Link
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/status.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M4 19V9"/>
+<path d="M10 19V5"/>
+<path d="M16 19v-7"/>
+<path d="M22 19V3"/>
+</svg>
+</span>
+
+Status
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/qa.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M4 5h16v12H4z"/>
+<path d="M8 9h8"/>
+<path d="M8 13h5"/>
+<path d="M7 17l-2 4 5-4"/>
+</svg>
+</span>
+
+Q&amp;A
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/contact.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="M3 7l9 6 9-6"/>
+</svg>
+</span>
+
+Contact
+
+</a>
+
+
+</div>
+
+</header>
+    
+<section class="hero">
+
+
+<!-- =========================
+     BACKGROUND VIDEO
+========================= -->
+
+<iframe
+class="bg-video"
+src="https://www.youtube.com/embed/eGBwwm3FhZ0?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=eGBwwm3FhZ0&amp;controls=1&amp;rel=0&amp;playsinline=0"
+title="YouTube video player"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+referrerpolicy="strict-origin-when-cross-origin"
+allowfullscreen>
+</iframe>
+
+
+
+<!-- =========================
+     TITLE
+========================= -->
+
+<div class="content">
+
+<h1>
+LINK
+</h1>
+
+<p>
+BAINARI関連サイト一覧
+</p>
+
+</div>
+
+
+
+<!-- =========================
+     LINK LIST
+========================= -->
+
+<div class="links">
+
+<a
+    class="link-box"
+    href="https://bainarinoakaunto.github.io/Online-Stk-Simu/"
+    target="_blank"
+    rel="noopener noreferrer"
+>
+    <h2><span class="alpha-badge">α版</span>株シミュレーターLIFEオンライン</h2>
+    <p>オンライン株式取引シミュレーター</p>
+</a>
+<a
+class="link-box"
+href="https://note.com/rua2"
+rel="noopener noreferrer"
+>
+<span class="new">
+NEW
+</span>
+    
+<h2>
+noteアカウント
+</h2>
+
+    
+<a
+class="link-box"
+href="https://bainarinoakaunto.github.io/Science-Teaching-Tools/rika_lab.html"
+rel="noopener noreferrer"
+>
+<span class="new">
+NEW
+</span>
+    
+<h2>
+RikaVerse（理科バース）
+</h2>
+
+<p>
+見る、試す、分析する。科学のすべてを、仮想空間で。
+</p>
+
+<p>
+2026/10/15公開
+</p>
+
+
+<p>
+※この作品は、一部AIを利用して制作されています。
+</p>
+
+</a>
+    
+
+
+<a
+class="link-box"
+href="https://github.com/bainarinoakaunto/List-of-some-prime-numbers/tree/main"
+rel="noopener noreferrer"
+>
+
+<h2>
+素数データベース
+</h2>
+
+<p>
+原則、毎週更新
+</p>
+
+</a>
+    
+
+<a
+class="link-box"
+href="https://bainarinoakaunto.github.io/Makeweb-page/"_blank"
+rel="noopener noreferrer"
+>
+
+<span class="new">
+NEW
+</span>
+
+<h2>
+ブロックコード
+</h2>
+
+<p>
+ホームページなどのコーディングを楽しく学べる
+</p>
+<p>
+2026/7/25公開
+</p>
+
+</a>
+    
+
+<a
+class="link-box"
+href="https://bainarinoakaunto.github.io/Hydration-record/"_blank"
+rel="noopener noreferrer"
+>
+
+<span class="new">
+NEW
+</span>
+
+<h2>
+WaterLog
+</h2>
+
+<p>
+飲んだ水の量を管理できるwebアプリ（お年寄りの方向け）
+</p>
+<p>
+2026/7/02公開
+</p>
+
+</a>
+    
+<a
+class="link-box"
+href="https://bainarinoakaunto.github.io/bainariweb/kikaku"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<span class="new">
+NEW
+</span>
+
+<h2>
+企画募集ページ
+</h2>
+
+<p>
+2026/9/20公開
+</p>
+
+
+</a>
+
+    
+<a
+class="link-box"
+href="https://bainarinoakaunto.github.io/web/LABO.html"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<span class="new">
+リニューアル
+</span>
+
+<h2>
+バイナリテックLABO公式ホームページ
+</h2>
+
+<p>
+2026/9/10公開
+</p>
+
+
+</a>
+
+
+<a
+class="link-box"
+href="https://www.youtube.com/@ruabainari"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<span class="new">
+NEW
+</span>
+
+<h2>
+YouTubeチャンネル
+</h2>
+
+<p>
+2026/9/4公開
+</p>
+
+
+</a>
+
+
+<a
+class="link-box"
+href="https://bainarinoakaunto.github.io/kabusimyureta/"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<span class="new">
+NEW
+</span>
+
+<h2>
+株シュミレーター26.1
+</h2>
+
+<p>
+学習をサポートするWebアプリ
+</p>
+<p>
+2026/7/25公開
+</p>
+
+</a>
+
+
+<a
+class="link-box"
+href="https://bainarinoakaunto.github.io/2681/Digitalstudy.html"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<h2>
+Digital暗記カード
+</h2>
+
+<p>
+学習をサポートするWebアプリ
+</p>
+<p>
+2025/7/25公開
+</p>
+
+</a>
+
+
+<a
+class="link-box"
+href="https://bainarinoakaunto.github.io/2681/passseiseji.html"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<span class="new">
+NEW
+</span>
+
+<h2>
+パスワードランダム生成
+</h2>
+
+<p>
+パスワード作成ツール
+</p>
+<p>
+2025/8/25公開
+</p>
+
+</a>
+
+
+<a
+class="link-box"
+href="https://bainarinoakaunto.github.io/2681/calendar.html"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<span class="new">
+NEW
+</span>
+
+<h2>
+勉強calendar
+</h2>
+
+<p>
+学習管理アプリ
+</p>
+<p>
+2025/8/25公開
+</p>
+
+</a>
+
+
+<a
+class="link-box"
+href="https://ryop.blog.jp"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<h2>
+ryo運営ブログのすべて
+</h2>
+
+<p>
+ブログ一覧
+</p>
+
+</a>
+
+
+<a
+class="link-box"
+href="https://ryo15542.blog.jp"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<h2>
+RYO15542ブログ
+</h2>
+
+<p>
+個人ブログ
+</p>
+<p>
+2025/1/1公開
+</p>
+
+</a>
+
+
+<a
+class="link-box"
+href="https://transceivermaniac.blog.jp"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<h2>
+無線マニアの集まり
+</h2>
+
+<p>
+無線関連サイト
+</p>
+
+</a>
+
+
+<a
+class="link-box"
+href="https://ryo15542web.my.canva.site/t5537"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<h2>
+特定トランシーバーの集まりホームページ
+</h2>
+
+<p>
+専用ホームページ
+</p>
+
+</a>
+
+
+<a
+class="link-box"
+href="https://timaryo15542.liblo.jp"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<h2>
+ryoタイマー
+</h2>
+
+<p>
+タイマーサービス
+</p>
+
+</a>
+
+
+<a
+class="link-box"
+href="https://canva.link/rao79nmoad3v4wi"
+target="_blank"
+rel="noopener noreferrer"
+>
+
+<h2>
+ブログ観覧方法説明特設サイト
+</h2>
+
+<p>
+利用方法説明
+</p>
+
+</a>
+
+<a
+class="link-box"
+href="https://bainarinoakaunto.github.io/bainariweb/day-tool/"
+target="_blank"
+rel="noopener noreferrer"
+>
+<span class="new">NEW</span>
+<h2>DAY TOOL</h2>
+<p>Free everyday tools for everyone.</p>
+<p>English-language online tools</p>
+</a>
+
+
+</div>
+
+</section>
+
+
+<script>
+
+const menuButton =
+document.getElementById("menuButton");
+
+const mobileMenu =
+document.getElementById("mobileMenu");
+
+
+menuButton.addEventListener("click",function(){
+
+    const active =
+        mobileMenu.classList.toggle("active");
+
+    menuButton.classList.toggle(
+        "active",
+        active
+    );
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        active ? "true" : "false"
+    );
+
+});
+
+
+document
+.querySelectorAll(".mobile-menu a")
+.forEach(function(link){
+
+    link.addEventListener("click",function(){
+
+        mobileMenu.classList.remove("active");
+
+        menuButton.classList.remove("active");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    });
+
+});
+
+</script>
+
+
+<!-- ACCESS RECORD NOTICE -->
+<div class="access-consent" id="accessConsent">
+    <div class="access-consent-text">
+        このサイトでは、アクセス日時・ページURL・端末・OS・ブラウザ等のアクセス情報を記録しています。
+    </div>
+    <button type="button" id="accessConsentButton" aria-label="アクセス記録のお知らせを閉じる">OK</button>
+</div>
+
+
+<script>
+/* =========================
+   ACCESS RECORD + NOTICE
+   ========================= */
+(function(){
+    const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSccfR4g1Ytnzr0aLv31R3NkjUWRmaaD6YwQnjNYF0d60Uexmg/formResponse";
+
+    function getDevice(){
+        const w=window.innerWidth;
+        if(w<=700) return "スマートフォン";
+        if(w<=1100) return "タブレット";
+        return "PC";
+    }
+    function getOS(){
+        const ua=navigator.userAgent;
+        if(/Android/i.test(ua)) return "Android";
+        if(/iPhone|iPad|iPod/i.test(ua)) return "iOS / iPadOS";
+        if(/Windows/i.test(ua)) return "Windows";
+        if(/Mac OS X/i.test(ua)) return "macOS";
+        if(/CrOS/i.test(ua)) return "ChromeOS";
+        if(/Linux/i.test(ua)) return "Linux";
+        return "その他 / 不明";
+    }
+    function getBrowser(){
+        const ua=navigator.userAgent;
+        if(/Edg\//i.test(ua)) return "Microsoft Edge";
+        if(/OPR\//i.test(ua)) return "Opera";
+        if(/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) return "Google Chrome";
+        if(/Firefox\//i.test(ua)) return "Firefox";
+        if(/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) return "Safari";
+        return "その他 / 不明";
+    }
+
+    function sendAccessLog(){
+        const now=new Date();
+        const params=new URLSearchParams();
+        params.set("entry.1390942320", now.toLocaleString("ja-JP", {timeZone:"Asia/Tokyo"}));
+        params.set("entry.600562719", location.href);
+        params.set("entry.32786128", document.title);
+        params.set("entry.318452337", getDevice());
+        params.set("entry.1152326462", getOS());
+        params.set("entry.777710718", getBrowser());
+
+        // Hidden iframe + form submit: Google Formsの送信を確実に行う
+        const iframe=document.createElement("iframe");
+        iframe.name="accessLogFrame_"+Date.now();
+        iframe.style.display="none";
+        document.body.appendChild(iframe);
+
+        const form=document.createElement("form");
+        form.method="GET";
+        form.action=FORM_URL;
+        form.target=iframe.name;
+        form.style.display="none";
+
+        params.forEach((value,key)=>{
+            const input=document.createElement("input");
+            input.type="hidden";
+            input.name=key;
+            input.value=value;
+            form.appendChild(input);
+        });
+        document.body.appendChild(form);
+        form.submit();
+    }
+
+    function setupNotice(){
+        const notice=document.getElementById("accessConsent");
+        const button=document.getElementById("accessConsentButton");
+        if(!notice || !button) return;
+        button.addEventListener("click", function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            notice.remove();
+            try{ sessionStorage.setItem("accessNoticeAccepted","1"); }catch(e){}
+        });
+        try{
+            if(sessionStorage.getItem("accessNoticeAccepted")==="1") notice.remove();
+        }catch(e){}
+    }
+
+    function start(){
+        setupNotice();
+        sendAccessLog();
+    }
+    if(document.readyState==="loading"){
+        document.addEventListener("DOMContentLoaded", start, {once:true});
+    }else{
+        start();
+    }
+})();
+</script>
+
+</body>
+
+</html>
