@@ -56,7 +56,7 @@ h2{font-size:19px;margin:0 0 14px}
  <div class="grid" id="stages"><div class="muted">作業項目を読み込んでいます…</div></div>
 </section>
 <section class="panel">
- <div class="panel-head"><h2>サービス別の稼働状況</h2><span class="muted">中央ステータスを30秒ごとに確認</span></div>
+ <div class="panel-head"><h2>サービス別の稼働状況</h2><span class="muted">このサイト専用データを30秒ごとに取得</span></div>
  <div class="service-list" id="services"><div class="muted">サービス情報を取得しています…</div></div>
 </section>
 <div class="note">※ メンテナンス期間中は、一時的に利用できるサービスがあっても、切り替え作業に伴い予告なく停止したり、不具合が発生したりする場合があります。表示内容は取得できた最新情報に基づきます。</div>
@@ -75,10 +75,8 @@ function render(d){
  if(d.period)el('period').textContent='期間：'+d.period;
  var tasks=Array.isArray(d.tasks)?d.tasks:[];
  el('stages').innerHTML=tasks.length?tasks.map(function(t){return '<article class="stage"><div class="stage-title">'+safe(t.title)+'</div>'+badge(t.status)+'<div class="muted" style="margin-top:7px">'+safe(t.detail||'')+'</div></article>'}).join(''):'<div class="muted">作業項目はまだ登録されていません。</div>';
- var done=tasks.filter(function(t){return t.status==='完了'}).length;
- var pct=tasks.length?Math.round(done/tasks.length*100):null;
- el('progressFill').style.width=(pct===null?0:pct)+'%';
- el('progressLabel').textContent=pct===null?'進捗率：未集計':('進捗率：'+pct+'%（項目完了率）');
+ el('progressFill').style.width='0%';
+ el('progressLabel').textContent='全体進捗率：未確定（一部完了の項目を含むため、単純な完了率は表示していません）';
  var services=Array.isArray(d.services)?d.services:[];
  el('services').innerHTML=services.length?services.map(function(s){return '<div class="service"><span class="service-name">'+safe(s.name||s.key||'サービス')+'</span>'+badge(s.status)+'</div>'}).join(''):'<div class="muted">サービス別情報はまだ登録されていません。</div>';
  el('updatedAt').textContent=d.updatedAt||'未設定';
