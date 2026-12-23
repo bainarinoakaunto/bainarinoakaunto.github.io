@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#006f68">
+<title>BAINARI｜メンテナンス進行状況</title>
+<style>
+:root{--green:#006f68;--ink:#17233c;--muted:#68758a;--line:#e1e7ee;--bg:#f5f8f8;--blue:#2785c7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+header{background:var(--green);color:#fff;padding:18px max(20px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;letter-spacing:.08em;font-size:15px}header a{color:#fff;text-decoration:none;font-size:13px}
+main{max-width:1080px;margin:0 auto;padding:42px 22px 70px}
+.eyebrow{font-size:12px;letter-spacing:.16em;font-weight:800;color:var(--green)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.25;margin:8px 0 12px;letter-spacing:.01em}
+.lead{color:var(--muted);margin:0 0 24px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 4px 18px rgba(20,50,60,.04)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h2{font-size:19px;margin:0 0 14px}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:5px 11px;background:#fff4df;color:#986100;font-size:12px;font-weight:800}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.big-status{font-size:24px;font-weight:800;margin:12px 0 4px}
+.muted{color:var(--muted);font-size:13px}
+.progress-track{height:12px;border-radius:99px;background:#e9eff0;overflow:hidden;margin:16px 0 8px}
+.progress-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .3s}
+.progress-caption{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stage,.service{border:1px solid var(--line);border-radius:12px;padding:15px 16px;background:#fff;min-width:0}
+.stage-title{font-weight:750;margin-bottom:5px}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:750;background:#edf1f4;color:#536273}
+.badge.active{background:#fff4df;color:#986100}.badge.done{background:#e2f7ef;color:#16876f}.badge.issue{background:#fde9e9;color:#b83d3d}
+.service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.service{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.service-name{font-size:13px;font-weight:700;min-width:0}
+.note{background:#f2f7f7;border-left:4px solid var(--green);padding:13px 15px;border-radius:8px;color:#435366;font-size:13px}
+.footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12px}
+.error{color:#b83d3d}
+@media(max-width:680px){main{padding:30px 14px 50px}.panel{padding:18px 16px}.grid,.service-list{grid-template-columns:1fr}header{padding:14px 16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">BAINARI SYSTEM STATUS</div><a href="https://bainarinoakaunto.github.io/">公式ホームページへ ↗</a></header>
+<main>
+<div class="eyebrow">MAINTENANCE INFORMATION</div>
+<h1>メンテナンス進行状況</h1>
+<p class="lead">システム切り替え・メンテナンスの状況を随時お知らせします。</p>
+<section class="panel">
+ <div class="panel-head"><h2>全体の状況</h2><span class="pill"><span class="dot"></span>情報を自動更新</span></div>
+ <div class="big-status" id="overallStatus">状況を取得しています…</div>
+ <div id="overallMessage" class="muted">最新の情報を読み込んでいます。</div>
+ <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+ <div class="progress-caption"><span id="progressLabel">進捗率：算出中</span><span id="period">期間：2026年12月23日～12月25日</span></div>
+</section>
+<section class="panel">
+ <h2>作業項目</h2>
+ <div class="grid" id="stages"><div class="muted">作業項目を読み込んでいます…</div></div>
+</section>
+<section class="panel">
+ <div class="panel-head"><h2>サービス別の稼働状況</h2><span class="muted">中央ステータスを30秒ごとに確認</span></div>
+ <div class="service-list" id="services"><div class="muted">サービス情報を取得しています…</div></div>
+</section>
+<div class="note">※ メンテナンス期間中は、一時的に利用できるサービスがあっても、切り替え作業に伴い予告なく停止したり、不具合が発生したりする場合があります。表示内容は取得できた最新情報に基づきます。</div>
+<div class="footer">最終取得：<span id="updatedAt">取得中</span>　／　自動更新：30秒ごと<br>BAINARI</div>
+</main>
+<script>
+(function(){
+'use strict';
+var API='https://script.google.com/macros/s/AKfycbwOJATEtUjlnDH0ufn1ypC4NJwjCtcmFlDanMp5Qwgg2Cc4aY9g8n3Si_oLkUVErP5QaA/exec';
+var DATA='./data.json';
+function el(id){return document.getElementById(id)}
+function safe(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function badge(status){var s=String(status||'状況確認中');var cls=s==='完了'?'done':(s==='作業中'||s==='確認中'?'active':(s==='要対応'?'issue':''));return '<span class="badge '+cls+'">'+safe(s)+'</span>'}
+function renderData(d){
+ if(!d)return;
+ if(d.overall){el('overallStatus').textContent=d.overall.status||'メンテナンス中';el('overallMessage').textContent=d.overall.message||'作業状況を確認しています。'}
+ if(d.period)el('period').textContent='期間：'+d.period;
+ var tasks=Array.isArray(d.tasks)?d.tasks:[];
+ el('stages').innerHTML=tasks.length?tasks.map(function(t){return '<article class="stage"><div class="stage-title">'+safe(t.title)+'</div>'+badge(t.status)+'<div class="muted" style="margin-top:7px">'+safe(t.detail||'')+'</div></article>'}).join(''):'<div class="muted">作業項目はまだ登録されていません。</div>';
+ var done=tasks.filter(function(t){return t.status==='完了'}).length;
+ var pct=tasks.length?Math.round(done/tasks.length*100):null;
+ el('progressFill').style.width=(pct===null?0:pct)+'%';
+ el('progressLabel').textContent=pct===null?'進捗率：未集計':('進捗率：'+pct+'%（項目完了率）');
+ if(d.updatedAt)el('updatedAt').textContent=d.updatedAt;
+}
+function renderServices(data){
+ var list=Array.isArray(data.services)?data.services:[];
+ if(!list.length){el('services').innerHTML='<div class="muted">サービス情報がありません。</div>';return}
+ el('services').innerHTML=list.map(function(s){return '<div class="service"><span class="service-name">'+safe(s.name||s.key||'サービス')+'</span>'+badge(s.status)+'</div>'}).join('');
+}
+async function load(){
+ try{
+  var r=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('data.json '+r.status);renderData(await r.json());
+ }catch(e){el('overallStatus').textContent='進行状況データを取得できません';el('overallMessage').textContent='更新データの読み込みに失敗しました。'}
+ try{
+  var r2=await fetch(API+'?t='+Date.now(),{cache:'no-store'});if(!r2.ok)throw new Error('API '+r2.status);renderServices(await r2.json());
+ }catch(e){el('services').innerHTML='<div class="muted error">稼働状況を取得できません。しばらくしてから再読み込みしてください。</div>'}
+}
+load();setInterval(load,30000);
+})();
+</script>
+</body>
+</html>
