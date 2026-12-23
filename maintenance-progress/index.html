@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#176b63">
-<title>メンテナンス進行状況</title>
+<title>システム切り替え進行状況</title>
 <style>
 :root{--green:#176b63;--ink:#1d2b36;--muted:#687783;--line:#dfe7e8;--bg:#f4f7f7;--blue:#3979a8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
@@ -47,10 +47,10 @@ h2{font-size:18px;margin:0 0 15px}
 </style>
 </head>
 <body>
-<header>SYSTEM MAINTENANCE INFORMATION</header>
+<header>SYSTEM TRANSITION INFORMATION</header>
 <main>
-<div class="eyebrow">PROGRESS TIMELINE</div>
-<h1>メンテナンス進行状況</h1>
+<div class="eyebrow">SYSTEM TRANSITION TIMELINE</div>
+<h1>システム切り替え進行状況</h1>
 <p class="lead">これまでの作業・現在の段階・これからの予定を時系列で掲載しています。</p>
 <section class="panel current">
  <div class="current-label">現在地</div>
@@ -59,7 +59,7 @@ h2{font-size:18px;margin:0 0 15px}
  <div style="margin-top:12px"><span class="pill" id="overallStatus">確認中</span></div>
 </section>
 <section class="panel">
- <h2>作業の時系列（時間別）</h2><p class="detail" style="margin:-8px 0 15px">各時間帯の作業内容と進み具合を掲載します。時刻が記録されていない過去の作業は、時刻を推測せずに表示します。</p>
+ <h2>切り替え作業の時系列（時間別）</h2><p class="detail" style="margin:-8px 0 15px">各時間帯の作業内容と進み具合を掲載します。時刻が記録されていない過去の作業は、時刻を推測せずに表示します。</p>
  <div class="timeline" id="timeline"><div class="detail">読み込み中…</div></div>
 </section>
 <section class="panel">
