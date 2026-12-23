@@ -1,127 +1,107 @@
 {
   "format": "BNTPL-INDEX",
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-23",
+  "aiDisclosure": "このテンプレートはAIを活用して作成したデザイン案です。文字・色・配置などは編集できます。",
   "templates": [
     {
-      "id": "newyear-japanese",
-      "name": "未年・和風",
+      "id": "newyear",
+      "name": "年賀状",
       "icon": "🐑",
-      "file": "newyear-japanese.bntpl"
-    },
-    {
-      "id": "newyear-modern",
-      "name": "未年・モダン",
-      "icon": "🐑",
-      "file": "newyear-modern.bntpl"
-    },
-    {
-      "id": "newyear-gold",
-      "name": "未年・金箔風",
-      "icon": "✨",
-      "file": "newyear-gold.bntpl"
-    },
-    {
-      "id": "newyear-red",
-      "name": "未年・紅白",
-      "icon": "🎍",
-      "file": "newyear-red.bntpl"
-    },
-    {
-      "id": "newyear-blue",
-      "name": "未年・青磁",
-      "icon": "❄️",
-      "file": "newyear-blue.bntpl"
-    },
-    {
-      "id": "newyear-minimal",
-      "name": "未年・シンプル",
-      "icon": "○",
-      "file": "newyear-minimal.bntpl"
-    },
-    {
-      "id": "newyear-landscape",
-      "name": "未年・横型",
-      "icon": "🐑",
-      "file": "newyear-landscape.bntpl"
-    },
-    {
-      "id": "newyear-flower",
-      "name": "未年・花と羊",
-      "icon": "🌸",
-      "file": "newyear-flower.bntpl"
+      "kind": "年賀状",
+      "file": "newyear-100.bntpl",
+      "count": 100,
+      "aiGenerated": true
     },
     {
       "id": "photo-newyear",
       "name": "写真入り年賀状",
       "icon": "📷",
-      "file": "photo-newyear.bntpl"
+      "kind": "年賀状",
+      "file": "photo-newyear-100.bntpl",
+      "count": 100,
+      "aiGenerated": true
     },
     {
-      "id": "photo-landscape",
-      "name": "横型・写真入り",
-      "icon": "📷",
-      "file": "photo-landscape.bntpl"
-    },
-    {
-      "id": "postcard-simple",
-      "name": "通常はがき・シンプル",
+      "id": "postcard",
+      "name": "通常はがき",
       "icon": "✉️",
-      "file": "postcard-simple.bntpl"
+      "kind": "通常はがき",
+      "file": "postcard-100.bntpl",
+      "count": 100,
+      "aiGenerated": true
     },
     {
-      "id": "postcard-business",
-      "name": "通常はがき・ビジネス",
+      "id": "business",
+      "name": "ビジネス・案内状",
       "icon": "▤",
-      "file": "postcard-business.bntpl"
+      "kind": "通常はがき",
+      "file": "business-100.bntpl",
+      "count": 100,
+      "aiGenerated": true
     },
     {
-      "id": "summer-greeting",
+      "id": "summer",
       "name": "暑中見舞い",
       "icon": "🌻",
-      "file": "summer-greeting.bntpl"
+      "kind": "暑中見舞い",
+      "file": "summer-100.bntpl",
+      "count": 100,
+      "aiGenerated": true
     },
     {
-      "id": "winter-greeting",
+      "id": "winter",
       "name": "寒中見舞い",
       "icon": "❄️",
-      "file": "winter-greeting.bntpl"
+      "kind": "寒中見舞い",
+      "file": "winter-100.bntpl",
+      "count": 100,
+      "aiGenerated": true
     },
     {
-      "id": "thank-you",
-      "name": "お礼状・花柄",
+      "id": "thanks",
+      "name": "お礼状",
       "icon": "✿",
-      "file": "thank-you.bntpl"
-    },
-    {
-      "id": "thank-you-formal",
-      "name": "お礼状・かしこまった",
-      "icon": "▧",
-      "file": "thank-you-formal.bntpl"
+      "kind": "お礼状",
+      "file": "thanks-100.bntpl",
+      "count": 100,
+      "aiGenerated": true
     },
     {
       "id": "birthday",
       "name": "誕生日のお祝い",
       "icon": "🎂",
-      "file": "birthday.bntpl"
+      "kind": "通常はがき",
+      "file": "birthday-100.bntpl",
+      "count": 100,
+      "aiGenerated": true
     },
     {
-      "id": "congratulations",
-      "name": "お祝い・華やか",
+      "id": "congrats",
+      "name": "お祝い・記念日",
       "icon": "🎉",
-      "file": "congratulations.bntpl"
+      "kind": "通常はがき",
+      "file": "congrats-100.bntpl",
+      "count": 100,
+      "aiGenerated": true
     },
     {
       "id": "spring",
       "name": "春の便り",
       "icon": "🌷",
-      "file": "spring.bntpl"
+      "kind": "通常はがき",
+      "file": "spring-100.bntpl",
+      "count": 100,
+      "aiGenerated": true
     },
     {
       "id": "autumn",
       "name": "秋の便り",
       "icon": "🍁",
-      "file": "autumn.bntpl"
+      "kind": "通常はがき",
+      "file": "autumn-100.bntpl",
+      "count": 100,
+      "aiGenerated": true
     }
   ]
 }
