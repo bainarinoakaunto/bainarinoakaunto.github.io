@@ -1,0 +1,59 @@
+BAINARI_NENGAJO_TEMPLATE_V1
+{
+  "format": "BNTPL",
+  "version": 1,
+  "id": "newyear-red",
+  "name": "未年・紅白",
+  "kind": "年賀状",
+  "orientation": "portrait",
+  "parts": [
+    {
+      "type": "text",
+      "x": 8,
+      "y": 8,
+      "w": 84,
+      "h": 13,
+      "text": "あけましておめでとう",
+      "size": 27,
+      "color": "#b33b35",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 12,
+      "y": 26,
+      "w": 76,
+      "h": 35,
+      "text": "🐑",
+      "size": 65,
+      "color": "#b33b35",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 66,
+      "w": 80,
+      "h": 15,
+      "text": "謹んで新春のお慶びを申し上げます",
+      "size": 18,
+      "color": "#b33b35",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 85,
+      "w": 80,
+      "h": 9,
+      "text": "令和九年 元旦",
+      "size": 15,
+      "color": "#b33b35",
+      "bg": "transparent",
+      "align": "center"
+    }
+  ]
+}
