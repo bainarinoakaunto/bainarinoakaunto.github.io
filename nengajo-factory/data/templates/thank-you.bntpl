@@ -1,0 +1,47 @@
+BAINARI_NENGAJO_TEMPLATE_V1
+{
+  "format": "BNTPL",
+  "version": 1,
+  "id": "thank-you",
+  "name": "お礼状・花柄",
+  "kind": "お礼状",
+  "orientation": "portrait",
+  "parts": [
+    {
+      "type": "text",
+      "x": 8,
+      "y": 8,
+      "w": 84,
+      "h": 13,
+      "text": "ありがとうございます",
+      "size": 27,
+      "color": "#a35d64",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 12,
+      "y": 26,
+      "w": 76,
+      "h": 35,
+      "text": "✿　❀　✿",
+      "size": 65,
+      "color": "#a35d64",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 66,
+      "w": 80,
+      "h": 15,
+      "text": "心より感謝申し上げます。",
+      "size": 17,
+      "color": "#a35d64",
+      "bg": "transparent",
+      "align": "center"
+    }
+  ]
+}
