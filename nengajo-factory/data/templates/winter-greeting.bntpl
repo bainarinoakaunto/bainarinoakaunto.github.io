@@ -1,0 +1,59 @@
+BAINARI_NENGAJO_TEMPLATE_V1
+{
+  "format": "BNTPL",
+  "version": 1,
+  "id": "winter-greeting",
+  "name": "寒中見舞い",
+  "kind": "寒中見舞い",
+  "orientation": "portrait",
+  "parts": [
+    {
+      "type": "text",
+      "x": 8,
+      "y": 8,
+      "w": 84,
+      "h": 13,
+      "text": "寒中お見舞い申し上げます",
+      "size": 27,
+      "color": "#52718a",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 12,
+      "y": 26,
+      "w": 76,
+      "h": 35,
+      "text": "❄️",
+      "size": 65,
+      "color": "#52718a",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 66,
+      "w": 80,
+      "h": 15,
+      "text": "寒さ厳しき折、いかがお過ごしでしょうか。",
+      "size": 17,
+      "color": "#52718a",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 85,
+      "w": 80,
+      "h": 9,
+      "text": "令和九年 一月",
+      "size": 15,
+      "color": "#52718a",
+      "bg": "transparent",
+      "align": "center"
+    }
+  ]
+}
