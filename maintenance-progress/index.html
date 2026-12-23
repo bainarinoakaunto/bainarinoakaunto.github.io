@@ -65,14 +65,13 @@ h2{font-size:19px;margin:0 0 14px}
 <script>
 (function(){
 'use strict';
-var API='https://script.google.com/macros/s/AKfycbwOJATEtUjlnDH0ufn1ypC4NJwjCtcmFlDanMp5Qwgg2Cc4aY9g8n3Si_oLkUVErP5QaA/exec';
 var DATA='./data.json';
 function el(id){return document.getElementById(id)}
 function safe(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function badge(status){var s=String(status||'状況確認中');var cls=s==='完了'?'done':(s==='作業中'||s==='確認中'?'active':(s==='要対応'?'issue':''));return '<span class="badge '+cls+'">'+safe(s)+'</span>'}
-function renderData(d){
+function badge(status){var s=String(status||'状況確認中');var cls=s==='完了'||s==='稼働中'?'done':(s==='作業中'||s==='確認中'||s==='メンテナンス中'?'active':(s==='要対応'||s==='接続不可'?'issue':''));return '<span class="badge '+cls+'">'+safe(s)+'</span>'}
+function render(d){
  if(!d)return;
- if(d.overall){el('overallStatus').textContent=d.overall.status||'メンテナンス中';el('overallMessage').textContent=d.overall.message||'作業状況を確認しています。'}
+ if(d.overall){el('overallStatus').textContent=d.overall.status||'状況確認中';el('overallMessage').textContent=d.overall.message||''}
  if(d.period)el('period').textContent='期間：'+d.period;
  var tasks=Array.isArray(d.tasks)?d.tasks:[];
  el('stages').innerHTML=tasks.length?tasks.map(function(t){return '<article class="stage"><div class="stage-title">'+safe(t.title)+'</div>'+badge(t.status)+'<div class="muted" style="margin-top:7px">'+safe(t.detail||'')+'</div></article>'}).join(''):'<div class="muted">作業項目はまだ登録されていません。</div>';
@@ -80,20 +79,21 @@ function renderData(d){
  var pct=tasks.length?Math.round(done/tasks.length*100):null;
  el('progressFill').style.width=(pct===null?0:pct)+'%';
  el('progressLabel').textContent=pct===null?'進捗率：未集計':('進捗率：'+pct+'%（項目完了率）');
- if(d.updatedAt)el('updatedAt').textContent=d.updatedAt;
-}
-function renderServices(data){
- var list=Array.isArray(data.services)?data.services:[];
- if(!list.length){el('services').innerHTML='<div class="muted">サービス情報がありません。</div>';return}
- el('services').innerHTML=list.map(function(s){return '<div class="service"><span class="service-name">'+safe(s.name||s.key||'サービス')+'</span>'+badge(s.status)+'</div>'}).join('');
+ var services=Array.isArray(d.services)?d.services:[];
+ el('services').innerHTML=services.length?services.map(function(s){return '<div class="service"><span class="service-name">'+safe(s.name||s.key||'サービス')+'</span>'+badge(s.status)+'</div>'}).join(''):'<div class="muted">サービス別情報はまだ登録されていません。</div>';
+ el('updatedAt').textContent=d.updatedAt||'未設定';
 }
 async function load(){
  try{
-  var r=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('data.json '+r.status);renderData(await r.json());
- }catch(e){el('overallStatus').textContent='進行状況データを取得できません';el('overallMessage').textContent='更新データの読み込みに失敗しました。'}
- try{
-  var r2=await fetch(API+'?t='+Date.now(),{cache:'no-store'});if(!r2.ok)throw new Error('API '+r2.status);renderServices(await r2.json());
- }catch(e){el('services').innerHTML='<div class="muted error">稼働状況を取得できません。しばらくしてから再読み込みしてください。</div>'}
+  var r=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  render(await r.json());
+ }catch(e){
+  el('overallStatus').textContent='進行状況データを取得できません';
+  el('overallMessage').textContent='この専用サイトの data.json を読み込めません。時間をおいて再読み込みしてください。';
+  el('stages').innerHTML='<div class="muted error">データ取得エラー</div>';
+  el('services').innerHTML='<div class="muted error">データ取得エラー</div>';
+ }
 }
 load();setInterval(load,30000);
 })();
