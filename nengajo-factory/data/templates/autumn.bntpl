@@ -1,0 +1,47 @@
+BAINARI_NENGAJO_TEMPLATE_V1
+{
+  "format": "BNTPL",
+  "version": 1,
+  "id": "autumn",
+  "name": "秋の便り",
+  "kind": "通常はがき",
+  "orientation": "portrait",
+  "parts": [
+    {
+      "type": "text",
+      "x": 8,
+      "y": 8,
+      "w": 84,
+      "h": 13,
+      "text": "秋のごあいさつ",
+      "size": 27,
+      "color": "#a45e35",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 12,
+      "y": 26,
+      "w": 76,
+      "h": 35,
+      "text": "🍁",
+      "size": 65,
+      "color": "#a45e35",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 66,
+      "w": 80,
+      "h": 15,
+      "text": "実り多き季節となりますように。",
+      "size": 17,
+      "color": "#a45e35",
+      "bg": "transparent",
+      "align": "center"
+    }
+  ]
+}
