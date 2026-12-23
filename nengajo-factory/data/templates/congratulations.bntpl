@@ -1,0 +1,47 @@
+BAINARI_NENGAJO_TEMPLATE_V1
+{
+  "format": "BNTPL",
+  "version": 1,
+  "id": "congratulations",
+  "name": "お祝い・華やか",
+  "kind": "通常はがき",
+  "orientation": "portrait",
+  "parts": [
+    {
+      "type": "text",
+      "x": 8,
+      "y": 8,
+      "w": 84,
+      "h": 13,
+      "text": "おめでとうございます",
+      "size": 27,
+      "color": "#9a6b24",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 12,
+      "y": 26,
+      "w": 76,
+      "h": 35,
+      "text": "✧　✿　✧",
+      "size": 65,
+      "color": "#9a6b24",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 66,
+      "w": 80,
+      "h": 15,
+      "text": "心よりお祝い申し上げます。",
+      "size": 17,
+      "color": "#9a6b24",
+      "bg": "transparent",
+      "align": "center"
+    }
+  ]
+}
