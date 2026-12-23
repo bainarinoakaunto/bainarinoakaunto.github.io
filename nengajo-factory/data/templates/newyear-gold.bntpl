@@ -1,0 +1,59 @@
+BAINARI_NENGAJO_TEMPLATE_V1
+{
+  "format": "BNTPL",
+  "version": 1,
+  "id": "newyear-gold",
+  "name": "未年・金箔風",
+  "kind": "年賀状",
+  "orientation": "portrait",
+  "parts": [
+    {
+      "type": "text",
+      "x": 8,
+      "y": 8,
+      "w": 84,
+      "h": 13,
+      "text": "迎 春",
+      "size": 27,
+      "color": "#a47724",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 12,
+      "y": 26,
+      "w": 76,
+      "h": 35,
+      "text": "🐑",
+      "size": 65,
+      "color": "#a47724",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 66,
+      "w": 80,
+      "h": 15,
+      "text": "2027　未年",
+      "size": 18,
+      "color": "#a47724",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 85,
+      "w": 80,
+      "h": 9,
+      "text": "本年もよろしくお願いいたします",
+      "size": 15,
+      "color": "#a47724",
+      "bg": "transparent",
+      "align": "center"
+    }
+  ]
+}
