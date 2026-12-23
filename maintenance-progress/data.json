@@ -1,57 +1,62 @@
 {
-  "updatedAt": "初期登録時",
+  "updatedAt": "2026-12-23 22:58（日本時間）",
   "period": "2026年12月23日～12月25日",
   "overall": {
-    "status": "メンテナンス実施中",
-    "message": "全システム・ホームページの切り替え作業を実施しています。作業項目の状況は確認でき次第更新します。"
+    "status": "メンテナンス作業中",
+    "message": "共通のメンテナンス制御ファイルとApps Script側の管理機能は一部整備済みです。ただし、全ページへの反映、Apps Scriptの本番デプロイ、実際の切替・復旧試験は完了していません。"
   },
   "tasks": [
     {
-      "title": "全体のシステム切り替え",
-      "status": "確認中",
-      "detail": "作業状況を確認し、進展に合わせて更新します。"
+      "title": "共通メンテナンス制御ファイル",
+      "status": "一部完了",
+      "detail": "旧形式・新形式のステータス情報、globalMaintenance、サービスID属性に対応する共通ファイル2件をGitHubへ反映済み。"
     },
     {
-      "title": "メンテナンス画面・表示の統一",
-      "status": "確認中",
-      "detail": "各ページへの反映状況を確認しています。"
+      "title": "GitHub Pagesへの適用",
+      "status": "一部完了",
+      "detail": "以前の監視機能はGitHub管理下の72ページに反映済み。ただし、共通制御ファイルを読み込まないページへの追加適用と全ページの最終確認は未完了。"
     },
     {
-      "title": "専用進捗データの管理",
-      "status": "確認中",
-      "detail": "この進捗サイト専用のデータで管理します。既存の稼働状況システムには接続しません。"
+      "title": "Apps Script側の管理機能",
+      "status": "コード実装済み・反映待ち",
+      "detail": "globalMaintenance、開始・終了日時、共通文、メンテナンス画面の追加・編集・複製・削除・選択機能をCode.gsに実装し、構文チェック済み。Apps Scriptへの反映・再デプロイは未完了。"
     },
     {
-      "title": "アクセス記録・動作確認",
-      "status": "確認中",
-      "detail": "更新後の記録と表示を確認しています。"
+      "title": "本番切替・復旧テスト",
+      "status": "未実施",
+      "detail": "中央設定を変更した際のメンテナンス開始・終了・元ページへの復帰を本番環境で確認できていません。"
+    },
+    {
+      "title": "アクセス記録の全ページ確認",
+      "status": "未確認",
+      "detail": "全ページで記録が正常に送信・保存されることの確認は完了していません。"
     }
   ],
   "services": [
     {
-      "key": "official",
-      "name": "BAINARI公式ホームページ",
-      "status": "確認中"
+      "key": "pages",
+      "name": "GitHub Pages（72ページの既存監視機能）",
+      "status": "一部対応済み"
     },
     {
-      "key": "kabu",
-      "name": "株シミュレーター",
-      "status": "確認中"
+      "key": "external",
+      "name": "外部・サーバー系サービス",
+      "status": "未対応"
     },
     {
-      "key": "kabu-online",
-      "name": "株シミュレーターONLINE",
-      "status": "確認中"
+      "key": "apps-script",
+      "name": "Apps Script中央管理",
+      "status": "本番反映待ち"
     },
     {
-      "key": "bid",
-      "name": "B! ID",
-      "status": "確認中"
+      "key": "switch-test",
+      "name": "メンテナンス開始・終了の実動作試験",
+      "status": "未実施"
     },
     {
-      "key": "other",
-      "name": "その他の公開サービス",
-      "status": "確認中"
+      "key": "access-log",
+      "name": "アクセス記録の全ページ確認",
+      "status": "未確認"
     }
   ]
 }
