@@ -1,0 +1,59 @@
+BAINARI_NENGAJO_TEMPLATE_V1
+{
+  "format": "BNTPL",
+  "version": 1,
+  "id": "newyear-flower",
+  "name": "未年・花と羊",
+  "kind": "年賀状",
+  "orientation": "portrait",
+  "parts": [
+    {
+      "type": "text",
+      "x": 8,
+      "y": 8,
+      "w": 84,
+      "h": 13,
+      "text": "謹賀新年",
+      "size": 27,
+      "color": "#ad6572",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 12,
+      "y": 26,
+      "w": 76,
+      "h": 35,
+      "text": "🌸　🐑　🌸",
+      "size": 65,
+      "color": "#ad6572",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 66,
+      "w": 80,
+      "h": 15,
+      "text": "笑顔あふれる一年になりますように",
+      "size": 18,
+      "color": "#ad6572",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 85,
+      "w": 80,
+      "h": 9,
+      "text": "2027",
+      "size": 15,
+      "color": "#ad6572",
+      "bg": "transparent",
+      "align": "center"
+    }
+  ]
+}
