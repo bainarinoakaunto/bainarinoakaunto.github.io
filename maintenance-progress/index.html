@@ -29,7 +29,7 @@ h2{font-size:18px;margin:0 0 15px}
 .event.current:before{background:var(--green);box-shadow:0 0 0 3px #d9eeea}
 .event.planned:before{background:#fff;border:2px solid var(--blue);box-shadow:0 0 0 1px var(--blue)}
 .event-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
-.date{font-size:13px;font-weight:850}
+.date{font-size:13px;font-weight:850}.time{font-size:12px;font-weight:850;color:var(--green);font-variant-numeric:tabular-nums;background:#edf6f4;border-radius:6px;padding:2px 7px}.event.planned .time{color:#316c99;background:#eaf2f9}.event p{white-space:pre-line}
 .tag{font-size:10px;font-weight:800;border-radius:99px;padding:3px 8px;background:#edf1f3;color:#586772}
 .partial .tag{background:#fff3dc;color:#946100}.current .tag{background:#e4f3f0;color:var(--green)}.planned .tag{background:#eaf2f9;color:#316c99}
 .event h3{font-size:16px;margin:0 0 4px}.event p{font-size:13px;color:#5f6f78;margin:0}
@@ -59,7 +59,7 @@ h2{font-size:18px;margin:0 0 15px}
  <div style="margin-top:12px"><span class="pill" id="overallStatus">確認中</span></div>
 </section>
 <section class="panel">
- <h2>作業の時系列</h2>
+ <h2>作業の時系列（時間別）</h2><p class="detail" style="margin:-8px 0 15px">各時間帯の作業内容と進み具合を掲載します。時刻が記録されていない過去の作業は、時刻を推測せずに表示します。</p>
  <div class="timeline" id="timeline"><div class="detail">読み込み中…</div></div>
 </section>
 <section class="panel">
@@ -85,7 +85,7 @@ function render(d){
  el('overallMessage').textContent=d.overall&&d.overall.message||'';
  el('overallStatus').textContent=d.overall&&d.overall.status||'状況確認中';
  var timeline=Array.isArray(d.timeline)?d.timeline:[];
- el('timeline').innerHTML=timeline.map(function(t){return '<article class="event '+safe(t.status)+'"><div class="event-top"><span class="date">'+safe(t.date)+'</span><span class="tag">'+safe(t.label)+'</span></div><h3>'+safe(t.title)+'</h3><p>'+safe(t.detail)+'</p></article>'}).join('')||'<div class="detail">予定はまだ登録されていません。</div>';
+ el('timeline').innerHTML=timeline.map(function(t){return '<article class="event '+safe(t.status)+'"><div class="event-top"><span class="date">'+safe(t.date)+'</span>'+(t.time?'<span class="time">'+safe(t.time)+'</span>':'')+'<span class="tag">'+safe(t.label)+'</span></div><h3>'+safe(t.title)+'</h3><p>'+safe(t.detail)+'</p></article>'}).join('')||'<div class="detail">予定はまだ登録されていません。</div>';
  var tasks=Array.isArray(d.tasks)?d.tasks:[];
  el('stages').innerHTML=tasks.map(function(t){return '<article class="stage"><div class="stage-title">'+safe(t.title)+'</div>'+badge(t.status)+'<div class="detail">'+safe(t.detail)+'</div></article>'}).join('');
  var services=Array.isArray(d.services)?d.services:[];
