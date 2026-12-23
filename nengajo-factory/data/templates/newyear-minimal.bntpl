@@ -1,0 +1,47 @@
+BAINARI_NENGAJO_TEMPLATE_V1
+{
+  "format": "BNTPL",
+  "version": 1,
+  "id": "newyear-minimal",
+  "name": "未年・シンプル",
+  "kind": "年賀状",
+  "orientation": "portrait",
+  "parts": [
+    {
+      "type": "text",
+      "x": 8,
+      "y": 8,
+      "w": 84,
+      "h": 13,
+      "text": "2027",
+      "size": 27,
+      "color": "#333333",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 12,
+      "y": 26,
+      "w": 76,
+      "h": 35,
+      "text": "未",
+      "size": 65,
+      "color": "#333333",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 66,
+      "w": 80,
+      "h": 15,
+      "text": "Happy New Year",
+      "size": 18,
+      "color": "#333333",
+      "bg": "transparent",
+      "align": "center"
+    }
+  ]
+}
