@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 23:00（初期公開）",
+  "updatedAt": "2026-12-23 23:xx（初期登録・時刻要更新）",
   "period": "2026年12月23日～12月25日",
   "overall": {
     "status": "メンテナンス実施中",
@@ -25,6 +25,33 @@
       "title": "アクセス記録・動作確認",
       "status": "確認中",
       "detail": "更新後の記録と表示を確認しています。"
+    }
+  ],
+  "services": [
+    {
+      "key": "official",
+      "name": "BAINARI公式ホームページ",
+      "status": "確認中"
+    },
+    {
+      "key": "kabu",
+      "name": "株シミュレーター",
+      "status": "確認中"
+    },
+    {
+      "key": "kabu-online",
+      "name": "株シミュレーターONLINE",
+      "status": "確認中"
+    },
+    {
+      "key": "bid",
+      "name": "B! ID",
+      "status": "確認中"
+    },
+    {
+      "key": "other",
+      "name": "その他の公開サービス",
+      "status": "確認中"
     }
   ]
 }
