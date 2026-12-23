@@ -1,0 +1,47 @@
+BAINARI_NENGAJO_TEMPLATE_V1
+{
+  "format": "BNTPL",
+  "version": 1,
+  "id": "photo-landscape",
+  "name": "横型・写真入り",
+  "kind": "年賀状",
+  "orientation": "landscape",
+  "parts": [
+    {
+      "type": "text",
+      "x": 8,
+      "y": 8,
+      "w": 84,
+      "h": 13,
+      "text": "HAPPY NEW YEAR",
+      "size": 26,
+      "color": "#315c48",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "image",
+      "x": 12,
+      "y": 26,
+      "w": 76,
+      "h": 35,
+      "text": "写真を追加してください",
+      "size": 18,
+      "color": "#315c48",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 66,
+      "w": 80,
+      "h": 15,
+      "text": "2027",
+      "size": 18,
+      "color": "#315c48",
+      "bg": "transparent",
+      "align": "center"
+    }
+  ]
+}
