@@ -29,7 +29,7 @@ h2{font-size:18px;margin:0 0 15px}
 .event.current:before{background:var(--green);box-shadow:0 0 0 3px #d9eeea}
 .event.planned:before{background:#fff;border:2px solid var(--blue);box-shadow:0 0 0 1px var(--blue)}
 .event-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
-.date{font-size:13px;font-weight:850}.time{font-size:12px;font-weight:850;color:var(--green);font-variant-numeric:tabular-nums;background:#edf6f4;border-radius:6px;padding:2px 7px}.event.planned .time{color:#316c99;background:#eaf2f9}.event p{white-space:pre-line}
+.date{font-size:13px;font-weight:850}.time{font-size:12px;font-weight:850;color:var(--green);font-variant-numeric:tabular-nums;background:#edf6f4;border-radius:6px;padding:2px 7px}.event.planned .time{color:#316c99;background:#eaf2f9}.event.delayed:before{background:#c74646;box-shadow:0 0 0 3px #f8dddd}.event.delayed .tag{background:#fce8e8;color:#ad3030}.delay-tag{display:inline-block;font-size:10px;font-weight:900;border-radius:99px;padding:3px 8px;background:#fce8e8;color:#ad3030}.event p{white-space:pre-line}
 .tag{font-size:10px;font-weight:800;border-radius:99px;padding:3px 8px;background:#edf1f3;color:#586772}
 .partial .tag{background:#fff3dc;color:#946100}.current .tag{background:#e4f3f0;color:var(--green)}.planned .tag{background:#eaf2f9;color:#316c99}
 .event h3{font-size:16px;margin:0 0 4px}.event p{font-size:13px;color:#5f6f78;margin:0}
@@ -85,7 +85,21 @@ function render(d){
  el('overallMessage').textContent=d.overall&&d.overall.message||'';
  el('overallStatus').textContent=d.overall&&d.overall.status||'状況確認中';
  var timeline=Array.isArray(d.timeline)?d.timeline:[];
- el('timeline').innerHTML=timeline.map(function(t){return '<article class="event '+safe(t.status)+'"><div class="event-top"><span class="date">'+safe(t.date)+'</span>'+(t.time?'<span class="time">'+safe(t.time)+'</span>':'')+'<span class="tag">'+safe(t.label)+'</span></div><h3>'+safe(t.title)+'</h3><p>'+safe(t.detail)+'</p></article>'}).join('')||'<div class="detail">予定はまだ登録されていません。</div>';
+ function isOverdue(t){
+  if(t.status!=='planned'||!t.date||!t.time)return false;
+  if(t.delayStatus==='delayed')return true;
+  if(t.delayStatus==='on-time'||t.delayStatus==='completed')return false;
+  var dm=String(t.date).match(/(\\d{1,2})月(\\d{1,2})日/);
+  var tm=String(t.time).match(/(\\d{1,2}):(\\d{2})～(\\d{1,2}):(\\d{2})/);
+  if(!dm||!tm)return false;
+  var now=new Date(),year=now.getFullYear();
+  var end=new Date(year,Number(dm[1])-1,Number(dm[2]),Number(tm[3]),Number(tm[4]),0,0);
+  return now.getTime()>end.getTime();
+}
+el('timeline').innerHTML=timeline.map(function(t){
+  var late=isOverdue(t);
+  return '<article class="event '+safe(t.status)+(late?' delayed':'')+'"><div class="event-top"><span class="date">'+safe(t.date)+'</span>'+(t.time?'<span class="time">'+safe(t.time)+'</span>':'')+'<span class="tag">'+safe(t.label)+'</span>'+(late?'<span class="delay-tag">遅延・進捗確認が必要</span>':'')+'</div><h3>'+safe(t.title)+'</h3><p>'+safe(t.detail)+'</p></article>';
+}).join('')||'<div class="detail">予定はまだ登録されていません。</div>';
  var tasks=Array.isArray(d.tasks)?d.tasks:[];
  el('stages').innerHTML=tasks.map(function(t){return '<article class="stage"><div class="stage-title">'+safe(t.title)+'</div>'+badge(t.status)+'<div class="detail">'+safe(t.detail)+'</div></article>'}).join('');
  var services=Array.isArray(d.services)?d.services:[];
