@@ -1,0 +1,59 @@
+BAINARI_NENGAJO_TEMPLATE_V1
+{
+  "format": "BNTPL",
+  "version": 1,
+  "id": "summer-greeting",
+  "name": "暑中見舞い",
+  "kind": "暑中見舞い",
+  "orientation": "portrait",
+  "parts": [
+    {
+      "type": "text",
+      "x": 8,
+      "y": 8,
+      "w": 84,
+      "h": 13,
+      "text": "暑中お見舞い申し上げます",
+      "size": 27,
+      "color": "#c17a22",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 12,
+      "y": 26,
+      "w": 76,
+      "h": 35,
+      "text": "🌻",
+      "size": 65,
+      "color": "#c17a22",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 66,
+      "w": 80,
+      "h": 15,
+      "text": "暑さ厳しき折、どうぞご自愛ください。",
+      "size": 17,
+      "color": "#c17a22",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 85,
+      "w": 80,
+      "h": 9,
+      "text": "令和九年 盛夏",
+      "size": 15,
+      "color": "#c17a22",
+      "bg": "transparent",
+      "align": "center"
+    }
+  ]
+}
