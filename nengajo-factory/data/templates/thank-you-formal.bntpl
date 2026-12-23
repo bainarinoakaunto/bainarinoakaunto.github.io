@@ -1,0 +1,47 @@
+BAINARI_NENGAJO_TEMPLATE_V1
+{
+  "format": "BNTPL",
+  "version": 1,
+  "id": "thank-you-formal",
+  "name": "お礼状・かしこまった",
+  "kind": "お礼状",
+  "orientation": "portrait",
+  "parts": [
+    {
+      "type": "text",
+      "x": 8,
+      "y": 8,
+      "w": 84,
+      "h": 13,
+      "text": "御礼",
+      "size": 27,
+      "color": "#8a6b45",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 66,
+      "w": 80,
+      "h": 15,
+      "text": "このたびは誠にありがとうございました。",
+      "size": 17,
+      "color": "#8a6b45",
+      "bg": "transparent",
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "x": 10,
+      "y": 85,
+      "w": 80,
+      "h": 9,
+      "text": "今後ともよろしくお願い申し上げます。",
+      "size": 15,
+      "color": "#8a6b45",
+      "bg": "transparent",
+      "align": "center"
+    }
+  ]
+}
