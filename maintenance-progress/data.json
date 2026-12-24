@@ -176,5 +176,11 @@
   "scheduleStatus": {
     "label": "予定より遅れ・最終確認中",
     "detail": "09:00〜10:00に遅れが発生しました。各ページへの反映後、現在は適用内容の最終確認を行っています。確認が完了した項目のみ完了として案内します。"
+  },
+  "applicationCheck": {
+    "confirmedPageCount": null,
+    "totalPageCount": null,
+    "label": "確認中・集計中",
+    "note": "各ページへの適用確認が完了したものから件数に反映します。"
   }
 }
