@@ -92,6 +92,8 @@ async function load(){
  catch(e){el('statusLabel').textContent='情報を取得できません';el('statusTitle').textContent='最新状況を読み込めません';el('publicMessage').textContent='時間をおいて、もう一度ご確認ください。';}
 }
 load();
+function updateCurrentTime(){el('currentTime').textContent=new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'});}
+updateCurrentTime();window.setInterval(updateCurrentTime,1000);
 })();
 </script>
 </body>
