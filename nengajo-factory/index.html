@@ -33,4 +33,5 @@ async function publish(){letter.title=$('ltitle').value;letter.body=$('body').va
 $('publish').onclick=async()=>{try{let u=await publish();try{await navigator.clipboard.writeText(u);status('Web版URLを発行してコピーしました。')}catch(e){prompt('URLをコピーしてください',u)}}catch(e){status('URL発行に失敗しました：'+e.message)}};$('copy').onclick=async()=>{if(!lastUrl)await publish();try{await navigator.clipboard.writeText(lastUrl);status('URLをコピーしました')}catch(e){prompt('URLをコピーしてください',lastUrl)}};
 async function restore(){if(!location.hash)return;try{let o=await unpack(location.hash.slice(1));if(o.app!=='nengajo-factory')throw Error('invalid');parts=o.parts||[];mode=o.mode||'design';address=o.address||{};Object.assign(letter,o.letter||{});$('orientation').value=o.orientation||'portrait';$('kind').value=o.kind||'年賀状';$('zip').value=address.zip||'';$('addr').value=address.addr||'';$('to').value=address.to||'';$('from').value=address.from||'';$('ltitle').value=letter.title||'';$('body').value=letter.body||'';$('theme').value=letter.theme||'cream';lastUrl=location.href;if(mode==='letter')showLetter();else render();status('URLからデザインを復元しました')}catch(e){status('URLデータを読み込めませんでした')}}restore();if(!location.hash)template('sheep');
 })();
-</script></body></html>
+</script><script src="https://bainarinoakaunto.github.io/cookie-consent.js?v=20261225-2" defer data-site-cookie-consent></script>
+</body></html>
