@@ -4,74 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#176b63">
-<title>システム切り替え進行状況</title>
+<title>システム切り替えのお知らせ</title>
 <style>
-:root{--green:#176b63;--ink:#1d2b36;--muted:#687783;--line:#dfe7e8;--bg:#f4f7f7;--blue:#3979a8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
-header{background:var(--green);color:white;padding:17px max(20px,calc((100% - 1000px)/2));font-size:14px;font-weight:800;letter-spacing:.1em}
-main{max-width:1000px;margin:0 auto;padding:36px 20px 64px}
-.eyebrow{font-size:11px;letter-spacing:.17em;color:var(--green);font-weight:800}
-h1{font-size:clamp(27px,4.5vw,39px);line-height:1.3;margin:7px 0 8px}
-.lead{color:var(--muted);margin:0 0 24px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px 24px;margin:17px 0;box-shadow:0 3px 14px rgba(25,55,60,.035)}
-h2{font-size:18px;margin:0 0 15px}
-.current{border:2px solid var(--green);background:#f7fbfa}
-.current-label{font-size:11px;color:var(--green);font-weight:900;letter-spacing:.1em}
-.current-title{font-size:22px;font-weight:850;margin:5px 0}
-.current p{margin:0;color:#52636c;font-size:14px}
-.pill{display:inline-block;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800;background:#e8f4f2;color:var(--green)}
-.timeline{position:relative;margin:8px 0 0 8px;padding-left:28px}
-.timeline:before{content:"";position:absolute;left:7px;top:8px;bottom:10px;width:2px;background:#dce7e6}
-.event{position:relative;padding:0 0 25px}
-.event:last-child{padding-bottom:0}
-.event:before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:#aab8bd;border:3px solid white;box-shadow:0 0 0 1px #aab8bd}
-.event.partial:before{background:#d39b36;box-shadow:0 0 0 1px #d39b36}
-.event.current:before{background:var(--green);box-shadow:0 0 0 3px #d9eeea}
-.event.planned:before{background:#fff;border:2px solid var(--blue);box-shadow:0 0 0 1px var(--blue)}
-.event-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
-.date{font-size:13px;font-weight:850}.time{font-size:12px;font-weight:850;color:var(--green);font-variant-numeric:tabular-nums;background:#edf6f4;border-radius:6px;padding:2px 7px}.event.planned .time{color:#316c99;background:#eaf2f9}.event.delayed:before{background:#c74646;box-shadow:0 0 0 3px #f8dddd}.event.delayed .tag{background:#fce8e8;color:#ad3030}.delay-tag{display:inline-block;font-size:10px;font-weight:900;border-radius:99px;padding:3px 8px;background:#fce8e8;color:#ad3030}.event p{white-space:pre-line}
-.tag{font-size:10px;font-weight:800;border-radius:99px;padding:3px 8px;background:#edf1f3;color:#586772}
-.partial .tag{background:#fff3dc;color:#946100}.current .tag{background:#e4f3f0;color:var(--green)}.planned .tag{background:#eaf2f9;color:#316c99}
-.event h3{font-size:16px;margin:0 0 4px}.event p{font-size:13px;color:#5f6f78;margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.stage,.service{border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0;background:white}
-.stage-title{font-size:14px;font-weight:800;margin-bottom:5px}
-.badge{display:inline-block;border-radius:99px;padding:3px 9px;font-size:10px;font-weight:800;background:#edf1f3;color:#586772}
-.badge.active{background:#fff3dc;color:#946100}.badge.done{background:#e3f4ed;color:#197b61}.badge.issue{background:#fce9e9;color:#ad4141}
-.detail{font-size:12px;color:var(--muted);margin-top:7px}
-.service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.service{display:flex;align-items:center;justify-content:space-between;gap:8px}.service-name{font-size:12px;font-weight:750}
+:root{--green:#176b63;--ink:#1d2b36;--muted:#687783;--line:#dfe7e8;--bg:#f4f7f7;--red:#b63838;--amber:#946100}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.75}
+header{background:var(--green);color:#fff;padding:16px max(20px,calc((100% - 820px)/2));font-size:13px;font-weight:800;letter-spacing:.08em}
+main{max-width:820px;margin:0 auto;padding:34px 18px 56px}
+.eyebrow{font-size:11px;letter-spacing:.15em;color:var(--green);font-weight:850}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.35;margin:8px 0}
+.lead{color:var(--muted);margin:0 0 22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 3px 14px rgba(25,55,60,.035)}
+.status{border:2px solid #e4b5b5;background:#fffafa}
+.status-label{display:inline-block;background:#fce8e8;color:var(--red);font-size:12px;font-weight:900;padding:5px 11px;border-radius:99px}
+.status h2{font-size:22px;margin:12px 0 7px}
+.status p{margin:0;color:#52616a}
+h2{font-size:18px;margin:0 0 12px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info-card{background:#f7f9f9;border:1px solid var(--line);border-radius:10px;padding:15px}
+.info-title{font-size:12px;color:var(--muted);font-weight:800;margin-bottom:5px}
+.info-text{font-size:14px;font-weight:650}
+.timeline{position:relative;padding-left:25px;margin:7px 0 0 7px}
+.timeline:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:#dce7e6}
+.item{position:relative;padding:0 0 22px}
+.item:last-child{padding-bottom:0}
+.item:before{content:"";position:absolute;left:-24px;top:7px;width:10px;height:10px;border-radius:50%;background:#aab8bd;border:2px solid #fff;box-shadow:0 0 0 1px #aab8bd}
+.item.done:before{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+.item.current:before{background:var(--red);box-shadow:0 0 0 3px #f8dddd}
+.item.future:before{background:#fff;box-shadow:0 0 0 1px #aab8bd}
+.item-head{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:800}
+.item h3{font-size:15px;margin:4px 0}
+.item p{font-size:13px;color:#5f6f78;margin:0}
 .note{font-size:12px;color:#586872;background:#f0f5f5;border-left:3px solid var(--green);border-radius:7px;padding:12px 14px}
-.footer{text-align:center;color:#849198;font-size:11px;margin-top:24px}
-@media(max-width:650px){main{padding:27px 13px 45px}.panel{padding:18px 15px}.grid,.service-list{grid-template-columns:1fr}.current-title{font-size:19px}}
+.footer{text-align:center;color:#849198;font-size:11px;margin-top:22px}
+@media(max-width:600px){main{padding:25px 13px 42px}.panel{padding:18px 15px}.info{grid-template-columns:1fr}.status h2{font-size:19px}}
 </style>
 </head>
 <body>
 <header>SYSTEM TRANSITION INFORMATION</header>
 <main>
-<div class="eyebrow">SYSTEM TRANSITION TIMELINE</div>
-<h1>システム切り替え進行状況</h1>
-<p class="lead">これまでの作業・現在の段階・これからの予定を時系列で掲載しています。</p>
-<section class="panel current">
- <div class="current-label">現在地</div>
- <div class="current-title" id="currentStage">状況を読み込んでいます…</div>
- <p id="overallMessage">最新情報を取得しています。</p>
- <div style="margin-top:12px"><span class="pill" id="overallStatus">確認中</span></div>
+<div class="eyebrow">SERVICE INFORMATION</div>
+<h1>システム切り替えのお知らせ</h1>
+<p class="lead">現在の状況と、サービスのご利用に関するお知らせを掲載しています。</p>
+<section class="panel status" aria-live="polite">
+ <span class="status-label" id="statusLabel">状況を確認しています</span>
+ <h2 id="statusTitle">最新情報を取得しています</h2>
+ <p id="publicMessage">しばらくお待ちください。</p>
 </section>
 <section class="panel">
- <h2>切り替え作業の時系列（時間別）</h2><p class="detail" style="margin:-8px 0 15px">各時間帯の作業内容と進み具合を掲載します。時刻が記録されていない過去の作業は、時刻を推測せずに表示します。</p>
- <div class="timeline" id="timeline"><div class="detail">読み込み中…</div></div>
+ <h2>ご利用について</h2>
+ <div class="info">
+  <div class="info-card"><div class="info-title">現在の状況</div><div class="info-text" id="impact">情報を取得しています。</div></div>
+  <div class="info-card"><div class="info-title">今後について</div><div class="info-text" id="nextInfo">情報を取得しています。</div></div>
+ </div>
 </section>
 <section class="panel">
- <h2>作業項目ごとの状況</h2>
- <div class="grid" id="stages"></div>
+ <h2>これまでの経過と今後の予定</h2>
+ <div class="timeline" id="timeline"><div class="item"><p>情報を取得しています。</p></div></div>
 </section>
-<section class="panel">
- <h2>サービス別の対応状況</h2>
- <div class="service-list" id="services"></div>
-</section>
-<div class="note" id="scheduleNote">予定は進行状況に応じて更新します。</div>
-<div class="footer">最終更新：<span id="updatedAt">取得中</span>　／　30秒ごとに最新データを確認</div>
+<div class="note" id="note">最新情報を確認でき次第、このページを更新します。</div>
+<div class="footer">最終更新：<span id="updatedAt">取得中</span>　／　30秒ごとに最新情報を確認</div>
 </main>
 <script>
 (function(){
@@ -79,35 +71,24 @@ h2{font-size:18px;margin:0 0 15px}
 var DATA='./data.json';
 function el(id){return document.getElementById(id)}
 function safe(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function badge(s){s=String(s||'状況確認中');var cls=/完了|対応済み/.test(s)?'done':/一部|反映待ち|作業中|予定/.test(s)?'active':/未実施|未対応|未確認|接続不可/.test(s)?'issue':'';return '<span class="badge '+cls+'">'+safe(s)+'</span>'}
 function render(d){
- el('currentStage').textContent=d.currentStage||'現在の段階を確認中';
- el('overallMessage').textContent=d.overall&&d.overall.message||'';
- el('overallStatus').textContent=d.overall&&d.overall.status||'状況確認中';
- var timeline=Array.isArray(d.timeline)?d.timeline:[];
- function isOverdue(t){
-  if(t.status!=='planned'||!t.date||!t.time)return false;
-  if(t.delayStatus==='delayed')return true;
-  if(t.delayStatus==='on-time'||t.delayStatus==='completed')return false;
-  var dm=String(t.date).match(/(\\d{1,2})月(\\d{1,2})日/);
-  var tm=String(t.time).match(/(\\d{1,2}):(\\d{2})～(\\d{1,2}):(\\d{2})/);
-  if(!dm||!tm)return false;
-  var now=new Date(),year=now.getFullYear();
-  var end=new Date(year,Number(dm[1])-1,Number(dm[2]),Number(tm[3]),Number(tm[4]),0,0);
-  return now.getTime()>end.getTime();
-}
-el('timeline').innerHTML=timeline.map(function(t){
-  var late=isOverdue(t);
-  return '<article class="event '+safe(t.status)+(late?' delayed':'')+'"><div class="event-top"><span class="date">'+safe(t.date)+'</span>'+(t.time?'<span class="time">'+safe(t.time)+'</span>':'')+'<span class="tag">'+safe(t.label)+'</span>'+(late?'<span class="delay-tag">遅延・進捗確認が必要</span>':'')+'</div><h3>'+safe(t.title)+'</h3><p>'+safe(t.detail)+'</p></article>';
-}).join('')||'<div class="detail">予定はまだ登録されていません。</div>';
- var tasks=Array.isArray(d.tasks)?d.tasks:[];
- el('stages').innerHTML=tasks.map(function(t){return '<article class="stage"><div class="stage-title">'+safe(t.title)+'</div>'+badge(t.status)+'<div class="detail">'+safe(t.detail)+'</div></article>'}).join('');
- var services=Array.isArray(d.services)?d.services:[];
- el('services').innerHTML=services.map(function(s){return '<div class="service"><span class="service-name">'+safe(s.name||s.key||'サービス')+'</span>'+badge(s.status)+'</div>'}).join('');
- el('scheduleNote').textContent=d.scheduleNote||'予定は進行状況に応じて更新します。';
+ var s=d.publicStatus||{};
+ el('statusLabel').textContent=s.label||'状況確認中';
+ el('statusTitle').textContent=s.title||'システム切り替えを進めています';
+ el('publicMessage').textContent=s.message||'最新情報を確認でき次第、お知らせします。';
+ el('impact').textContent=d.serviceImpact||'一部サービスで利用しづらい場合があります。';
+ el('nextInfo').textContent=d.nextUpdate||'状況が分かり次第、こちらでお知らせします。';
+ var list=Array.isArray(d.publicTimeline)?d.publicTimeline:[];
+ el('timeline').innerHTML=list.map(function(x){
+  return '<article class="item '+safe(x.state||'future')+'"><div class="item-head"><span>'+safe(x.date||'')+'</span><span>'+safe(x.label||'')+'</span></div><h3>'+safe(x.title||'')+'</h3><p>'+safe(x.description||'')+'</p></article>';
+ }).join('')||'<div class="item"><p>現在、掲載できる情報はありません。</p></div>';
+ el('note').textContent=d.publicNote||'最新情報を確認でき次第、このページを更新します。';
  el('updatedAt').textContent=d.updatedAt||'未設定';
 }
-async function load(){try{var r=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);render(await r.json())}catch(e){el('currentStage').textContent='進行状況データを取得できません';el('overallMessage').textContent='データの読み込みに失敗しました。時間をおいて再読み込みしてください。';}}
+async function load(){
+ try{var r=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);render(await r.json())}
+ catch(e){el('statusLabel').textContent='情報を取得できません';el('statusTitle').textContent='最新状況を読み込めません';el('publicMessage').textContent='時間をおいて、もう一度ご確認ください。';}
+}
 load();setInterval(load,30000);
 })();
 </script>
