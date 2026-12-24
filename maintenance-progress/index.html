@@ -64,7 +64,7 @@ h2{font-size:18px;margin:0 0 12px}
  <div class="timeline" id="timeline"><div class="item"><p>情報を取得しています。</p></div></div>
 </section>
 <div class="note" id="note">最新情報を確認でき次第、このページを更新します。</div>
-<div class="footer">最終更新：<span id="updatedAt">取得中</span>　／　30秒ごとに最新情報を確認</div>
+<div class="footer">現在時刻：<span id="currentTime">取得中</span>　／　情報取得：ページアクセス時<br>情報更新日時：<span id="updatedAt">取得中</span></div>
 </main>
 <script>
 (function(){
@@ -85,12 +85,13 @@ function render(d){
  }).join('')||'<div class="item"><p>現在、掲載できる情報はありません。</p></div>';
  el('note').textContent=d.publicNote||'最新情報を確認でき次第、このページを更新します。';
  el('updatedAt').textContent=d.updatedAt||'未設定';
+ el('currentTime').textContent=new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'});
 }
 async function load(){
  try{var r=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);render(await r.json())}
  catch(e){el('statusLabel').textContent='情報を取得できません';el('statusTitle').textContent='最新状況を読み込めません';el('publicMessage').textContent='時間をおいて、もう一度ご確認ください。';}
 }
-load();setInterval(load,30000);
+load();
 })();
 </script>
 </body>
