@@ -61,6 +61,7 @@ h2{font-size:18px;margin:0 0 12px}
   <div class="info-card"><div class="info-title">現在の状況</div><div class="info-text" id="impact">情報を取得しています。</div></div>
   <div class="info-card"><div class="info-title">今後について</div><div class="info-text" id="nextInfo">情報を取得しています。</div></div>
  </div>
+ <div class="schedule-box" style="margin-top:13px"><div class="schedule-title">切り替え更新の適用確認</div><div class="schedule-value" id="confirmedPages" style="font-size:24px;color:var(--green)">集計中</div><p class="schedule-detail" id="confirmedPagesNote">各ページの確認が完了したものから件数を反映します。</p></div>
  <div class="schedule-box"><div class="schedule-title">予定との比較</div><div class="schedule-value" id="scheduleLabel">情報を取得しています。</div><p class="schedule-detail" id="scheduleDetail"></p></div>
 </section>
 <section class="panel">
@@ -79,6 +80,7 @@ function safe(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){retu
 function render(d){
  var s=d.publicStatus||{};
  el('updatedAt').textContent=d.updatedAt||'更新日時は未登録です';
+ var ac=d.applicationCheck||{};el('confirmedPages').textContent=ac.confirmedPageCount===null||ac.confirmedPageCount===undefined?'集計中':String(ac.confirmedPageCount)+'ページ';el('confirmedPagesNote').textContent=ac.note||'確認済みのページ数です。';
  var sc=d.scheduleStatus||{};el('scheduleLabel').textContent=sc.label||'予定との比較情報はありません';el('scheduleDetail').textContent=sc.detail||'';
  el('statusLabel').textContent=s.label||'状況確認中';
  el('statusTitle').textContent=s.title||'システム切り替えを進めています';
