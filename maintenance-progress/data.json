@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026年12月24日 10:25 更新",
+  "updatedAt": "2026年12月24日 10:36 更新",
   "period": "2026年12月23日～12月25日",
   "overall": {
-    "status": "現在：午前の予定項目の進捗確認が必要",
-    "message": "12月23日までに、共通制御ファイル2件のGitHub反映とApps Script管理機能のコード整備・構文確認が完了しています。12月24日9:00～10:00に予定していた対象ページ・未適用ページの洗い出しは、予定時刻を過ぎていますが実施状況が確認できていません。完了とはせず、進捗確認が必要な状態として掲載しています。以降の作業も実施確認後に更新します。"
+    "status": "現在：ページ側の更新を一部完了、全体確認は継続中",
+    "message": "maintenance-progress/index.htmlから共通制御スクリプトの読み込みを削除し、進行状況ページが独自のdata.jsonで動作する構成に変更しました。status/index.htmlとstatus/maintenance.htmlも新JSON形式に対応するよう更新済みです。残りのリポジトリにあるHTMLの個別ID設定は未完了で、Apps Script公開JSONが新形式で返るかも未検証です。コード反映と実際の稼働確認は分けて進めています。"
   },
-  "currentStage": "12月24日 10:25時点：午前の確認状況は未確認",
+  "currentStage": "進行状況ページの独立化・statusページ2件の更新完了／残りのHTML個別ID調査中",
   "timeline": [
     {
       "date": "12月23日",
@@ -25,11 +25,11 @@
     },
     {
       "date": "12月24日",
-      "time": "10:25時点",
+      "time": "10:36時点",
       "label": "現在地",
       "status": "current",
-      "title": "午前の予定項目の進捗確認待ち",
-      "detail": "9:00～10:00に予定していた対象ページ・未適用ページの洗い出しは、予定時間を過ぎています。実施状況の情報がまだ確認できないため、完了扱いにはしていません。進捗確認後に次の工程へ更新します。"
+      "title": "ページ側の更新を一部完了・残りを調査中",
+      "detail": "進行状況ページから共通制御スクリプトの読み込みを削除し、独自のdata.jsonで進捗を表示する構成に変更しました（GitHubコミット b8ee5f5）。status/index.htmlは新JSONのservices配列を読み込んでサービス別状況を表示し、status/maintenance.htmlも新JSONの設定・期間に対応するよう更新済みです。残りのHTML個別ID設定は全リポジトリでの確認・反映が未完了です。Apps Script公開JSONの新形式での応答も未検証です。"
     },
     {
       "date": "12月24日",
@@ -37,26 +37,24 @@
       "label": "予定",
       "status": "planned",
       "title": "対象ページと未適用ページの洗い出し",
-      "detail": "対象ページを整理し、共通制御ファイルの読み込み状況を確認します。既存ページへの影響が出ないよう、適用対象を分類します。",
+      "detail": "予定時刻を過ぎています。実施したとの報告はまだ確認できていないため、洗い出し作業そのものは完了扱いにしていません。現在は残りのリポジトリを調査し、HTMLの個別ID設定を進める段階です。",
       "delayStatus": "auto"
     },
     {
       "date": "12月24日",
       "time": "10:00～11:00",
-      "label": "予定",
-      "status": "planned",
+      "label": "一部完了",
+      "status": "partial",
       "title": "共通制御ファイルの追加適用",
-      "detail": "共通制御ファイルをまだ読み込んでいないページに適用します。旧形式・新形式の両方を認識できることを確認します。",
-      "delayStatus": "auto"
+      "detail": "進行状況ページの独立化とstatus関連2ページの新JSON対応はGitHubへ反映済みです。残りのリポジトリにあるHTMLの個別ID設定は、全件の確認・反映が未完了です。"
     },
     {
       "date": "12月24日",
       "time": "11:00～12:00",
-      "label": "予定",
-      "status": "planned",
+      "label": "一部完了",
+      "status": "partial",
       "title": "ページ表示とサービスIDの確認",
-      "detail": "サービスIDの指定、システム切り替え情報の取得、通常時のページ表示を確認します。問題が見つかったページは修正対象として記録します。",
-      "delayStatus": "auto"
+      "detail": "status/index.htmlで新JSONのservices配列を読み込んでサービス別状況を表示する変更、およびstatus/maintenance.htmlの新JSON対応をGitHubへ反映済みです。ただしApps Script公開JSONが新形式で実際に返るかは未検証で、全ページの個別ID確認も継続中です。"
     },
     {
       "date": "12月24日",
@@ -160,24 +158,29 @@
   ],
   "tasks": [
     {
-      "title": "共通切り替え制御ファイル",
+      "title": "進行状況ページの独立表示",
       "status": "反映済み",
-      "detail": "旧形式・新形式のステータス情報、globalMaintenance、サービスID属性に対応する共通ファイル2件をGitHubへ反映済み。"
+      "detail": "maintenance-progress/index.htmlから共通制御スクリプトの読み込みを削除。独自のdata.jsonから進捗を取得する構成に変更（コミット b8ee5f5）。"
     },
     {
-      "title": "GitHub Pagesへの適用",
-      "status": "一部完了",
-      "detail": "以前の監視機能はGitHub管理下の72ページに反映済み。共通制御ファイルの追加適用と全ページの最終確認は未完了。"
+      "title": "statusページの新JSON対応",
+      "status": "GitHub反映済み・稼働確認は継続",
+      "detail": "status/index.htmlはservices配列からサービス別状況を表示し、status/maintenance.htmlは新JSONの設定・期間に対応するよう更新済み。"
     },
     {
-      "title": "Apps Script側の管理機能",
-      "status": "コード実装済み・本番反映待ち",
-      "detail": "管理機能のコード実装・構文確認は完了。本番環境への反映と再デプロイは未完了。"
+      "title": "HTMLの個別ID設定",
+      "status": "未完了・調査中",
+      "detail": "全リポジトリのHTMLを確認して個別IDを設定する作業は未完了。残りのリポジトリを調査して順次反映する予定。"
+    },
+    {
+      "title": "Apps Script公開JSONの新形式確認",
+      "status": "未検証",
+      "detail": "Apps Script側の公開JSONが新形式で実際に返るかどうかは未確認。コード反映と実際の応答確認は別工程。"
     },
     {
       "title": "切り替え開始・終了テスト",
       "status": "未実施",
-      "detail": "開始・終了・元ページへの復帰を本番環境で確認できていません。"
+      "detail": "開始・終了・元ページへの復帰を実環境で確認できていません。"
     },
     {
       "title": "アクセス記録の全ページ確認",
@@ -187,19 +190,29 @@
   ],
   "services": [
     {
-      "key": "pages",
-      "name": "GitHub Pages（72ページの既存監視機能）",
-      "status": "一部対応済み"
+      "key": "progress",
+      "name": "進行状況ページ",
+      "status": "独立表示へ変更済み"
     },
     {
-      "key": "external",
-      "name": "外部・サーバー系サービス",
-      "status": "未対応"
+      "key": "status-main",
+      "name": "statusページ（サービス別状況）",
+      "status": "新JSON対応を反映済み"
+    },
+    {
+      "key": "status-maintenance",
+      "name": "statusページ（期間・設定表示）",
+      "status": "新JSON対応を反映済み"
+    },
+    {
+      "key": "html-ids",
+      "name": "各HTMLの個別ID設定",
+      "status": "全リポジトリ確認中"
     },
     {
       "key": "apps-script",
-      "name": "Apps Script中央管理",
-      "status": "本番反映待ち"
+      "name": "Apps Script公開JSON",
+      "status": "新形式の応答未検証"
     },
     {
       "key": "switch-test",
@@ -212,5 +225,5 @@
       "status": "未確認"
     }
   ],
-  "scheduleNote": "時間帯は現時点での作業予定です。実際の進行状況に応じて内容・時刻を更新します。予定時刻を過ぎても予定項目が未完了のままの場合は、「遅延・進捗確認が必要」と表示します。これは予定時刻と登録状況に基づく目安であり、実際の作業状況を自動確認するものではありません。"
+  "scheduleNote": "予定時刻は目安です。GitHubへのコード反映が完了していても、公開環境での読み込み・表示・データ取得が確認できたとは限りません。実際の応答や各ページの動作を確認した項目のみ、稼働確認済みとして更新します。"
 }
