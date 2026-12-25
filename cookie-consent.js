@@ -95,6 +95,7 @@
     style.id = 'site-cookie-styles';
     style.textContent =
       '#site-cookie-banner,#site-cookie-settings-button,#site-cookie-settings{font-family:Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-sizing:border-box}' +
+      '#site-cookie-banner,#site-cookie-settings-button,#site-cookie-settings{display:none!important}' +
       '#site-cookie-banner{position:fixed;left:16px;bottom:16px;width:min(420px,calc(100vw - 32px));z-index:2147483000;background:#fff;color:#263331;border:1px solid #cbd8d3;border-radius:12px;box-shadow:0 5px 24px rgba(0,0,0,.22);padding:16px;text-align:left}' +
       '.site-cookie-inner strong{display:block;font-size:15px;margin-bottom:7px;color:#174f49}' +
       '.site-cookie-inner p{font-size:12px;line-height:1.65;margin:0 0 8px}' +
