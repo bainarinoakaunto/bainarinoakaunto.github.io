@@ -110,10 +110,8 @@
   }
   function start() {
     installStyles();
-    var choice = readChoice();
-    if (choice === 'accepted') { loadAnalytics(); addSettingsButton(); }
-    else if (choice === 'rejected') { addSettingsButton(); }
-    else showBanner();
+    // Google Analytics is loaded without checking cookie-consent status.
+    loadAnalytics();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
