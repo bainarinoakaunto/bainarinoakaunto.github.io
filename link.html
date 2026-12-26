@@ -594,35 +594,40 @@ nav a:hover{
 </style>
 
 <link rel="stylesheet" href="/site-theme.css?v=20261226-4">
+
 <style>
-/* LINKページ：共通テーマの白いカードに合わせて文字色を濃色に統一 */\n.links .link-box,\n.links .link-box:visited{color:#172943!important;background:#ffffff!important;border:1px solid #d8e2ee!important;box-shadow:0 10px 28px rgba(17,43,79,.10)!important}\n.links .link-box h2{color:#0d3676!important}\n.links .link-box p{color:#43536a!important;opacity:1!important}\n.links .link-box:hover{background:#f2f7ff!important;border-color:#9bbce8!important;box-shadow:0 14px 32px rgba(17,43,79,.16)!important}\n.links .link-box .new{color:#ffffff!important}\n.links .link-box .alpha-badge{color:#ffffff!important}\n@media(prefers-reduced-motion:reduce){.links .link-box{transition:none!important}}\n/* 背景動画をLEDビジョン風に見せる */
-.hero{
-  background:#050b16;
+/* LINKページ：カード内の文字色と背景色のコントラストを固定 */
+.links .link-box,
+.links .link-box:link,
+.links .link-box:visited{
+  color:#172943!important;
+  background:#fff!important;
+  border:1px solid #d5e1ef!important;
+  box-shadow:0 10px 28px rgba(17,43,79,.12)!important;
 }
-.hero::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background:
-    radial-gradient(circle,rgba(110,190,255,.22) 0 1px,transparent 1.7px) 0 0/5px 5px,
-    repeating-linear-gradient(to bottom,rgba(255,255,255,.055) 0 1px,transparent 1px 4px),
-    linear-gradient(110deg,rgba(0,110,255,.08),transparent 35%,rgba(0,220,190,.07));
-  opacity:.58;
-  mix-blend-mode:screen;
+.links .link-box h2,
+.links .link-box:link h2,
+.links .link-box:visited h2{
+  color:#102f63!important;
+  opacity:1!important;
 }
-.hero .content,.hero .links{
-  position:relative;
-  z-index:1;
+.links .link-box p,
+.links .link-box:link p,
+.links .link-box:visited p{
+  color:#354a63!important;
+  opacity:1!important;
 }
-.bg-video{
-  filter:saturate(1.35) contrast(1.12) brightness(.78);
+.links .link-box:hover{
+  color:#172943!important;
+  background:#f0f6ff!important;
+  border-color:#8eb4e8!important;
 }
-@media(prefers-reduced-motion:reduce){
-  .hero::after{background:radial-gradient(circle,rgba(110,190,255,.18) 0 1px,transparent 1.7px) 0 0/5px 5px}
-}
+.links .link-box:hover h2{color:#0b3475!important}
+.links .link-box:hover p{color:#263f5e!important}
+.links .link-box .new,
+.links .link-box .alpha-badge{color:#fff!important}
 </style>
+
 </head>
 
 
