@@ -428,6 +428,28 @@ nav a:hover{
     color:#006f68;
 }
 
+.hero-links{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+}
+
+.hero-links .button{
+    margin-top:40px;
+}
+
+@media(max-width:700px){
+    .hero-links{
+        gap:10px;
+    }
+    .hero-links .button{
+        padding:13px 28px;
+        margin-top:28px;
+    }
+}
+
 
 /* =========================
    CURRENT DEVELOPMENT WORKS
@@ -1017,13 +1039,25 @@ Webサービス・デジタルプロジェクト・コンテンツ制作
 </p>
 
 
+<div class="hero-links">
 <a
     class="button"
     href="https://bainarinoakaunto.github.io/about">
 
-About BAINARI
+About rua
 
 </a>
+
+<a
+    class="button"
+    href="https://note.com/rua2"
+    target="_blank"
+    rel="noopener noreferrer">
+
+note
+
+</a>
+</div>
 
 
 
