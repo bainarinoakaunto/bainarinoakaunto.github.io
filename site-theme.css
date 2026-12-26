@@ -53,3 +53,26 @@ footer a:hover{color:#b9d5ff!important}
 @media(max-width:1050px){header:has(nav){min-height:70px;padding:0 18px!important}header:has(nav):before{left:18px;font-size:22px}header:has(nav):after{left:18px;top:calc(50% + 17px)}nav{display:none!important}.menu-button{display:flex!important;top:13px!important;right:16px!important}.mobile-menu{position:absolute!important;top:62px!important;right:16px!important}}
 @media(max-width:700px){main{padding:42px 17px 60px}main h1,.title{font-size:34px!important}.card,.panel,.info-card,.activity-policy-card{padding:19px!important}.project,.guide,.news,.document,.contact-box,.detail-box,.answer-box,.info-box,.link-box{padding:18px!important}footer{padding:28px 18px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Contrast fixes for the restored homepage and system status page */
+body:has(.hero) .hero:before{background:rgba(0,0,0,.58)!important}
+body:has(.hero) .hero .content,body:has(.hero) .hero .content h1,body:has(.hero) .hero .content p{color:#fff!important;text-shadow:0 2px 8px rgba(0,0,0,.72)}
+body:has(.hero) .hero .button{background:#fff!important;color:#064c46!important;border:2px solid #fff!important;font-weight:800!important}
+body:has(.hero) .hero .button:hover{background:#e8f5f2!important;color:#063b36!important}
+.admin-filter{background:#f2f7f6!important;border:1px solid #cbded9!important}
+.admin-filter-label{color:#334d47!important}
+.filter-button{background:#fff!important;border:1px solid #9ebbb3!important;color:#263f39!important}
+.filter-button:hover{background:#e5f2ee!important;border-color:#397d6d!important;color:#123f35!important}
+.filter-button.active{background:#006f68!important;border-color:#006f68!important;color:#fff!important}
+.filter-count{color:#435e56!important}
+.filter-empty{color:#435e56!important;border-color:#9ebbb3!important}
+.status-heading,.system-section-title,.service-title{color:#17233c!important}
+.status-heading-icon{color:#087b67!important}
+.monitoring-notice{background:#f1f7f6!important;color:#304c46!important;border-color:#cbded9!important}
+.monitoring-notice-icon{color:#087b67!important}
+.uptime-labels,.meta,#system{color:#52647a!important}
+.report-box{background:#fff!important;color:#26384d!important}
+.report-box h3{color:#006f68!important}
+.report-box p{color:#42536a!important}
+.report-btn{background:#006f68!important;color:#fff!important}
+.report-btn:hover{background:#004f4a!important;color:#fff!important}
