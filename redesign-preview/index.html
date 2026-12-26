@@ -2,25 +2,84 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>BAINARI</title>
-<meta name="description" content="BAINARIの公式サイト。プロジェクト、制作物、最新情報をご紹介します。">
+<meta name="description" content="BAINARIの公式サイト。制作物や活動、お知らせを紹介します。">
 <style>
-:root{--blue:#2864b4;--ink:#1d2b3a;--muted:#718096;--line:#e7edf4}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Arial,"Noto Sans JP",sans-serif;line-height:1.8}a{color:inherit;text-decoration:none}.shell{width:min(1100px,calc(100% - 64px));margin:auto}header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:#fff}.header-inner{display:flex;justify-content:space-between;align-items:center}.wordmark{font-size:21px;font-weight:700;letter-spacing:.02em}.wordmark span{display:none}.nav{display:flex;align-items:center;gap:27px;font-size:12px;letter-spacing:0}.nav a:hover{color:var(--blue)}.nav .contact{border:0;padding:0;color:var(--blue)}.menu{display:none;background:none;border:0;font:inherit}.hero{padding:76px 0 78px}.hero-layout{display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:70px;min-height:380px}.overline{font-size:11px;letter-spacing:.02em;color:var(--blue);font-weight:600}.hero h1{font-size:clamp(42px,5vw,62px);font-weight:600;line-height:1.3;letter-spacing:-.035em;margin:18px 0}.hero h1 em{font-style:normal;color:var(--blue)}.intro-copy{font-size:13px;line-height:2;color:#5d6b7b;max-width:420px}.text-link{display:inline-flex;align-items:center;gap:16px;margin-top:24px;padding-bottom:5px;border-bottom:1px solid var(--blue);font-size:11px;font-weight:700;color:var(--blue)}.text-link b{font-size:16px;font-weight:400}.visual{height:350px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.visual img{width:80%;height:100%;object-fit:contain;object-position:center}.visual:before,.visual-note,.visual-index{display:none}.intro-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}.strip-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.strip-label{font-size:9px;letter-spacing:.12em;color:var(--muted)}.strip-text{font-size:11px;color:#5d6b7b}.section{padding:72px 0}.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:28px}.section-no{font-size:12px;color:var(--blue)}.section h2{font-size:28px;letter-spacing:-.03em;font-weight:600;margin:0}.section-jp{font-size:10px;color:var(--muted);margin-left:auto}.news-list{border-top:1px solid var(--line)}.news-row{display:grid;grid-template-columns:140px 1fr 20px;gap:18px;align-items:center;padding:19px 2px;border-bottom:1px solid var(--line)}.news-date{font-size:10px;color:var(--muted)}.news-title{font-size:13px}.news-arrow{color:var(--blue)}.projects{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.project{min-height:180px;padding:22px 24px 24px 0;position:relative}.project+.project{border-left:1px solid var(--line);padding-left:24px}.project small{font-size:10px;color:var(--blue);letter-spacing:.08em}.project h3{font-size:17px;font-weight:600;margin:22px 0 7px}.project p{font-size:11px;line-height:1.9;color:var(--muted);max-width:260px;margin:0}.project .go{position:absolute;bottom:18px;right:20px;color:var(--blue)}.development{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.development h2{font-size:29px;font-weight:600;line-height:1.4;margin:12px 0}.development p{font-size:12px;color:var(--muted);max-width:410px}.number-panel{padding:20px 0 20px 30px;border-left:2px solid var(--blue);min-height:130px;display:flex;flex-direction:column;justify-content:space-between}.number-panel span{font-size:10px;letter-spacing:.12em;color:var(--muted)}.number-panel strong{font-size:62px;font-weight:500;line-height:1;color:var(--blue)}.number-panel small{font-size:10px;letter-spacing:.1em;color:var(--muted)}.about{background:#f7f9fc}.about-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px}.about-layout h2{font-size:32px;line-height:1.25;font-weight:600;margin:12px 0}.about-copy{font-size:13px;line-height:2;color:#586879;max-width:620px}.about-copy p{margin:0 0 14px}footer{background:#1d3553;color:#fff;padding:38px 0 22px}.footer-top{display:flex;justify-content:space-between;align-items:start;gap:30px}.footer-brand{font-size:20px;font-weight:700;letter-spacing:.02em}.footer-sub{display:none}.footer-nav{display:flex;gap:17px;flex-wrap:wrap;font-size:10px;color:#e1eaf4}.footer-nav a:hover{color:#9ec6ff}.copyright{margin-top:32px;padding-top:15px;border-top:1px solid #ffffff30;font-size:9px;color:#b9c8d9}@media(max-width:760px){.shell{width:calc(100% - 38px)}header{height:68px}.menu{display:block;font-size:12px;letter-spacing:0}.nav{display:none;position:absolute;z-index:10;top:68px;left:0;right:0;padding:18px 20px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:8px}.nav.open{display:flex}.nav a{padding:8px 0}.nav .contact{text-align:center}.hero{padding:36px 0 42px}.hero-layout{grid-template-columns:1fr;gap:12px;min-height:0}.hero h1{font-size:50px;margin:14px 0}.visual{height:270px}.intro-strip{padding:12px 0}.strip-inner{align-items:flex-start;flex-direction:column;gap:4px}.section{padding:50px 0}.section-head{gap:12px;flex-wrap:wrap;margin-bottom:22px}.section h2{font-size:24px}.section-jp{width:100%;margin-left:25px}.news-row{grid-template-columns:100px 1fr 16px;gap:10px;padding:16px 0}.news-title{font-size:12px}.project-grid{grid-template-columns:1fr}.project{min-height:145px;padding:18px 8px 20px 0}.project+.project{border-left:0;border-top:1px solid var(--line);padding-left:0}.project h3{margin:14px 0 6px}.development{grid-template-columns:1fr;gap:22px}.development h2{font-size:26px}.number-panel{min-height:115px;padding:14px 0 14px 22px}.number-panel strong{font-size:54px}.about-layout{grid-template-columns:1fr;gap:12px}.about-layout h2{font-size:27px}.footer-top{display:block}.footer-nav{margin-top:22px;gap:13px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--blue:#2459a6;--text:#202b38;--gray:#777f89;--line:#e8ebef}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);font-family:"Noto Sans JP",Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 80px));margin:auto}
+header{height:88px;border-bottom:1px solid var(--line)}
+.header{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:750;letter-spacing:.015em}
+nav{display:flex;gap:30px;align-items:center;font-size:13px}
+nav a:hover,.more:hover{color:var(--blue)}
+.hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;padding:65px 0 75px}
+.hero-copy{padding-left:5%}
+.hero h1{font-size:clamp(42px,5vw,66px);line-height:1.35;letter-spacing:-.04em;font-weight:650;margin:0 0 25px}
+.hero p{font-size:15px;color:#606b78;margin:0;line-height:2}
+.hero-image{height:420px;display:flex;align-items:center;justify-content:center}
+.hero-image img{display:block;max-width:100%;width:390px;max-height:100%;object-fit:contain}
+.section{padding:78px 0;border-top:1px solid var(--line)}
+.section-title{font-size:28px;font-weight:650;margin:0 0 32px}
+.news-item{display:flex;gap:36px;align-items:center;padding:19px 0;border-top:1px solid var(--line);font-size:14px}
+.news-item:last-child{border-bottom:1px solid var(--line)}
+.date{color:var(--gray);font-size:12px;min-width:110px}
+.more{display:inline-block;margin-top:24px;color:var(--blue);font-size:13px}
+.work-list{border-top:1px solid var(--line)}
+.work{display:grid;grid-template-columns:220px 1fr 24px;gap:24px;align-items:center;padding:25px 0;border-bottom:1px solid var(--line)}
+.work h3{font-size:18px;font-weight:600;margin:0}
+.work p{font-size:13px;color:var(--gray);margin:0}
+.arrow{color:var(--blue);font-size:20px}
+.about-copy{max-width:650px;font-size:14px;line-height:2;color:#596575}
+footer{border-top:1px solid var(--line);padding:35px 0}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.footer-logo{font-size:19px;font-weight:700}
+.footer-links{display:flex;flex-wrap:wrap;gap:20px;font-size:12px;color:#626d79}
+.copy{font-size:11px;color:#9299a2;margin-top:25px}
+@media(max-width:760px){
+.wrap{width:calc(100% - 40px)}
+header{height:auto;min-height:70px}
+.header{align-items:flex-start;flex-direction:column;padding:17px 0;gap:13px}
+.logo{font-size:23px}
+nav{gap:17px;flex-wrap:wrap;font-size:12px}
+.hero{min-height:0;grid-template-columns:1fr;gap:15px;padding:60px 0 48px}
+.hero-copy{padding:0}
+.hero h1{font-size:43px;margin-bottom:18px}
+.hero p{font-size:13px}
+.hero-image{height:280px;grid-row:1}
+.hero-image img{width:270px}
+.section{padding:55px 0}
+.section-title{font-size:24px;margin-bottom:24px}
+.news-item{gap:15px;align-items:flex-start;font-size:13px}
+.date{min-width:90px}
+.work{grid-template-columns:1fr 20px;gap:7px;padding:20px 0}
+.work h3{font-size:16px}
+.work p{grid-column:1;font-size:12px}
+.arrow{grid-column:2;grid-row:1/3}
+.footer{align-items:flex-start;flex-direction:column}
+.footer-links{gap:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="shell header-inner"><a class="wordmark" href="https://bainarinoakaunto.github.io/">BAINARI<span>OFFICIAL WEBSITE</span></a><button class="menu" id="menu" aria-expanded="false">メニュー</button><nav class="nav" id="nav"><a href="#news">お知らせ</a><a href="#projects">制作・活動</a><a href="https://bainarinoakaunto.github.io/about">紹介</a><a href="https://bainarinoakaunto.github.io/videos">動画</a><a href="https://bainarinoakaunto.github.io/contact" class="contact">お問い合わせ</a></nav></div></header>
+<header><div class="wrap header"><a class="logo" href="https://bainarinoakaunto.github.io/">BAINARI</a><nav aria-label="メインメニュー">
+<a href="https://bainarinoakaunto.github.io/about">About</a><a href="https://bainarinoakaunto.github.io/projects">Projects</a><a href="https://bainarinoakaunto.github.io/videos">Videos</a><a href="https://bainarinoakaunto.github.io/news">News</a><a href="https://bainarinoakaunto.github.io/documents">Documents</a><a href="https://bainarinoakaunto.github.io/link">Link</a><a href="https://bainarinoakaunto.github.io/status.html">Status</a><a href="https://bainarinoakaunto.github.io/qa">Q&amp;A</a><a href="https://bainarinoakaunto.github.io/contact">Contact</a>
+</nav></div></header>
 <main>
-<section class="hero"><div class="shell hero-layout"><div class="intro"><div class="overline">BAINARI</div><h1>つくる。試す。<br><em>公開する。</em></h1><p class="intro-copy">Webサイトやサービスを制作しています。<br>日々の取り組みや公開中のものを紹介します。</p><a class="text-link" href="#projects">制作したものを見る <b>→</b></a></div><div class="visual"><span class="visual-index">BAINARI / 01</span><img src="https://bainarinoakaunto.github.io/bainariweb/243101166.png" alt="BAINARIのキャラクター"><span class="visual-note">Hello, this is BAINARI.</span></div></div></section>
-<div class="intro-strip"><div class="shell strip-inner"><span class="strip-label">BAINARIについて</span><span class="strip-text">活動内容、制作したもの、お知らせをまとめています。</span></div></div>
-<section class="section" id="news"><div class="shell"><div class="section-head"><h2>お知らせ</h2></div><div class="news-list"><a class="news-row" href="https://bainarinoakaunto.github.io/news"><span class="news-date">LATEST UPDATE</span><span class="news-title">最新のお知らせはこちらからご覧いただけます。</span><span class="news-arrow">↗</span></a></div></div></section>
-<section class="section projects" id="projects"><div class="shell"><div class="section-head"><h2>制作・活動</h2></div><div class="project-grid"><a class="project" href="https://bainarinoakaunto.github.io/projects"><small>01 / WEB</small><h3>Web Services</h3><p>企画から開発、公開後の運営まで。Webサービスに関する取り組み。</p><span class="go">↗</span></a><a class="project" href="https://bainarinoakaunto.github.io/projects"><small>02 / EXPERIMENT</small><h3>Experiments</h3><p>気になった技術やアイデアを試しながら制作しています。</p><span class="go">↗</span></a><a class="project" href="https://bainarinoakaunto.github.io/documents"><small>03 / WORKS</small><h3>Documents & Works</h3><p>制作物や資料などをまとめています。</p><span class="go">↗</span></a></div><a class="text-link" href="https://bainarinoakaunto.github.io/projects">すべてのプロジェクトを見る <b>↗</b></a></div></section>
-<section class="section" id="development"><div class="shell development"><div><div class="overline">現在の取り組み</div><h2>開発中のプロジェクト</h2><p>開発中のものや公開しているプロジェクトの情報は、こちらから確認できます。</p><a class="text-link" href="https://bainarinoakaunto.github.io/projects">開発プロジェクトを見る <b>↗</b></a></div><div class="number-panel"><span>PROJECTS & IDEAS</span><div><strong>24</strong> <small>WORKS</small></div></div></div></section>
-<section class="section about"><div class="shell about-layout"><div><div class="overline">ABOUT</div><h2>BAINARIについて</h2></div><div class="about-copy"><p>BAINARIでは、Webサイトやオンラインサービスの制作・運営、デジタルコンテンツの発信などを行っています。</p><p>大きなことも、小さな工夫も。自分で考えて、試して、改善していく。その過程も大切にしています。</p><a class="text-link" href="https://bainarinoakaunto.github.io/about">ABOUTを読む <b>↗</b></a></div></div></section>
+<section class="wrap hero"><div class="hero-copy"><h1>BAINARI</h1><p>アイデアを形に。<br>Webサイトやサービスの制作、さまざまな活動を行っています。</p></div><div class="hero-image"><img src="https://bainarinoakaunto.github.io/bainariweb/243101166.png" alt="BAINARIのキャラクター"></div></section>
+<section class="section"><div class="wrap"><h2 class="section-title">News</h2><a class="news-item" href="https://bainarinoakaunto.github.io/news"><span class="date">お知らせ</span><span>最新のお知らせ・更新情報</span><span class="arrow">→</span></a><a class="more" href="https://bainarinoakaunto.github.io/news">すべてのお知らせを見る　→</a></div></section>
+<section class="section"><div class="wrap"><h2 class="section-title">Projects</h2><div class="work-list">
+<a class="work" href="https://bainarinoakaunto.github.io/projects"><h3>Web Services</h3><p>Webサービスの企画・開発・運営</p><span class="arrow">→</span></a>
+<a class="work" href="https://bainarinoakaunto.github.io/projects"><h3>Projects</h3><p>現在取り組んでいるプロジェクト</p><span class="arrow">→</span></a>
+<a class="work" href="https://bainarinoakaunto.github.io/documents"><h3>Documents</h3><p>制作物・資料</p><span class="arrow">→</span></a>
+</div><a class="more" href="https://bainarinoakaunto.github.io/projects">プロジェクト一覧を見る　→</a></div></section>
+<section class="section"><div class="wrap"><h2 class="section-title">About</h2><div class="about-copy">BAINARIでは、Webサイトやオンラインサービスの制作・運営、デジタルコンテンツの発信などに取り組んでいます。</div><a class="more" href="https://bainarinoakaunto.github.io/about">BAINARIについて　→</a></div></section>
 </main>
-<footer><div class="shell"><div class="footer-top"><div><div class="footer-brand">BAINARI</div><div class="footer-sub">OFFICIAL WEBSITE</div></div><nav class="footer-nav"><a href="https://bainarinoakaunto.github.io/about">About</a><a href="https://bainarinoakaunto.github.io/projects">Projects</a><a href="https://bainarinoakaunto.github.io/videos">Videos</a><a href="https://bainarinoakaunto.github.io/news">News</a><a href="https://bainarinoakaunto.github.io/documents">Documents</a><a href="https://bainarinoakaunto.github.io/link">Link</a><a href="https://bainarinoakaunto.github.io/status.html">Status</a><a href="https://bainarinoakaunto.github.io/qa">Q&A</a><a href="https://bainarinoakaunto.github.io/contact">Contact</a></nav></div><div class="copyright">© BAINARI. ALL RIGHTS RESERVED.</div></div></footer>
-<script>const menu=document.getElementById('menu');const nav=document.getElementById('nav');menu.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',opened?'true':'false');menu.textContent=opened?'閉じる':'メニュー'});nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='メニュー'}));</script>
-</body>
-</html>
+<footer><div class="wrap"><div class="footer"><a class="footer-logo" href="https://bainarinoakaunto.github.io/">BAINARI</a><div class="footer-links"><a href="https://bainarinoakaunto.github.io/about">About</a><a href="https://bainarinoakaunto.github.io/projects">Projects</a><a href="https://bainarinoakaunto.github.io/videos">Videos</a><a href="https://bainarinoakaunto.github.io/news">News</a><a href="https://bainarinoakaunto.github.io/documents">Documents</a><a href="https://bainarinoakaunto.github.io/link">Link</a><a href="https://bainarinoakaunto.github.io/status.html">Status</a><a href="https://bainarinoakaunto.github.io/qa">Q&amp;A</a><a href="https://bainarinoakaunto.github.io/contact">Contact</a></div></div><div class="copy">© BAINARI</div></div></footer>
+</body></html>
