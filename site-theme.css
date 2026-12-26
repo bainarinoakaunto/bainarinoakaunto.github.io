@@ -1,0 +1,33 @@
+/* BAINARI shared visual system — original blue corporate layout */
+:root{--bn-blue:#1767d2;--bn-blue-dark:#082b68;--bn-ink:#10264a;--bn-muted:#63738c;--bn-line:#dce5f0;--bn-paper:#f5f8fc;--bn-white:#fff}
+html{scroll-behavior:smooth}
+body{background:var(--bn-paper);color:var(--bn-ink);font-family:Arial,"Noto Sans JP",system-ui,sans-serif;line-height:1.7}
+a{color:var(--bn-blue);text-underline-offset:3px}
+a:hover{color:var(--bn-blue-dark)}
+header{position:sticky!important;top:0!important;right:auto!important;width:100%!important;min-height:76px;padding:8px clamp(16px,4vw,56px)!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:24px;background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--bn-line);box-shadow:0 3px 18px rgba(10,38,83,.06);backdrop-filter:blur(12px)}
+header:before{content:"BAINARI";position:absolute;left:clamp(16px,4vw,56px);top:50%;transform:translateY(-50%);font-size:25px;font-weight:900;letter-spacing:.11em;color:var(--bn-blue-dark)}
+header:after{content:"";position:absolute;left:clamp(16px,4vw,56px);top:calc(50% + 19px);width:38px;height:3px;border-radius:3px;background:var(--bn-blue)}
+nav{width:auto!important;max-width:calc(100vw - 220px)!important;height:auto!important;min-height:48px;padding:0 6px!important;gap:2px!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+nav a{height:44px!important;padding:0 11px!important;border-radius:5px;color:#29415f!important;font-size:13px!important;font-weight:700!important;transition:background .18s,color .18s}
+nav a:hover,nav a[aria-current="page"]{background:#eaf2ff!important;color:var(--bn-blue)!important}
+nav .icon{width:17px;height:17px}
+.menu-button{top:13px!important;right:16px!important;background:var(--bn-blue)!important;border-radius:6px!important;box-shadow:none!important}
+.mobile-menu{top:66px!important;right:16px!important;background:var(--bn-blue-dark)!important;border-radius:8px!important}
+.mobile-menu a{color:#fff!important}
+main{max-width:1160px;margin:0 auto;padding:clamp(42px,7vw,88px) clamp(18px,4vw,48px) 76px}
+main h1,.title{color:var(--bn-blue-dark);font-size:clamp(32px,5vw,54px);font-weight:900;letter-spacing:-.035em;line-height:1.16;margin:0 0 18px}
+main h2{color:var(--bn-ink);font-size:clamp(21px,3vw,29px);font-weight:800;line-height:1.35}
+main h3{color:var(--bn-ink);font-weight:800}
+.description,.lead{color:var(--bn-muted);line-height:1.85}
+.card,.panel,.info-card,.activity-policy-card{border:1px solid var(--bn-line)!important;border-radius:10px!important;box-shadow:0 8px 26px rgba(16,44,86,.045)!important}
+button,.button,input[type=submit]{font:inherit}
+button.primary,.primary{background:var(--bn-blue);color:#fff}
+input,select,textarea{max-width:100%;border-color:#cbd8e8}
+footer{background:#082b68!important;color:#d9e6fa!important}
+footer a{color:#fff}
+.hero{isolation:isolate}
+.hero::before{background:linear-gradient(105deg,rgba(5,28,72,.82),rgba(12,69,145,.42))!important}
+.hero h1,.hero h2,.hero p{ text-shadow:0 2px 18px rgba(0,0,0,.18)}
+@media(max-width:900px){header{min-height:68px;padding:8px 16px!important}header:before{font-size:22px}header:after{top:calc(50% + 17px)}nav{display:none!important}.menu-button{display:flex!important}.mobile-menu{position:absolute!important}}
+@media(max-width:700px){main{padding:44px 17px 56px}.card,.panel{padding:22px!important}footer{padding:30px 18px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
