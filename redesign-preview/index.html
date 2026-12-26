@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f6f2">
+<meta name="theme-color" content="#ffffff">
 <title>BAINARI — Official Website</title>
 <meta name="description" content="BAINARIの公式サイト。プロジェクト、制作物、最新情報をご紹介します。">
 <style>
@@ -20,6 +20,79 @@ header{height:86px;border-bottom:1px solid var(--line);display:flex;align-items:
 footer{background:#172b45;color:#f6f6ef;padding:48px 0 24px}.footer-top{display:flex;justify-content:space-between;align-items:start;gap:30px}.footer-brand{font-size:22px;font-weight:800;letter-spacing:.16em}.footer-sub{font-size:9px;color:#b8c8dc;letter-spacing:.2em;margin-top:4px}.footer-nav{display:flex;gap:19px;flex-wrap:wrap;font-size:10px;color:#dce7f4}.copyright{margin-top:45px;padding-top:17px;border-top:1px solid #ffffff30;font-size:10px;color:#aebfd3;letter-spacing:.06em}
 @media(max-width:760px){.shell{width:calc(100% - 38px)}header{height:70px}.menu{display:block}.nav{display:none;position:absolute;z-index:10;top:70px;left:0;right:0;padding:20px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:8px}.nav.open{display:flex}.nav a{padding:10px 2px}.nav .contact{text-align:center}.hero{padding:36px 0 48px}.hero-layout{grid-template-columns:1fr;gap:28px}.hero h1{font-size:57px;margin:18px 0}.intro-copy{font-size:13px}.visual{height:370px}.visual img{height:90%;width:78%}.strip-inner{align-items:flex-start;flex-direction:column;gap:5px}.section{padding:65px 0}.section-head{gap:12px;flex-wrap:wrap;margin-bottom:25px}.section h2{font-size:27px}.section-jp{width:100%;margin-left:30px}.news-row{grid-template-columns:105px 1fr 16px;gap:10px;padding:18px 0}.news-title{font-size:12px}.project-grid{grid-template-columns:1fr}.project{min-height:160px;padding:22px 10px 25px 0}.project+.project{border-left:0;border-top:1px solid var(--line);padding-left:0}.project h3{margin:16px 0 6px}.development{grid-template-columns:1fr;gap:25px}.development h2{font-size:30px}.number-panel{min-height:165px;padding:25px}.number-panel strong{font-size:64px}.about-layout{grid-template-columns:1fr;gap:20px}.about-layout h2{font-size:31px}.footer-top{display:block}.footer-nav{margin-top:25px;gap:14px}.copyright{margin-top:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Simple, clean layout */
+:root{--paper:#fff;--white:#fff;--ink:#1d2b3a;--muted:#718096;--green:#2864b4;--line:#e7edf4;--lime:#edf4fc}
+body{line-height:1.7}
+.shell{width:min(1080px,calc(100% - 64px))}
+header{height:76px;background:#fff}
+.wordmark{font-size:19px;letter-spacing:.1em}
+.wordmark span{font-size:8px;letter-spacing:.16em}
+.nav{gap:20px;font-size:11px}
+.nav .contact{border-color:#d8e3ef;padding:8px 14px}
+.nav .contact:hover{background:#2864b4;border-color:#2864b4}
+.hero{padding:52px 0 58px}
+.hero-layout{min-height:390px;grid-template-columns:1fr 1fr;gap:48px}
+.overline{font-size:10px;letter-spacing:.12em}
+.hero h1{font-size:clamp(42px,5.2vw,66px);line-height:1.12;letter-spacing:-.045em;margin:18px 0}
+.hero h1 em{font-style:normal;color:#2864b4}
+.intro-copy{font-size:13px;line-height:1.9}
+.text-link{margin-top:22px;gap:14px;font-size:11px}
+.visual{height:390px;background:#f1f6fc}
+.visual:before{display:none}
+.visual img{width:76%;height:86%;mix-blend-mode:multiply}
+.visual-note{bottom:18px;left:22px;font-family:inherit;font-style:normal;font-size:10px;color:#718096}
+.visual-index{right:22px;top:18px;font-size:9px}
+.intro-strip{padding:13px 0}
+.strip-label{font-size:9px}
+.strip-text{font-size:11px}
+.section{padding:66px 0}
+.section-head{gap:14px;margin-bottom:25px}
+.section-no{font-size:14px}
+.section h2{font-size:27px;letter-spacing:-.025em}
+.section-jp{font-size:10px}
+.news-row{grid-template-columns:125px 1fr 18px;padding:17px 2px}
+.news-title{font-size:13px}
+.projects{background:#f8fbff}
+.project-grid{border:0;gap:14px}
+.project{min-height:175px;padding:20px;background:#fff;border:1px solid var(--line)}
+.project+.project{border:1px solid var(--line);padding:20px}
+.project small{font-family:inherit;font-style:normal;font-size:10px;letter-spacing:.08em}
+.project h3{font-size:16px;margin:22px 0 7px}
+.project p{font-size:11px;line-height:1.8}
+.project .go{right:15px;bottom:13px}
+.development{gap:40px}
+.development h2{font-size:28px}
+.development p{font-size:12px}
+.number-panel{background:#edf4fc;padding:26px 30px;min-height:150px}
+.number-panel strong{font-size:58px;color:#2864b4}
+.about{background:#f5f8fc}
+.about-layout{grid-template-columns:.55fr 1.45fr;gap:50px}
+.about-layout h2{font-size:30px}
+.about-copy{font-size:12px;line-height:1.95}
+footer{background:#1d3553;padding:36px 0 20px}
+.footer-brand{font-size:19px}
+.footer-nav{gap:14px}
+.copyright{margin-top:30px}
+@media(max-width:760px){
+.shell{width:calc(100% - 36px)}
+header{height:66px}
+.nav{top:66px}
+.hero{padding:30px 0 38px}
+.hero-layout{grid-template-columns:1fr;gap:22px;min-height:0}
+.hero h1{font-size:49px;margin:14px 0}
+.visual{height:310px}
+.section{padding:48px 0}
+.section h2{font-size:24px}
+.project-grid{grid-template-columns:1fr;gap:10px}
+.project{min-height:145px}
+.project+.project{border:1px solid var(--line);padding:20px}
+.development{grid-template-columns:1fr;gap:20px}
+.number-panel{min-height:135px}
+.about-layout{grid-template-columns:1fr;gap:14px}
+.about-layout h2{font-size:27px}
+}
+
 </style>
 </head>
 <body>
