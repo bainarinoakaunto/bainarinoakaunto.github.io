@@ -1,126 +1,1250 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1556c5">
-<link rel="icon" type="image/png" href="https://bainarinoakaunto.github.io/bainariweb/243101166.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>BAINARI｜Official Website</title>
-<meta name="description" content="BAINARIの公式サイト。Webサービス、プロジェクト、映像コンテンツなどの活動を紹介します。">
+<meta name="description" content="BAINARIの公式ホームページ。Webサービスやデジタルプロジェクトなどの情報を掲載しています。">
+
+<link rel="icon" type="image/png" href="https://bainarinoakaunto.github.io/bainariweb/243101166.png">
+
 <style>
-:root{--blue:#1556c5;--navy:#102c61;--ink:#14233b;--muted:#64748b;--line:#dce4ef}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:#fff;font-family:Arial,"Noto Sans JP",sans-serif;line-height:1.65}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1320px,calc(100% - 80px));margin:auto}
-header{height:84px;background:#fff;position:relative;z-index:5}
-.header{height:100%;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.brand{font-size:27px;font-weight:900;letter-spacing:.04em;color:var(--navy)}
-nav{display:flex;align-items:center;gap:clamp(13px,2vw,28px);font-size:12px;font-weight:700}
-nav a{position:relative;padding:9px 0}
-nav a:after{content:"";position:absolute;left:0;bottom:2px;width:0;height:2px;background:var(--blue);transition:width .22s}
-nav a:hover:after{width:100%}
-.hero{min-height:660px;background:var(--blue);color:#fff;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0 0 0 auto;width:48%;background:#0f46a8;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
-.hero-inner{min-height:660px;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;z-index:1}
-.hero-copy{padding:80px 0 90px;position:relative;z-index:3}
-.hero-kicker{font-size:12px;font-weight:800;letter-spacing:.18em;margin:0 0 30px;color:#d6e5ff}
-.hero h1{font-size:clamp(76px,11vw,158px);line-height:.82;letter-spacing:-.085em;margin:0 0 35px;font-weight:950}
-.hero-lead{font-size:clamp(19px,2.3vw,29px);font-weight:800;line-height:1.6;margin:0 0 12px}
-.hero-desc{font-size:14px;line-height:2;color:#e0eaff;max-width:460px;margin:0}
-.hero-visual{height:600px;position:relative;display:flex;align-items:center;justify-content:center}
-.hero-visual:before{content:"";position:absolute;width:min(40vw,510px);height:min(40vw,510px);border-radius:50%;background:#fff;opacity:.12}
-.hero-visual img{position:relative;z-index:2;width:min(100%,510px);height:540px;object-fit:contain;filter:drop-shadow(0 18px 20px #06275b40);animation:character-in .85s .12s both,character-float 5s 1s ease-in-out infinite}
-.hero-scroll{position:absolute;left:0;bottom:30px;display:flex;align-items:center;gap:14px;font-size:10px;font-weight:800;letter-spacing:.2em;color:#dce8ff}
-.hero-scroll:after{content:"";width:58px;height:1px;background:#dce8ff}
-.section{padding:105px 0}
-.section-top{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:42px}
-.section-kicker{font-size:11px;font-weight:850;letter-spacing:.2em;color:var(--blue);margin:0 0 12px}
-.section-title{font-size:clamp(38px,5vw,64px);line-height:1.1;letter-spacing:-.06em;margin:0;color:var(--navy)}
-.section-link{font-size:12px;font-weight:800;color:var(--blue);border-bottom:1px solid #9bb8e9;padding:0 0 7px;white-space:nowrap}
-.news{background:#f5f8fd}
-.news-list{border-top:1px solid var(--line)}
-.news-row{display:grid;grid-template-columns:150px 1fr 34px;gap:24px;align-items:center;padding:25px 4px;border-bottom:1px solid var(--line);transition:padding .2s}
-.news-row:hover{padding-left:12px;padding-right:0}
-.news-date{font-size:12px;color:var(--muted);font-weight:700}
-.news-name{font-size:16px;font-weight:750}
-.news-arrow{font-size:23px;color:var(--blue);text-align:right;transition:transform .2s}
-.news-row:hover .news-arrow{transform:translateX(5px)}
-.projects{background:#fff}
-.project-list{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.project{min-height:310px;padding:30px 27px 25px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;transition:background .22s}
-.project:last-child{border-right:0}
-.project:hover{background:#f3f7ff}
-.project-index{font-size:11px;font-weight:850;letter-spacing:.16em;color:var(--blue)}
-.project h3{font-size:clamp(22px,2.5vw,30px);line-height:1.25;margin:0 0 12px;color:var(--navy)}
-.project p{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
-.project-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:30px}
-.project-more{font-size:11px;font-weight:850;letter-spacing:.1em;color:var(--blue)}
-.project-arrow{font-size:25px;color:var(--blue);transition:transform .2s}
-.project:hover .project-arrow{transform:translate(4px,-4px)}
-.about{background:#102c61;color:#fff;padding:100px 0}
-.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.about .section-kicker{color:#a9caff}
-.about h2{font-size:clamp(38px,5.5vw,68px);line-height:1.25;letter-spacing:-.06em;margin:0}
-.about-copy{font-size:15px;line-height:2.2;color:#d9e5f8;margin:0 0 28px;max-width:540px}
-.about-link{display:inline-flex;align-items:center;gap:24px;border-bottom:1px solid #91add8;padding:0 0 9px;font-size:13px;font-weight:800}
-.about-link span{font-size:21px;transition:transform .2s}
-.about-link:hover span{transform:translateX(5px)}
-footer{padding:38px 0 25px;background:#fff}
-.footer-top{display:flex;justify-content:space-between;align-items:center;gap:30px}
-.footer-brand{font-size:25px;font-weight:900;letter-spacing:.04em;color:var(--navy)}
-.footer-nav{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#586981}
-.copyright{font-size:10px;color:#8995a6;margin-top:30px}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
-.reveal.visible{opacity:1;transform:none}
-@keyframes character-in{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes character-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
-@media(max-width:900px){
-.wrap{width:calc(100% - 48px)}header{height:auto}.header{padding:20px 0;align-items:flex-start;flex-direction:column;gap:12px}nav{flex-wrap:wrap;gap:12px 18px}
-.hero,.hero-inner{min-height:0}.hero-inner{grid-template-columns:1fr 1fr;min-height:570px}.hero-copy{padding:75px 0}.hero h1{font-size:clamp(66px,10vw,110px)}.hero-visual{height:500px}.hero-visual img{height:460px}.section{padding:78px 0}.about-inner{gap:35px}
+
+/* =========================
+   BASIC
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
-@media(max-width:620px){
-.wrap{width:calc(100% - 36px)}nav{font-size:11px;gap:9px 14px}
-.hero:before{width:100%;clip-path:none;opacity:.4}.hero-inner{grid-template-columns:1fr;min-height:0}.hero-copy{padding:65px 0 0}.hero h1{font-size:clamp(68px,17vw,112px)}.hero-visual{height:340px;margin-top:-5px}.hero-visual:before{width:280px;height:280px}.hero-visual img{height:330px;width:100%}.hero-scroll{bottom:17px}
-.section{padding:68px 0}.section-top{align-items:flex-start;flex-direction:column;gap:17px;margin-bottom:28px}.news-row{grid-template-columns:90px 1fr 22px;gap:10px;padding:19px 2px}.news-name{font-size:13px}.news-date{font-size:10px}.project-list{grid-template-columns:1fr}.project{min-height:205px;border-right:0;border-bottom:1px solid var(--line);padding:23px 18px}.project:last-child{border-bottom:0}.about{padding:70px 0}.about-inner{grid-template-columns:1fr;gap:25px}.footer-top{align-items:flex-start;flex-direction:column}
+
+html{
+    scroll-behavior:smooth;
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+body{
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    color:white;
+    background:#fff;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    position:fixed;
+
+    top:0;
+    right:0;
+
+    width:100%;
+
+    padding:4px 15px;
+
+    z-index:1000;
+
+    display:flex;
+    justify-content:flex-end;
+    align-items:flex-start;
+}
+
+
+/* =========================
+   PC MENU BAR
+========================= */
+
+nav{
+    width:max-content;
+    max-width:calc(100vw - 30px);
+
+    height:58px;
+
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+
+    background:#006F68;
+
+    padding:0;
+    margin:0;
+
+    gap:0;
+
+    border-radius:8px;
+
+    box-shadow:
+        0 3px 12px rgba(0,0,0,.20);
+
+    overflow:hidden;
+}
+
+
+/* =========================
+   MENU LINK
+========================= */
+
+nav a{
+    height:58px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:6px;
+
+    padding:0 10px;
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    white-space:nowrap;
+
+    transition:
+        background .2s;
+}
+
+nav a:hover{
+    background:rgba(255,255,255,.14);
+}
+
+
+/* =========================
+   ICON
+========================= */
+
+.icon{
+    width:19px;
+    height:19px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    flex-shrink:0;
+}
+
+.icon svg{
+    width:19px;
+    height:19px;
+
+    fill:none;
+
+    stroke:currentColor;
+
+    stroke-width:1.8;
+
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+
+/* =========================
+   MOBILE MENU BUTTON
+========================= */
+
+.menu-button{
+    display:none;
+
+    position:absolute;
+
+    top:4px;
+    right:15px;
+
+    width:50px;
+    height:50px;
+
+    padding:0;
+
+    border:0;
+    border-radius:8px;
+
+    background:#006F68;
+    color:white;
+
+    cursor:pointer;
+
+    align-items:center;
+    justify-content:center;
+
+    flex-direction:column;
+
+    gap:3px;
+
+    box-shadow:
+        0 3px 12px rgba(0,0,0,.20);
+}
+
+
+.hamburger{
+    width:21px;
+    height:16px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+}
+
+
+.hamburger span{
+    width:21px;
+    height:2px;
+
+    display:block;
+
+    background:white;
+
+    border-radius:2px;
+
+    transition:.25s;
+}
+
+
+.menu-text{
+    font-size:8px;
+    line-height:8px;
+
+    font-weight:bold;
+}
+
+
+/* =========================
+   HAMBURGER ACTIVE
+========================= */
+
+.menu-button.active .hamburger span:nth-child(1){
+    transform:
+        translateY(7px)
+        rotate(45deg);
+}
+
+.menu-button.active .hamburger span:nth-child(2){
+    opacity:0;
+}
+
+.menu-button.active .hamburger span:nth-child(3){
+    transform:
+        translateY(-7px)
+        rotate(-45deg);
+}
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+.mobile-menu{
+    display:none;
+
+    position:absolute;
+
+    top:62px;
+    right:15px;
+
+    width:250px;
+
+    padding:5px;
+
+    background:#006F68;
+
+    border-radius:8px;
+
+    box-shadow:
+        0 6px 20px rgba(0,0,0,.25);
+}
+
+.mobile-menu.active{
+    display:block;
+}
+
+
+.mobile-menu a{
+    width:100%;
+    min-height:47px;
+
+    padding:11px 14px;
+
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    border-radius:5px;
+}
+
+.mobile-menu a:hover{
+    background:rgba(255,255,255,.14);
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    height:100vh;
+    min-height:600px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+    isolation:isolate;
+}
+
+
+/* =========================
+   YOUTUBE BACKGROUND
+========================= */
+
+.bg-video{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    width:100vw;
+    height:56.25vw;
+
+    min-width:177.78vh;
+    min-height:100vh;
+
+    transform:translate(-50%,-50%);
+
+    border:0;
+
+    pointer-events:none;
+
+    z-index:-2;
+}
+
+
+/* =========================
+   DARK FILTER
+========================= */
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    z-index:-1;
+
+    pointer-events:none;
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.content{
+    padding:80px 20px 20px;
+
+    position:relative;
+
+    z-index:1;
+}
+
+
+.content h1{
+    font-size:80px;
+
+    letter-spacing:10px;
+}
+
+
+.content p{
+    font-size:22px;
+
+    margin-top:20px;
+
+    line-height:1.7;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.button{
+    display:inline-block;
+
+    margin-top:40px;
+
+    padding:15px 45px;
+
+    border-radius:30px;
+
+    border:2px solid white;
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+.button:hover{
+    background:white;
+
+    color:#006f68;
+}
+
+
+/* =========================
+   CURRENT DEVELOPMENT WORKS
+========================= */
+
+.works-count{
+    min-height:500px;
+
+    padding:100px 20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    background:white;
+
+    color:#006F68;
+}
+
+
+.works-label{
+    font-size:13px;
+
+    letter-spacing:4px;
+
+    font-weight:bold;
+
+    opacity:.65;
+}
+
+
+.works-count h2{
+    margin-top:12px;
+
+    font-size:36px;
+}
+
+
+.works-number{
+    margin-top:25px;
+
+    display:flex;
+
+    align-items:baseline;
+}
+
+
+#worksCount{
+    font-size:100px;
+
+    line-height:1;
+
+    font-weight:800;
+}
+
+
+.works-unit{
+    margin-left:8px;
+
+    font-size:25px;
+
+    font-weight:bold;
+}
+
+
+.works-description{
+    margin-top:25px;
+
+    color:#555;
+
+    font-size:15px;
+
+    line-height:1.8;
+}
+
+
+/* =========================
+   WORK DATA
+========================= */
+
+.works-list{
+    display:none;
+}
+
+
+
+/* =========================
+   ANNOUNCEMENTS
+========================= */
+.announcements{
+    padding:70px 20px;
+    background:#f4f8f7;
+    color:#173b38;
+}
+.announcements-inner{
+    width:min(900px,100%);
+    margin:0 auto;
+}
+.announcements-label{
+    color:#006F68;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+.announcements h2{
+    margin-top:10px;
+    font-size:30px;
+    color:#006F68;
+}
+.announcement-item{
+    margin-top:24px;
+    padding:20px 0;
+    border-top:1px solid #cbdedb;
+}
+.announcement-item h3{
+    font-size:18px;
+    color:#006F68;
+    margin-bottom:8px;
+}
+.announcement-item p{
+    font-size:14px;
+    line-height:1.9;
+    color:#425653;
+}
+@media(max-width:700px){
+    .announcements{padding:55px 18px}
+    .announcements h2{font-size:25px}
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    padding:35px 20px;
+
+    text-align:center;
+
+    background:#006F68;
+
+    color:white;
+
+    font-size:13px;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:1100px){
+
+    nav a{
+        padding:0 7px;
+        font-size:11px;
+    }
+
+    .icon,
+    .icon svg{
+        width:17px;
+        height:17px;
+    }
+
+}
+
+
+/* =========================
+   SMARTPHONE
+========================= */
+
+@media(max-width:700px){
+
+    header{
+        padding:4px 8px;
+    }
+
+
+    nav{
+        display:none;
+    }
+
+
+    .menu-button{
+        display:flex;
+        right:8px;
+    }
+
+
+    .mobile-menu{
+        top:62px;
+        right:8px;
+    }
+
+
+    .content{
+        padding:80px 15px 20px;
+    }
+
+
+    .content h1{
+        font-size:48px;
+        letter-spacing:4px;
+    }
+
+
+    .content p{
+        font-size:17px;
+    }
+
+
+    .works-count{
+        min-height:430px;
+        padding:80px 20px;
+    }
+
+
+    .works-count h2{
+        font-size:27px;
+    }
+
+
+    #worksCount{
+        font-size:75px;
+    }
+
+
+    .works-unit{
+        font-size:22px;
+    }
+
+}
+
+
+
 </style>
+
 </head>
+
+
 <body>
-<header><div class="wrap header">
-<a class="brand" href="https://bainarinoakaunto.github.io/">BAINARI</a>
-<nav aria-label="メインメニュー">
-<a href="https://bainarinoakaunto.github.io/about">About</a><a href="https://bainarinoakaunto.github.io/projects">Projects</a><a href="https://bainarinoakaunto.github.io/videos">Videos</a><a href="https://bainarinoakaunto.github.io/news">News</a><a href="https://bainarinoakaunto.github.io/documents">Documents</a><a href="https://bainarinoakaunto.github.io/link">Link</a><a href="https://bainarinoakaunto.github.io/status.html">Status</a><a href="https://bainarinoakaunto.github.io/qa">Q&amp;A</a><a href="https://bainarinoakaunto.github.io/contact">Contact</a>
-</nav></div></header>
-<main>
-<section class="hero"><div class="wrap hero-inner">
-<div class="hero-copy"><p class="hero-kicker">BAINARI OFFICIAL WEBSITE</p><h1>BAINARI</h1><p class="hero-lead">アイデアを、かたちに。</p><p class="hero-desc">Webサイトやオンラインサービスの制作を通じて、日々の「つくりたい」を実現していきます。</p></div>
-<div class="hero-visual"><img src="https://bainarinoakaunto.github.io/bainariweb/243101166.png" alt="BAINARIのキャラクター"></div>
-<div class="hero-scroll">SCROLL TO DISCOVER</div>
-</div></section>
-<section class="section news"><div class="wrap reveal"><div class="section-top"><div><p class="section-kicker">INFORMATION</p><h2 class="section-title">News</h2></div><a class="section-link" href="https://bainarinoakaunto.github.io/news">お知らせ一覧を見る　↗</a></div>
-<div class="news-list"><a class="news-row" href="https://bainarinoakaunto.github.io/news"><span class="news-date">LATEST NEWS</span><span class="news-name">最新のお知らせ・更新情報はこちら</span><span class="news-arrow">→</span></a></div>
-</div></section>
-<section class="section projects"><div class="wrap reveal"><div class="section-top"><div><p class="section-kicker">OUR WORKS</p><h2 class="section-title">Projects</h2></div><a class="section-link" href="https://bainarinoakaunto.github.io/projects">プロジェクト一覧を見る　↗</a></div>
-<div class="project-list">
-<a class="project" href="https://bainarinoakaunto.github.io/projects"><span class="project-index">01 / WEB SERVICE</span><div><h3>Web Services</h3><p>Webサービスの企画・開発・運営</p></div><div class="project-bottom"><span class="project-more">VIEW MORE</span><span class="project-arrow">↗</span></div></a>
-<a class="project" href="https://bainarinoakaunto.github.io/projects"><span class="project-index">02 / DIGITAL</span><div><h3>Digital Projects</h3><p>日々のアイデアから生まれる取り組み</p></div><div class="project-bottom"><span class="project-more">VIEW MORE</span><span class="project-arrow">↗</span></div></a>
-<a class="project" href="https://bainarinoakaunto.github.io/documents"><span class="project-index">03 / ARCHIVE</span><div><h3>Documents</h3><p>制作物・資料・各種コンテンツ</p></div><div class="project-bottom"><span class="project-more">VIEW MORE</span><span class="project-arrow">↗</span></div></a>
-</div></div></section>
-<section class="about"><div class="wrap about-inner reveal"><div><p class="section-kicker">ABOUT BAINARI</p><h2>つくることから、<br>新しい可能性へ。</h2></div><div><p class="about-copy">BAINARIは、Webサイト・オンラインサービス・デジタルコンテンツなどの企画と制作に取り組むプロジェクトです。使いやすさと楽しさを大切にしながら、ひとつひとつのアイデアを形にしています。</p><a class="about-link" href="https://bainarinoakaunto.github.io/about">BAINARIについて <span>→</span></a></div></div></section>
-</main>
-<footer><div class="wrap"><div class="footer-top"><a class="footer-brand" href="https://bainarinoakaunto.github.io/">BAINARI</a><div class="footer-nav"><a href="https://bainarinoakaunto.github.io/about">About</a><a href="https://bainarinoakaunto.github.io/projects">Projects</a><a href="https://bainarinoakaunto.github.io/videos">Videos</a><a href="https://bainarinoakaunto.github.io/news">News</a><a href="https://bainarinoakaunto.github.io/documents">Documents</a><a href="https://bainarinoakaunto.github.io/link">Link</a><a href="https://bainarinoakaunto.github.io/status.html">Status</a><a href="https://bainarinoakaunto.github.io/qa">Q&amp;A</a><a href="https://bainarinoakaunto.github.io/contact">Contact</a><a href="https://bainarinoakaunto.github.io/privacy">Privacy Policy</a><a href="https://bainarinoakaunto.github.io/old/">旧ホームページ</a></div></div><div class="copyright">© BAINARI</div></div></footer>
+
+
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+
+<!-- =========================
+     PC MENU
+========================= -->
+
+<nav>
+
+
+<a href="https://bainarinoakaunto.github.io/">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M3 11.5L12 4l9 7.5"/>
+<path d="M5 10.5V20h14v-9.5"/>
+<path d="M9 20v-6h6v6"/>
+</svg>
+</span>
+
+Home
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/about">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="8" r="3"/>
+<path d="M5 21c0-3.5 3-6 7-6s7 2.5 7 6"/>
+</svg>
+</span>
+
+About
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/projects">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="4" width="18" height="16" rx="2"/>
+<path d="M8 9l3 3-3 3"/>
+<path d="M13 15h4"/>
+</svg>
+</span>
+
+Projects
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/videos">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="M10 8l6 4-6 4z"/>
+</svg>
+</span>
+
+License
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/news">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M4 5h16v14H4z"/>
+<path d="M7 8h10"/>
+<path d="M7 12h10"/>
+<path d="M7 16h6"/>
+</svg>
+</span>
+
+News
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/documents">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M6 3h9l4 4v14H6z"/>
+<path d="M14 3v5h5"/>
+<path d="M9 13h6"/>
+<path d="M9 17h6"/>
+</svg>
+</span>
+
+Documents
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/link">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.2"/>
+<path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7.1 7.1l1.2-1.2"/>
+</svg>
+</span>
+
+Link
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/status.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M4 19V9"/>
+<path d="M10 19V5"/>
+<path d="M16 19v-7"/>
+<path d="M22 19V3"/>
+</svg>
+</span>
+
+Status
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/qa">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M4 5h16v12H4z"/>
+<path d="M8 9h8"/>
+<path d="M8 13h5"/>
+<path d="M7 17l-2 4 5-4"/>
+</svg>
+</span>
+
+Q&amp;A
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/contact">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="M3 7l9 6 9-6"/>
+</svg>
+</span>
+
+Contact
+
+</a>
+
+
+</nav>
+
+
+<!-- =========================
+     MOBILE BUTTON
+========================= -->
+
+<button
+    class="menu-button"
+    id="menuButton"
+    aria-label="メニュー"
+    aria-expanded="false">
+
+    <span class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </span>
+
+    <span class="menu-text">
+        MENU
+    </span>
+
+</button>
+
+
+<!-- =========================
+     MOBILE MENU
+========================= -->
+
+<div
+    class="mobile-menu"
+    id="mobileMenu">
+
+
+<a href="https://bainarinoakaunto.github.io/">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M3 11.5L12 4l9 7.5"/>
+<path d="M5 10.5V20h14v-9.5"/>
+<path d="M9 20v-6h6v6"/>
+</svg>
+</span>
+
+Home
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/about">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="8" r="3"/>
+<path d="M5 21c0-3.5 3-6 7-6s7 2.5 7 6"/>
+</svg>
+</span>
+
+About
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/projects">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="4" width="18" height="16" rx="2"/>
+<path d="M8 9l3 3-3 3"/>
+<path d="M13 15h4"/>
+</svg>
+</span>
+
+Projects
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/videos">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="M10 8l6 4-6 4z"/>
+</svg>
+</span>
+
+License
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/news">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M4 5h16v14H4z"/>
+<path d="M7 8h10"/>
+<path d="M7 12h10"/>
+<path d="M7 16h6"/>
+</svg>
+</span>
+
+News
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/documents">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M6 3h9l4 4v14H6z"/>
+<path d="M14 3v5h5"/>
+<path d="M9 13h6"/>
+<path d="M9 17h6"/>
+</svg>
+</span>
+
+Documents
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/link">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.2"/>
+<path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7.1 7.1l1.2-1.2"/>
+</svg>
+</span>
+
+Link
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/status.html">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M4 19V9"/>
+<path d="M10 19V5"/>
+<path d="M16 19v-7"/>
+<path d="M22 19V3"/>
+</svg>
+</span>
+
+Status
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/qa">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<path d="M4 5h16v12H4z"/>
+<path d="M8 9h8"/>
+<path d="M8 13h5"/>
+<path d="M7 17l-2 4 5-4"/>
+</svg>
+</span>
+
+Q&amp;A
+
+</a>
+
+
+<a href="https://bainarinoakaunto.github.io/contact">
+
+<span class="icon">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="M3 7l9 6 9-6"/>
+</svg>
+</span>
+
+Contact
+
+</a>
+
+
+</div>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+
+<!-- =========================
+     YOUTUBE BACKGROUND VIDEO
+========================= -->
+
+<iframe
+    class="bg-video"
+    src="https://www.youtube.com/embed/eGBwwm3FhZ0?autoplay=1&mute=1&loop=1&playlist=eGBwwm3FhZ0&controls=1&rel=0&playsinline=0"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+
+
+<div class="content">
+
+<h1>
+BAINARI
+</h1>
+
+
+<p>
+Webサイト・オンラインサービスの企画・開発
+</p>
+
+
+<a
+    class="button"
+    href="https://bainarinoakaunto.github.io/about">
+
+BAINARIについて
+
+</a>
+<a
+    class="button"
+    href="https://note.com/rua2">
+
+note（ノート）
+
+</a>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     ANNOUNCEMENTS
+========================= -->
+<section class="announcements">
+<div class="announcements-inner">
+<p class="announcements-label">INFORMATION</p>
+<h2>お知らせ</h2>
+<article class="announcement-item">
+<h3>システム切り替え完了のお知らせ</h3>
+<p>システムの切り替え作業が完了しました。ご利用の皆さまには、ご理解とご協力をいただきありがとうございました。</p>
+</article>
+<article class="announcement-item">
+<h3>ホームページリニューアルのお知らせ</h3>
+<p>ホームページをリニューアルしました。当初の予定より公開が遅くなりましたことをお詫び申し上げます。今後も内容の充実と使いやすさの改善に取り組んでまいります。</p>
+</article>
+</div>
+</section>
+
+
+<!-- =========================
+     CURRENT DEVELOPMENT WORKS
+========================= -->
+
+<section class="works-count">
+
+
+<p class="works-label">
+CURRENT DEVELOPMENT WORKS
+</p>
+
+
+<h2>
+現在の開発作品数
+</h2>
+
+
+<div class="works-number">
+
+<span id="worksCount">
+24
+</span>
+
+<span class="works-unit">
+作品
+</span>
+
+</div>
+
+
+<p class="works-description">
+現在開発・公開している作品の数です。
+</p>
+
+<p class="last-updated">最終更新日：2026年12月21日</p>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+© BAINARI
+
+</footer>
+
+
 <script>
-const revealItems=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window){
- const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target)}}),{threshold:.12});
- revealItems.forEach(item=>io.observe(item));
-}else{revealItems.forEach(item=>item.classList.add('visible'))}
+
+/* =========================
+   ハンバーガーメニュー
+========================= */
+
+const menuButton =
+    document.getElementById("menuButton");
+
+const mobileMenu =
+    document.getElementById("mobileMenu");
+
+
+menuButton.addEventListener(
+    "click",
+    function(){
+
+        mobileMenu.classList.toggle("active");
+
+        menuButton.classList.toggle("active");
+
+        const isOpen =
+            mobileMenu.classList.contains("active");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            isOpen
+        );
+
+    }
+);
+
+
+/* =========================
+   メニューリンクを押したら閉じる
+========================= */
+
+mobileMenu
+    .querySelectorAll("a")
+    .forEach(function(link){
+
+        link.addEventListener(
+            "click",
+            function(){
+
+                mobileMenu.classList.remove("active");
+
+                menuButton.classList.remove("active");
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            }
+        );
+
+    });
+
+
+/* =========================
+   外側をクリックしたら閉じる
+========================= */
+
+document.addEventListener(
+    "click",
+    function(event){
+
+        if(
+            !mobileMenu.contains(event.target) &&
+            !menuButton.contains(event.target)
+        ){
+
+            mobileMenu.classList.remove("active");
+
+            menuButton.classList.remove("active");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+    }
+);
+
 </script>
 
-<!-- Existing site-wide functions: access logging, maintenance control, and cookie consent -->
+
+
 <script src="https://bainarinoakaunto.github.io/iroiro-group-Project/access-log.js" defer></script>
 <script src="https://bainarinoakaunto.github.io/iroiro-group-Project/maintenance.js?v=20261224-3" data-bainari-service-id="labo" defer></script>
 <script src="https://bainarinoakaunto.github.io/cookie-consent.js?v=20261225-2" defer data-site-cookie-consent></script>
