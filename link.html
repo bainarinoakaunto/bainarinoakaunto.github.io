@@ -626,6 +626,24 @@ nav a:hover{
 .links .link-box:hover p{color:#263f5e!important}
 .links .link-box .new,
 .links .link-box .alpha-badge{color:#fff!important}
+
+/* 背景動画をLEDビジョン風に表示 */
+.hero{background:#050b16}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle,rgba(110,190,255,.22) 0 1px,transparent 1.7px) 0 0/5px 5px,
+    repeating-linear-gradient(to bottom,rgba(255,255,255,.055) 0 1px,transparent 1px 4px),
+    linear-gradient(110deg,rgba(0,110,255,.08),transparent 35%,rgba(0,220,190,.07));
+  opacity:.58;
+  mix-blend-mode:screen;
+}
+.hero .content,.hero .links{position:relative;z-index:1}
+.bg-video{filter:saturate(1.35) contrast(1.12) brightness(.78)}
 </style>
 
 </head>
