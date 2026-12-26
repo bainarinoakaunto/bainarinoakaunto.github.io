@@ -31,3 +31,22 @@ footer a{color:#fff}
 @media(max-width:900px){header{min-height:68px;padding:8px 16px!important}header:before{font-size:22px}header:after{top:calc(50% + 17px)}nav{display:none!important}.menu-button{display:flex!important}.mobile-menu{position:absolute!important}}
 @media(max-width:700px){main{padding:44px 17px 56px}.card,.panel{padding:22px!important}footer{padding:30px 18px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Page-specific color alignment */
+.title,.project h2,.guide h2,.news h2,.document h2,.contact-box h2,
+.card h2,.activity-policy-card h2,.detail-question,.system-section-title{
+ color:var(--bn-blue-dark)!important
+}
+.project,.guide,.news,.document,.contact-box,.form-wrapper,.detail-box,
+.answer-box,.info-box,.link-box,.card{
+ background:#fff!important;border:1px solid var(--bn-line)!important;
+ border-radius:10px!important;box-shadow:0 6px 22px rgba(16,44,86,.045)!important
+}
+.tag,.pdf-button,.contact-link,.back-button,.form-button{
+ background:var(--bn-blue)!important;color:#fff!important;border-color:var(--bn-blue)!important
+}
+.news a,.document a,.project a,.guide a{color:var(--bn-blue)}
+.news-date,.date,.from,.answer-date{color:var(--bn-muted)!important}
+.hero .content{color:#fff}
+.hero .button,.hero a.button{background:#fff!important;color:var(--bn-blue-dark)!important;border:1px solid #fff!important}
+.hero .works-count,.hero .works-number{color:#fff}
