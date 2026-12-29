@@ -10,33 +10,29 @@
  */
 
 const JAPAN_METRICS = {
-  title: '日本国内のサイバー脅威観測',
-  metricName: '不審なアクセス観測件数',
-  unit: '件 / 日・IPアドレス',
-  observationPeriod: '2019～2025年（年次）',
+  title: '日本国内の不審なアクセス観測',
+  metricName: '警察庁センサーが検知した不審なアクセス',
+  unit: '件 / IPアドレス',
+  observationPeriod: '令和元年～令和7年（年次）',
   latestYear: 2025,
-  latestValue: 6862.1,
+  latestValue: 9606,
   series: [
-    { year: 2019, label: '2019', value: 3374 },
-    { year: 2020, label: '2020', value: 5054 },
-    { year: 2021, label: '2021', value: 4788 },
-    { year: 2022, label: '2022', value: 5022 },
-    { year: 2023, label: '2023', value: 6192 },
-    { year: 2024, label: '2024', value: 6634 },
-    { year: 2025, label: '2025', value: 6862.1 }
+    { year: 2019, label: 'R1', value: 4192 },
+    { year: 2020, label: 'R2', value: 6506 },
+    { year: 2021, label: 'R3', value: 7335 },
+    { year: 2022, label: 'R4', value: 7708 },
+    { year: 2023, label: 'R5', value: 9145 },
+    { year: 2024, label: 'R6', value: 9520 },
+    { year: 2025, label: 'R7', value: 9606 }
   ],
   sources: [
     {
-      name: '警察庁「令和7年におけるサイバー空間をめぐる脅威の情勢」図表14',
+      name: '警察庁「令和7年におけるサイバー空間をめぐる脅威の情勢」図表13',
       url: 'https://www.npa.go.jp/publications/statistics/cybersecurity/data/R7/R07_cyber_jousei.pdf',
-      description: 'NICTが検知した不審なアクセス観測件数（1日・1IPアドレス当たり）'
-    },
-    {
-      name: 'NICTER観測レポート',
-      url: 'https://www.nicter.jp/report',
-      description: 'ダークネット等で観測したサイバー攻撃関連通信の年次レポート'
+      description: '警察庁設置センサーで検知した不審なアクセス（年次値）'
     }
-  ]
+  ],
+  attribution: '出典：警察庁「令和7年におけるサイバー空間をめぐる脅威の情勢」図表13。公表数値をもとにBAINARIが独自にグラフ化。'
 };
 
 const PROP_LAST_CHECKED = 'JAPAN_METRICS_LAST_CHECKED';
@@ -114,7 +110,7 @@ function getDashboardData() {
     lastCheckedAt: props.getProperty(PROP_LAST_CHECKED) || null,
     metric: JAPAN_METRICS,
     sourceStatus: sourceStatus,
-    updatePolicy: '毎時、公式情報源への接続状況を確認。統計値は情報源が公表した年次値のみ反映。'
+    updatePolicy: '毎時、警察庁公式資料への接続状況を確認。統計値は公表済み年次値のみ反映。'
   };
 }
 
