@@ -37,12 +37,94 @@ const JAPAN_METRICS = {
   url: 'https://www.npa.go.jp/publications/statistics/cybersecurity/data/R7/R07_cyber_jousei.pdf'
 };
 
+/**
+ * 初期セットアップ（最初に1回だけ手動実行）
+ * - 保存用JSONファイルをGoogle Driveに自動作成／再利用
+ * - 保存先ファイルIDをスクリプトプロパティに登録
+ * - 既存の同じ更新トリガーを整理して、1時間ごとのトリガーを1つ作成
+ * - 初回データ取得を実行
+ *
+ * 何度実行しても、保存ファイルやトリガーが重複しないようにします。
+ */
 function setupHourlyTrigger() {
-  ScriptApp.getProjectTriggers().forEach(function(t) {
-    if (t.getHandlerFunction() === SI_CONFIG.triggerHandler) ScriptApp.deleteTrigger(t);
+  var setup = ensureStorageFile_();
+
+  var existing = ScriptApp.getProjectTriggers();
+  existing.forEach(function(t) {
+    if (t.getHandlerFunction() === SI_CONFIG.triggerHandler) {
+      ScriptApp.deleteTrigger(t);
+    }
   });
-  ScriptApp.newTrigger(SI_CONFIG.triggerHandler).timeBased().everyHours(1).create();
-  refreshSecurityIntelligence();
+
+  ScriptApp.newTrigger(SI_CONFIG.triggerHandler)
+    .timeBased()
+    .everyHours(1)
+    .create();
+
+  var result = refreshSecurityIntelligence();
+  Logger.log('BAINARI SECURITY INTELLIGENCE セットアップ完了');
+  Logger.log('保存ファイル: ' + setup.getName());
+  Logger.log('時間トリガー: 1時間ごと');
+  Logger.log('NVD取得: ' + (result.nvd && result.nvd.ok ? '成功' : '未完了'));
+  Logger.log('CISA KEV取得: ' + (result.kev && result.kev.ok ? '成功' : '未完了'));
+  Logger.log('注意: HTMLファイル「index」の作成とウェブアプリのデプロイは、Apps Scriptの画面で別途必要です。');
+  return {
+    success: true,
+    storageFileCreatedOrFound: true,
+    triggerInstalled: true,
+    initialFetch: {
+      nvd: !!(result.nvd && result.nvd.ok),
+      kev: !!(result.kev && result.kev.ok)
+    },
+    message: '保存ファイルと1時間ごとの更新トリガーを準備しました。'
+  };
+}
+
+/**
+ * 保存先ファイルがなければGoogle Driveに自動作成します。
+ */
+function ensureStorageFile_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('SI_DATA_FILE_ID');
+
+  if (id) {
+    try {
+      var saved = DriveApp.getFileById(id);
+      if (!saved.isTrashed()) return saved;
+    } catch (e) {
+      // 登録済みIDが無効な場合はファイル名で再検索します。
+    }
+  }
+
+  var files = DriveApp.getFilesByName(SI_CONFIG.dataFileName);
+  while (files.hasNext()) {
+    var candidate = files.next();
+    if (!candidate.isTrashed()) {
+      props.setProperty('SI_DATA_FILE_ID', candidate.getId());
+      return candidate;
+    }
+  }
+
+  var initial = {
+    ok: true,
+    project: 'BAINARI SECURITY INTELLIGENCE',
+    generatedAt: null,
+    lastSuccessfulUpdate: null,
+    updateWindowDays: SI_CONFIG.lookbackDays,
+    nvd: {ok:false, fetched:0, message:'初回取得待ち'},
+    kev: {ok:false, total:0, message:'初回取得待ち'},
+    vulnerabilities: [],
+    japanMetric: JAPAN_METRICS,
+    setupRequired: true,
+    notice: '初期ファイルを作成しました。初回データ取得中、または取得待ちです。'
+  };
+  var file = DriveApp.createFile(
+    SI_CONFIG.dataFileName,
+    JSON.stringify(initial),
+    MimeType.PLAIN_TEXT
+  );
+  props.setProperty('SI_DATA_FILE_ID', file.getId());
+  return file;
 }
 
 function refreshSecurityIntelligence() {
@@ -183,33 +265,19 @@ function classifyCategory_(text) {
 }
 
 function readStoredData_() {
-  var id = PropertiesService.getScriptProperties().getProperty('SI_DATA_FILE_ID');
-  if (id) {
-    try {
-      var file = DriveApp.getFileById(id);
-      return JSON.parse(file.getBlob().getDataAsString('UTF-8'));
-    } catch (e) {}
+  try {
+    var file = ensureStorageFile_();
+    return JSON.parse(file.getBlob().getDataAsString('UTF-8'));
+  } catch (e) {
+    Logger.log('保存データの読み込みに失敗: ' + e);
+    return null;
   }
-  var files = DriveApp.getFilesByName(SI_CONFIG.dataFileName);
-  if (files.hasNext()) {
-    var f = files.next();
-    PropertiesService.getScriptProperties().setProperty('SI_DATA_FILE_ID', f.getId());
-    return JSON.parse(f.getBlob().getDataAsString('UTF-8'));
-  }
-  return null;
 }
 
 function writeStoredData_(data) {
   var content = JSON.stringify(data);
-  var id = PropertiesService.getScriptProperties().getProperty('SI_DATA_FILE_ID');
-  if (id) {
-    try {
-      DriveApp.getFileById(id).setContent(content);
-      return;
-    } catch (e) {}
-  }
-  var file = DriveApp.createFile(SI_CONFIG.dataFileName, content, MimeType.PLAIN_TEXT);
-  PropertiesService.getScriptProperties().setProperty('SI_DATA_FILE_ID', file.getId());
+  var file = ensureStorageFile_();
+  file.setContent(content);
 }
 
 function getDashboardData() {
