@@ -15,7 +15,12 @@ a{color:#1769aa;text-decoration:none}a:hover{text-decoration:underline}.shell{ma
 footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:#77899a;font-size:10px}
 @media(max-width:760px){.shell{padding:0 15px 36px}.hero{padding:25px 20px}.cards{grid-template-columns:repeat(3,1fr)}.topnav{gap:12px}}
 @media(max-width:560px){.topbar{padding:15px 0;align-items:flex-start;flex-direction:column}.topnav{flex-wrap:wrap}.cards{grid-template-columns:1fr}.card{padding:13px}.number{font-size:26px}.item{grid-template-columns:1fr auto;gap:6px}.item .details{grid-column:1/-1}.section-title{align-items:flex-start;flex-direction:column}}
-</style></head><body><div class="shell">
+</style></head><body>
+<!-- BAINARI NEW YEAR COUNTDOWN -->
+<div id="bainari-newyear-countdown" role="status" aria-live="polite" style="box-sizing:border-box;width:100%;padding:10px 16px;text-align:center;background:#123b68;color:#fff;font-family:inherit;font-size:14px;line-height:1.5;"><strong style="margin-right:8px;">🎍 新年まで</strong><span id="bainari-newyear-countdown-value">計算中…</span></div>
+<script>(function(){var b=document.getElementById('bainari-newyear-countdown'),v=document.getElementById('bainari-newyear-countdown-value');if(!b||!v)return;var t=Date.UTC(2026,11,31,15,0,0);function u(){var r=t-Date.now();if(r<=0){if(b.parentNode)b.parentNode.removeChild(b);return false;}var s=Math.floor(r/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),q=s%60;v.textContent=d+'日 '+h+'時間 '+m+'分 '+q+'秒';return true;}if(u()){var i=window.setInterval(function(){if(!u())window.clearInterval(i);},1000);}}());</script>
+<!-- /BAINARI NEW YEAR COUNTDOWN -->
+<div class="shell">
 <header class="topbar"><div class="brand">BAINARI <span>／</span> SECURITY INTELLIGENCE</div><nav class="topnav"><a href="#overview">概要</a><a href="#vulnerabilities">脆弱性情報</a><a href="#sources">情報提供元</a></nav></header>
 <main>
 <section class="hero" id="overview"><div><div class="eyebrow">SECURITY INFORMATION / VULNERABILITY DASHBOARD</div><h1>脆弱性情報を、<br>わかりやすく確認。</h1><p>国内外の公的機関が公開する脆弱性情報を整理し、CVE番号・深刻度・分類・既知の悪用情報から確認できるダッシュボードです。</p><div class="hero-note"><span class="dot"></span><span id="status">公開データの状態を確認中</span></div></div></section>
