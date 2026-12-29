@@ -366,6 +366,19 @@ main{
    FOOTER
 ========================= */
 
+
+/* NEWS FILTER */
+.news-filter{margin:-12px 0 30px;padding:22px 25px;background:#fff;border:1px solid #dce9e7;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.045);}
+.news-filter h2{margin:0 0 16px;color:#006F68;font-size:20px;}
+.news-filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.news-filter label{display:flex;flex-direction:column;gap:7px;color:#334542;font-size:13px;font-weight:700;}
+.news-filter select{width:100%;min-height:44px;padding:9px 35px 9px 11px;border:1px solid #cbd9d6;border-radius:7px;background:#fff;color:#222;font:inherit;font-size:14px;}
+.news-filter-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;color:#62716e;font-size:13px;}
+#newsFilterReset{padding:8px 15px;border:1px solid #079C94;border-radius:20px;background:#fff;color:#006F68;font-weight:700;cursor:pointer;}
+#newsFilterReset:hover{background:#f0f8f7;}
+.news-no-results{padding:28px 15px;margin-bottom:25px;border:1px dashed #a9c7c2;border-radius:10px;color:#53615e;text-align:center;}
+@media(max-width:700px){.news-filter{padding:18px 15px;margin-top:-8px;}.news-filter-grid{grid-template-columns:1fr;gap:11px;}.news-filter-bottom{align-items:flex-start;flex-direction:column;}#newsFilterReset{align-self:flex-end;}}
+
 footer{
     text-align:center;
 
@@ -877,6 +890,18 @@ Contact
 <main>
 
     <div class="title">NEWS</div>
+
+    <section class="news-filter" aria-label="お知らせ検索">
+      <h2>お知らせを検索</h2>
+      <div class="news-filter-grid">
+        <label>カテゴリ<select id="newsCategory"><option value="">すべてのカテゴリ</option><option value="活動">活動</option><option value="システム・メンテナンス">システム・メンテナンス</option><option value="サービス">サービス</option><option value="ホームページ">ホームページ</option><option value="制作・公開">制作・公開</option><option value="その他">その他</option></select></label>
+        <label>年度（4月〜翌3月）<select id="newsFiscalYear"><option value="">すべての年度</option></select></label>
+        <label>月<select id="newsMonth"><option value="">すべての月</option></select></label>
+      </div>
+      <div class="news-filter-bottom"><span id="newsResultCount" aria-live="polite">お知らせを読み込み中…</span><button type="button" id="newsFilterReset">条件をクリア</button></div>
+    </section>
+    <p id="newsNoResults" class="news-no-results" hidden>該当するお知らせはありません。検索条件を変更してください。</p>
+
     
     <!-- NEWS：2026.12.29 20:58 活動再開 -->
     <article class="news">
@@ -2017,6 +2042,50 @@ Contact
     © BAINARI
 </footer>
 
+
+<script>
+(function(){
+ var cards=Array.prototype.slice.call(document.querySelectorAll('main article.news'));
+ var categoryEl=document.getElementById('newsCategory'), fiscalEl=document.getElementById('newsFiscalYear'), monthEl=document.getElementById('newsMonth');
+ var countEl=document.getElementById('newsResultCount'), emptyEl=document.getElementById('newsNoResults'), resetEl=document.getElementById('newsFilterReset');
+ var records=[];
+ function categoryOf(t){
+  if(/活動再開|活動休止|活動について|ライブ配信|SNS活動/.test(t)) return '活動';
+  if(/メンテナンス|脆弱性|セキュリティ|障害|復旧|システム切り替え|利用停止/.test(t)) return 'システム・メンテナンス';
+  if(/株シミュレーター|サービス|提供停止|提供再開/.test(t)) return 'サービス';
+  if(/ホームページ|NEWSページ|Linkページ|Statusページ|サイト/.test(t)) return 'ホームページ';
+  if(/ブログ|動画|コンテンツ|制作|公開化|公開のお知らせ/.test(t)) return '制作・公開';
+  return 'その他';
+ }
+ cards.forEach(function(card){
+  var d=card.querySelector('.date, .news-date'), m=d&&(d.textContent||'').match(/(20\d{2})[.年\/-]\s*(\d{1,2})[.月\/-]\s*(\d{1,2})?/);
+  if(!m) return;
+  var y=Number(m[1]), mo=Number(m[2]); if(mo<1||mo>12) return;
+  records.push({element:card,year:y,month:mo,fiscalYear:mo>=4?y:y-1,category:categoryOf(card.textContent||'')});
+ });
+ var years=[], months=[];
+ records.forEach(function(r){
+  if(years.indexOf(r.fiscalYear)<0) years.push(r.fiscalYear);
+  var v=r.year+'-'+('0'+r.month).slice(-2);
+  if(!months.some(function(x){return x.value===v;})) months.push({value:v,label:r.year+'年'+r.month+'月'});
+ });
+ years.sort(function(a,b){return b-a;}); months.sort(function(a,b){return a.value<b.value?1:-1;});
+ years.forEach(function(y){var o=document.createElement('option');o.value=String(y);o.textContent=y+'年度';fiscalEl.appendChild(o);});
+ months.forEach(function(m){var o=document.createElement('option');o.value=m.value;o.textContent=m.label;monthEl.appendChild(o);});
+ function apply(){
+  var c=categoryEl.value,f=fiscalEl.value,m=monthEl.value,n=0;
+  records.forEach(function(r){
+   var key=r.year+'-'+('0'+r.month).slice(-2);
+   var show=(!c||r.category===c)&&(!f||String(r.fiscalYear)===f)&&(!m||key===m);
+   r.element.hidden=!show;if(show)n++;
+  });
+  countEl.textContent='該当するお知らせ：'+n+'件（全'+records.length+'件）';emptyEl.hidden=n!==0;
+ }
+ categoryEl.addEventListener('change',apply);fiscalEl.addEventListener('change',apply);monthEl.addEventListener('change',apply);
+ resetEl.addEventListener('click',function(){categoryEl.value='';fiscalEl.value='';monthEl.value='';apply();});
+ apply();
+})();
+</script>
 
 <script>
 
