@@ -320,6 +320,39 @@ footer{
 </head>
 
 <body>
+<!-- BAINARI NEW YEAR COUNTDOWN -->
+<div id="bainari-newyear-countdown" role="status" aria-live="polite" style="box-sizing:border-box;width:100%;padding:10px 16px;text-align:center;background:#123b68;color:#fff;font-family:inherit;font-size:14px;line-height:1.5;">
+  <strong style="margin-right:8px;">🎍 新年まで</strong><span id="bainari-newyear-countdown-value">計算中…</span>
+</div>
+<script>
+(function () {
+  var banner = document.getElementById('bainari-newyear-countdown');
+  var value = document.getElementById('bainari-newyear-countdown-value');
+  if (!banner || !value) return;
+  var target = Date.UTC(2026, 11, 31, 15, 0, 0);
+  function updateCountdown() {
+    var remaining = target - Date.now();
+    if (remaining <= 0) {
+      if (banner.parentNode) banner.parentNode.removeChild(banner);
+      return false;
+    }
+    var totalSeconds = Math.floor(remaining / 1000);
+    var days = Math.floor(totalSeconds / 86400);
+    var hours = Math.floor((totalSeconds % 86400) / 3600);
+    var minutes = Math.floor((totalSeconds % 3600) / 60);
+    var seconds = totalSeconds % 60;
+    value.textContent = days + '日 ' + hours + '時間 ' + minutes + '分 ' + seconds + '秒';
+    return true;
+  }
+  if (updateCountdown()) {
+    var timer = window.setInterval(function () {
+      if (!updateCountdown()) window.clearInterval(timer);
+    }, 1000);
+  }
+}());
+</script>
+<!-- /BAINARI NEW YEAR COUNTDOWN -->
+
 
 <header>
 
