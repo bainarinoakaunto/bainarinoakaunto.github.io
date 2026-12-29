@@ -1297,6 +1297,59 @@ footer{
 
 <script src="https://bainarinoakaunto.github.io/iroiro-group-Project/maintenance.js?v=20261224-3" data-bainari-service-id="laboStatus"></script>
 <link rel="stylesheet" href="/site-theme.css?v=20261226-4">
+
+<style id="status-readability-overrides">
+/* 読みやすさ改善：文字色・ステータス表示・カード内の重なりを調整 */
+body{background:#0b1220;color:#f1f5f9;}
+.title,.status-heading,.system-section-title,.service-title{color:#f8fafc;}
+.description{color:#c0ccda;}
+.meta,#system{color:#cbd5e1;}
+.monitoring-notice{background:#172235;border-color:#34465f;border-left-color:#38bdf8;color:#e2eaf4;}
+.monitoring-notice-icon{color:#7dd3fc;}
+.status-heading::after,.system-section-title::after{background:#40516a;}
+.system-section-title::before{background:#38bdf8;}
+.status-card{background:#151f30;border-color:#35445a;box-shadow:0 3px 14px rgba(0,0,0,.28);}
+.status-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.service-title{color:#f8fafc;line-height:1.45;}
+.service-title span:last-child{overflow-wrap:anywhere;word-break:normal;}
+.card-top{align-items:flex-start;flex-wrap:wrap;row-gap:12px;}
+.service-title{flex:1 1 155px;}
+.service-status{flex:0 1 auto;white-space:normal;line-height:1.45;}
+.status-card .service-status{background:#123d35;color:#b9f5df;border:1px solid #24745f;}
+.status-card.warning .service-status{background:#493414;color:#ffe0a3;border-color:#8b6428;}
+.status-card.error .service-status{background:#4a2030;color:#ffd0df;border-color:#91415f;}
+.status-card.maintenance .service-status{background:#1d3855;color:#d2e8ff;border-color:#426c98;}
+.status-dot{color:#07130f;background:#6ee7b7;}
+.status-card.warning .status-dot{background:#fbbf24;color:#241600;}
+.status-card.error .status-dot{background:#fb8eae;color:#2b0715;}
+.status-card.maintenance .status-dot{background:#93c5fd;color:#071a30;}
+.uptime span,.status-card.warning .uptime span,.status-card.error .uptime span,.status-card.maintenance .uptime span{background:#34445a;}
+.uptime-labels{color:#b5c2d2;}
+#noTempSystemMsg{color:#d4deeb;font-size:14px;line-height:1.7;}
+.admin-filter{background:#151f30;border-color:#35445a;}
+.admin-filter-label,.filter-count{color:#c2cede;}
+.filter-button{background:#202d40;border-color:#50627b;color:#e5edf7;}
+.filter-button:hover{border-color:#7dd3fc;color:#fff;}
+.filter-button.active{background:#075e59;border-color:#5eead4;color:#fff;}
+.filter-empty{color:#d0dbea;border-color:#50627b;}
+.bar-tooltip{background:#f8fafc;color:#172033;border-color:#cbd5e1;}
+.report-box{background:#172235;border-color:#35445a;border-top-color:#38bdf8;}
+.report-box h3{color:#7dd3fc;}
+.report-box p{color:#e2eaf4;}
+.close-btn{color:#e2eaf4;}
+footer{color:#aab8ca;}
+.service-title a:focus-visible,.filter-button:focus-visible,.report-btn:focus-visible,.close-btn:focus-visible{outline:3px solid #fbbf24;outline-offset:3px;}
+@media(max-width:700px){
+ .card-top{align-items:flex-start;}
+ .service-title{flex-basis:100%;}
+ .service-status{margin-left:41px;}
+ .uptime-labels{font-size:10px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .status-card,.maintenance-cta,.uptime span{transition:none;}
+}
+</style>
+
 </head>
 
 
