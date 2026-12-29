@@ -62,7 +62,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:v
 <main>
   <div class="section-head">
     <h2>観測サマリー</h2>
-    <span class="small">統計の対象：2019～2025年</span>
+    <span class="small">統計の対象：令和元年～令和7年</span>
   </div>
   <section class="cards" aria-label="最新観測値">
     <div class="card">
@@ -73,7 +73,7 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:v
     <div class="card">
       <div class="card-label">統計の対象年</div>
       <div class="big" id="latestYear">2025年</div>
-      <div class="unit">NICTの観測に基づく年次指標</div>
+      <div class="unit">警察庁設置センサーによる年次指標</div>
     </div>
     <div class="card">
       <div class="card-label">情報源の最終確認</div>
@@ -84,16 +84,16 @@ footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:v
 
   <section class="chart-card" aria-labelledby="chartHeading">
     <div class="chart-title">
-      <strong id="chartHeading">不審なアクセス観測件数の推移</strong>
-      <span class="legend">単位：件 / 日・IPアドレス</span>
+      <strong id="chartHeading">警察庁センサーが検知した不審なアクセス</strong>
+      <span class="legend">単位：件 / IPアドレス</span>
     </div>
-    <div class="bars" id="chart" role="img" aria-label="2019年から2025年までの不審なアクセス観測件数の棒グラフ"></div>
-    <p class="small" style="margin:14px 0 0">数値は警察庁公表資料に掲載されたNICTの年次観測値です。</p>
+    <div class="bars" id="chart" role="img" aria-label="令和元年から令和7年までの警察庁センサー検知数の棒グラフ"></div>
+    <p class="small" style="margin:14px 0 0">出典：警察庁「令和7年におけるサイバー空間をめぐる脅威の情勢」図表13。公表数値をもとにBAINARIが独自にグラフ化しています。</p>
   </section>
 
   <section class="note">
     <strong>数値の読み方・重要な注意</strong>
-    <p>このグラフは「日本国内の観測網で確認された不審なアクセス」の指標であり、日本を標的とした攻撃の総数や、攻撃成功数・被害件数を示すものではありません。単位は「1日・1IPアドレス当たり」です。また、公式統計は年次で公表されるため、画面の確認時刻が更新されても、観測値そのものが毎時増えるわけではありません。</p>
+    <p>このグラフは警察庁が全国の警察施設のインターネット接続点に設置したセンサーで検知した不審なアクセスの指標です。日本国内で発生した攻撃の総数、攻撃成功数、被害件数を示すものではありません。公表資料の数値を独自にグラフ化しています。統計値は年次公表のため、情報源の確認時刻が更新されても観測値そのものが毎時増えるわけではありません。</p>
   </section>
 
   <section class="sources">
