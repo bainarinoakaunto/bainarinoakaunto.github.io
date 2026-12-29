@@ -56,9 +56,26 @@ header{
     z-index:1000;
 
     display:flex;
-    justify-content:flex-end;
-    align-items:flex-start;
+    justify-content:space-between;
+    align-items:center;
 }
+
+#newYearCountdown{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-height:48px;
+    padding:7px 14px;
+    border-radius:8px;
+    background:#063b58;
+    color:#fff;
+    box-shadow:0 3px 12px rgba(0,0,0,.20);
+    font-size:13px;
+    font-weight:700;
+    line-height:1.4;
+}
+#newYearCountdown .countdown-label{white-space:nowrap;opacity:.9}
+#newYearCountdown .countdown-time{font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.04em}
 
 
 /* =========================
@@ -585,7 +602,18 @@ footer{
 
     header{
         padding:4px 8px;
+        justify-content:flex-start;
+        align-items:flex-start;
     }
+    #newYearCountdown{
+        min-height:44px;
+        max-width:calc(100vw - 72px);
+        padding:6px 9px;
+        gap:6px;
+        font-size:11px;
+    }
+    #newYearCountdown .countdown-label{white-space:normal;}
+    #newYearCountdown .countdown-time{font-size:11px;}
 
 
     nav{
@@ -691,6 +719,10 @@ footer{
 
 <header>
 
+<div id="newYearCountdown" role="status" aria-live="off">
+    <span class="countdown-label">🎍 新年まで</span>
+    <span class="countdown-time" id="newYearCountdownTime">計算中…</span>
+</div>
 
 <!-- =========================
      PC MENU
@@ -1155,6 +1187,41 @@ CURRENT DEVELOPMENT WORKS
 
 
 <script>
+
+/* =========================
+   新年カウントダウン（日本時間）
+========================= */
+(function(){
+    var banner = document.getElementById("newYearCountdown");
+    var output = document.getElementById("newYearCountdownTime");
+    if(!banner || !output) return;
+
+    // 2027年1月1日 00:00:00（日本標準時）
+    var newYear = Date.UTC(2026, 11, 31, 15, 0, 0);
+    var timer = null;
+
+    function updateCountdown(){
+        var remaining = newYear - Date.now();
+        if(remaining <= 0){
+            banner.remove();
+            if(timer) clearInterval(timer);
+            return;
+        }
+        var totalSeconds = Math.floor(remaining / 1000);
+        var days = Math.floor(totalSeconds / 86400);
+        var hours = Math.floor((totalSeconds % 86400) / 3600);
+        var minutes = Math.floor((totalSeconds % 3600) / 60);
+        var seconds = totalSeconds % 60;
+        output.textContent = days + "日 " +
+            String(hours).padStart(2,"0") + ":" +
+            String(minutes).padStart(2,"0") + ":" +
+            String(seconds).padStart(2,"0");
+    }
+
+    updateCountdown();
+    timer = setInterval(updateCountdown, 1000);
+})();
+
 
 /* =========================
    ハンバーガーメニュー
