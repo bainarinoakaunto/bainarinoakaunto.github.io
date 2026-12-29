@@ -1,208 +1,39 @@
 <!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<title>日本のサイバー脅威観測 | BAINARI SECURITY INTELLIGENCE</title>
+<title>BAINARI SECURITY INTELLIGENCE</title>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#0d1726;--panel2:#111f32;--line:#26364b;--text:#edf3fa;--muted:#91a1b5;--blue:#5da9ff;--cyan:#70c8e8;--green:#75c9a8;--amber:#e6b45c;--red:#e35b63}
-*{box-sizing:border-box}
-body{margin:0;background-color:var(--bg);background-image:linear-gradient(rgba(87,119,153,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(87,119,153,.045) 1px,transparent 1px),radial-gradient(ellipse at 50% -25%,#17304a 0%,#080d18 64%);background-size:36px 36px,36px 36px,auto;color:var(--text);font-family:Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.65}
-.wrap{max-width:1120px;margin:auto;padding:34px 22px 56px}
-header{display:flex;justify-content:space-between;align-items:center;gap:18px;border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:20px 0 23px}
-.brand{font-size:12px;letter-spacing:.19em;color:#a8c9e9;font-weight:700}
-h1{font-size:clamp(25px,4vw,38px);line-height:1.25;margin:10px 0 6px;letter-spacing:.015em}
-.sub{color:var(--muted);font-size:14px;margin:0}
-.status{font-size:11px;color:#c2d0df;border:1px solid #46576b;border-left:3px solid var(--red);background:#101b2a;padding:8px 12px;border-radius:2px;white-space:nowrap;letter-spacing:.04em}
-main{padding-top:26px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}
-h2{font-size:17px;margin:0;letter-spacing:.025em}
-.small{font-size:12px;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.card,.chart-card,.note{background:linear-gradient(145deg,rgba(16,29,46,.97),rgba(10,19,32,.98));border:1px solid var(--line);border-radius:3px;padding:19px;box-shadow:0 12px 30px #0002}
-.card{position:relative;overflow:hidden}
-.card:before{content:"";position:absolute;top:0;left:0;width:28px;height:2px;background:var(--blue)}
-.card-label{font-size:11px;color:var(--muted);letter-spacing:.045em}
-.big{font-size:clamp(28px,4vw,39px);font-weight:700;letter-spacing:-.035em;margin:7px 0 0;font-variant-numeric:tabular-nums}
-.unit{font-size:12px;color:var(--muted)}
-.chart-card{margin-top:14px;padding:22px}
-.chart-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px}
-.chart-title strong{font-size:15px}
-.legend{font-size:11px;color:var(--muted)}
-.bars{height:255px;display:flex;align-items:end;gap:clamp(8px,2vw,22px);padding:10px 4px 0;border-bottom:1px solid #3b4b60;background:repeating-linear-gradient(to bottom,transparent 0,transparent 62px,rgba(129,154,181,.08) 63px,transparent 64px)}
-.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;min-width:0}
-.bar-value{font-size:11px;color:#d3deeb;font-variant-numeric:tabular-nums}
-.bar{width:min(54px,75%);min-height:3px;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#7bc8e7,#327dbb);box-shadow:0 0 16px #3a9bd022}
-.bar-wrap:last-child .bar{background:linear-gradient(180deg,#e16c72,#a63e4b);box-shadow:0 0 18px #e35b6330}
-.bar-year{font-size:12px;color:var(--muted);padding-top:8px}
-.note{margin-top:14px;border-left:3px solid var(--amber);border-radius:2px}
-.note strong{display:block;color:var(--amber);font-size:13px;margin-bottom:5px}
-.note p{font-size:13px;color:#c2cfdd;margin:0}
-.sources{margin-top:22px}
-.sources ul{padding-left:19px;margin:9px 0}
-a{color:#83bff0;text-decoration:none}
-a:hover{text-decoration:underline;color:#b2dcff}
-footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:12px}
-#updateText{font-variant-numeric:tabular-nums}
-@media(max-width:700px){.wrap{padding:23px 15px 40px}header{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:1fr}.card{padding:15px}.bars{height:220px;gap:7px}.bar-value{font-size:10px}.bar-year{font-size:11px}.chart-card{padding:15px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <div>
-    <div class="brand">BAINARI / SECURITY INTELLIGENCE　—　JAPAN MONITOR</div>
-    <h1>日本のサイバー脅威観測</h1>
-    <p class="sub">国内の観測データをもとに、不審なアクセスの推移を確認します。</p>
-  </div>
-  <div class="status" id="connectionStatus">公開統計データ</div>
-</header>
-
+:root{color-scheme:dark;--bg:#080d18;--panel:#101b2b;--line:#29394d;--text:#edf3fa;--muted:#9aaabd;--blue:#72b8f5;--red:#e35b63;--amber:#e6b45c;--green:#75c9a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#18324c,#080d18 65%);color:var(--text);font:14px/1.65 Arial,"Yu Gothic",sans-serif}
+.wrap{max-width:1220px;margin:auto;padding:28px 20px 55px}header{border-top:3px solid var(--red);border-bottom:1px solid var(--line);padding:18px 0 22px;display:flex;justify-content:space-between;gap:18px;align-items:center}
+.brand{font-size:11px;letter-spacing:.2em;color:#a8c9e9;font-weight:bold}h1{font-size:clamp(25px,4vw,38px);margin:7px 0 2px;line-height:1.25}h2{font-size:18px;margin:0 0 13px}.muted,.sub{color:var(--muted)}.sub{margin:0}.status{border:1px solid #43546a;border-left:3px solid var(--amber);padding:7px 11px;font-size:11px;white-space:nowrap}
+main{padding-top:24px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 15px}.toolbar input,.toolbar select{background:#0d1726;border:1px solid #34465b;color:var(--text);padding:10px 12px;border-radius:3px;min-height:40px}.toolbar input{flex:1;min-width:220px}.toolbar select{min-width:145px}
+button{background:#19314a;border:1px solid #42617e;color:#eaf4ff;padding:9px 14px;border-radius:3px;cursor:pointer}button:hover{background:#244767}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.card,.panel{background:linear-gradient(145deg,#111f31,#0c1624);border:1px solid var(--line);padding:16px;border-radius:3px}.label{font-size:11px;color:var(--muted)}.number{font-size:30px;font-weight:bold;font-variant-numeric:tabular-nums;margin-top:5px}.panel{margin-top:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.list{display:grid;gap:8px}.item{border:1px solid #26384c;background:#0b1421;padding:13px;display:grid;grid-template-columns:125px 1fr auto;gap:12px;align-items:start}.cve{font-weight:bold;color:#9bcfff}.sev{font-size:11px;padding:3px 7px;border:1px solid #526176;white-space:nowrap}.critical{color:#ff8c91;border-color:#a34b55}.high{color:#ffc27b;border-color:#93683c}.medium{color:#f1d68c;border-color:#806e3f}.low{color:#9ed5b8;border-color:#47745f}.item p{margin:4px 0;color:#c0ccda;font-size:12px}.meta{font-size:11px;color:var(--muted)}a{color:#8dc8fa;text-decoration:none}a:hover{text-decoration:underline}.empty{padding:28px;text-align:center;color:var(--muted)}.warning{border-left:3px solid var(--amber);font-size:12px;color:#c3cfdd}.source{font-size:12px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:25px;padding-top:15px;color:var(--muted);font-size:11px}
+@media(max-width:760px){.wrap{padding:20px 13px 40px}header{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.item{grid-template-columns:1fr auto;gap:5px}.item .details{grid-column:1/-1}.number{font-size:25px}}
+</style></head><body><div class="wrap">
+<header><div><div class="brand">BAINARI / SECURITY INTELLIGENCE</div><h1>脆弱性・サイバー脅威情報</h1><p class="sub">公開情報を整理し、更新状況と防御対応の優先確認を支援します。</p></div><div class="status" id="status">データを読み込み中</div></header>
 <main>
-  <div class="section-head">
-    <h2>観測サマリー</h2>
-    <span class="small">統計の対象：令和元年～令和7年</span>
-  </div>
-  <section class="cards" aria-label="最新観測値">
-    <div class="card">
-      <div class="card-label">最新の公表値（令和7年）</div>
-      <div class="big" id="latestValue">9,606</div>
-      <div class="unit">件 / IPアドレス</div>
-    </div>
-    <div class="card">
-      <div class="card-label">統計の対象年</div>
-      <div class="big" id="latestYear">2025年</div>
-      <div class="unit">警察庁設置センサーによる年次指標</div>
-    </div>
-    <div class="card">
-      <div class="card-label">情報源の最終確認</div>
-      <div class="big" style="font-size:20px" id="updateText">未確認</div>
-      <div class="unit">Apps Scriptによる確認時刻</div>
-    </div>
-  </section>
-
-  <section class="chart-card" aria-labelledby="chartHeading">
-    <div class="chart-title">
-      <strong id="chartHeading">警察庁センサーが検知した不審なアクセス</strong>
-      <span class="legend">単位：件 / IPアドレス</span>
-    </div>
-    <div class="bars" id="chart" role="img" aria-label="令和元年から令和7年までの警察庁センサー検知数の棒グラフ"></div>
-    <p class="small" style="margin:14px 0 0">出典：警察庁「令和7年におけるサイバー空間をめぐる脅威の情勢」図表13。公表数値をもとにBAINARIが独自にグラフ化しています。</p>
-  </section>
-
-  <section class="note">
-    <strong>数値の読み方・重要な注意</strong>
-    <p>このグラフは警察庁が全国の警察施設のインターネット接続点に設置したセンサーで検知した不審なアクセスの指標です。日本国内で発生した攻撃の総数、攻撃成功数、被害件数を示すものではありません。公表資料の数値を独自にグラフ化しています。統計値は年次公表のため、情報源の確認時刻が更新されても観測値そのものが毎時増えるわけではありません。</p>
-  </section>
-
-  <section class="sources">
-    <h2>データ提供元</h2>
-    <ul>
-      <li><a href="https://www.npa.go.jp/publications/statistics/cybersecurity/data/R7/R07_cyber_jousei.pdf" target="_blank" rel="noopener">警察庁「令和7年におけるサイバー空間をめぐる脅威の情勢」</a> — 図表13</li>
-      <li><a href="https://www.npa.go.jp/rules/" target="_blank" rel="noopener">警察庁ウェブサイト利用規約（公共データ利用規約 PDL1.0）</a></li>
-    </ul>
-  </section>
-</main>
-
-<section class="sources" id="legal">
-    <h2>利用条件・権利関係</h2>
-    <ul>
-      <li>本ページはBAINARIが独自に作成した表示画面です。警察庁その他の公的機関が開発・監修・承認したものではありません。</li>
-      <li>警察庁の公表数値を独自にグラフ化しています。出典を明記し、編集・加工したことを表示しています。第三者が権利を有する写真・図版・ロゴ等は転載していません。</li>
-      <li>NICTERの監視システム、ソフトウェア、画面、図版、ソースコードは使用・複製していません。NICTER観測レポートの転載・数値再利用も本ページでは行わず、警察庁公表資料の図表13の数値のみを使用しています。</li>
-      <li>特許・特許出願について、特許権が存在しないことや侵害しないことを保証するものではありません。公開情報の簡易確認だけでは、未公開出願を含む権利調査や実施自由調査（FTO）にはなりません。</li>
-      <li>本ページは情報提供を目的とし、セキュリティ判断、法的判断、被害認定の根拠を保証するものではありません。重要な判断には一次情報と専門家の確認を利用してください。</li>
-    </ul>
-    <p class="small">特許情報の検索：<a href="https://www.j-platpat.inpit.go.jp/" target="_blank" rel="noopener">J-PlatPat</a>（手動検索用。自動巡回・大量取得は行いません）</p>
-  </section>
-
-<footer>
-  <div>BAINARI SECURITY INTELLIGENCE</div>
-  <div>出典：警察庁公表資料（図表13）をもとにBAINARI作成。警察庁とは無関係の独立した情報表示サービスです。</div>
-  <div>本ページの情報は参考情報です。正確性・完全性・最新性を保証せず、利用により生じた損害について責任を負いません。</div>
-</footer>
-</div>
+<div class="toolbar"><input id="search" type="search" placeholder="CVE番号・製品名・キーワードで検索"><select id="category"><option value="">すべての分類</option></select><select id="severity"><option value="">すべての深刻度</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option><option>不明</option></select><select id="range"><option value="all">すべて</option><option value="kev">悪用確認済み（CISA KEV）</option><option value="critical">CRITICAL / HIGH</option></select><button id="reload">再読み込み</button></div>
+<section class="cards">
+<div class="card"><div class="label">表示中の脆弱性</div><div class="number" id="count">—</div></div>
+<div class="card"><div class="label">CISA KEV掲載</div><div class="number" id="kevCount">—</div></div>
+<div class="card"><div class="label">CRITICAL</div><div class="number" id="criticalCount">—</div></div>
+<div class="card"><div class="label">最終データ更新（日本時間）</div><div class="number" style="font-size:17px" id="updated">未確認</div></div>
+</section>
+<section class="panel"><div class="panel-head"><h2>脆弱性情報一覧</h2><span class="source" id="resultInfo"></span></div><div id="items" class="list"><div class="empty">データを読み込んでいます…</div></div></section>
+<section class="panel"><h2>日本国内の不審なアクセス観測</h2><div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="label">警察庁公表・令和7年</div><div class="number">9,606</div><div class="label">件 / IPアドレス</div></div><div class="source">警察庁設置センサーが検知した不審なアクセスの年次指標です。攻撃成功数・被害件数・日本国内の攻撃総数ではありません。<br><a href="https://www.npa.go.jp/publications/statistics/cybersecurity/data/R7/R07_cyber_jousei.pdf" target="_blank" rel="noopener">警察庁公表資料（図表13）</a></div></div></section>
+<section class="panel warning"><strong>利用上の注意</strong><br>この一覧はNVDおよびCISAの公開情報を自動整理した参考情報です。脆弱性が自分の環境に存在するか、実際に悪用されているか、修正が必要かを自動判定するものではありません。製品ベンダーの公式アドバイザリ、利用中のバージョン、構成を必ず確認してください。CISA KEVは既知の悪用実績が掲載されたカタログであり、掲載されていない脆弱性が安全という意味ではありません。</section>
+<section class="panel"><h2>データ提供元・更新方式</h2><div class="source">NVD CVE API 2.0：直近30日間に更新された脆弱性情報を取得。CISA KEV：既知の悪用脆弱性カタログを取得。Apps Scriptの時間主導トリガーで毎時更新し、取得失敗時は前回データを保持します。更新間隔や取得上限により、すべての公開情報が即時・完全に反映されるとは限りません。</div><p class="source"><a href="https://nvd.nist.gov/developers/vulnerabilities" target="_blank" rel="noopener">NVD API</a> ・ <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV Catalog</a></p></section>
+</main><footer>BAINARI SECURITY INTELLIGENCE — 独立した情報整理サービスです。NIST、CISA、警察庁その他の機関による承認・監修を受けたものではありません。正確性・完全性・最新性を保証しません。</footer></div>
 <script>
-/*
- * Apps ScriptをWebアプリとしてデプロイした後、
- * 下のURLを「デプロイURL」に置き換えてください。
- * 例：https://script.google.com/macros/s/...../exec?api=1
- */
-const GAS_API_URL = 'ここにApps ScriptのWebアプリURLを入力?api=1';
-
-const FALLBACK = {
-  lastCheckedAt: null,
-  metric: {
-    latestYear: 2025,
-    latestValue: 9606,
-    series: [
-      {year:2019,value:4192},{year:2020,value:6506},{year:2021,value:7335},
-      {year:2022,value:7708},{year:2023,value:9145},{year:2024,value:9520},
-      {year:2025,value:9606}
-    ]
-  }
-};
-
-function formatDate(value) {
-  if (!value) return '未確認';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '未確認';
-  return new Intl.DateTimeFormat('ja-JP', {
-    year:'numeric',month:'2-digit',day:'2-digit',
-    hour:'2-digit',minute:'2-digit',second:'2-digit',
-    timeZone:'Asia/Tokyo'
-  }).format(date);
-}
-
-function render(data) {
-  const metric = data.metric || FALLBACK.metric;
-  document.getElementById('latestValue').textContent =
-    Number(metric.latestValue).toLocaleString('ja-JP',{maximumFractionDigits:1});
-  document.getElementById('latestYear').textContent = metric.latestYear + '年';
-  document.getElementById('updateText').textContent = formatDate(data.lastCheckedAt);
-
-  const values = metric.series || FALLBACK.metric.series;
-  const max = Math.max.apply(null, values.map(item => Number(item.value)));
-  const chart = document.getElementById('chart');
-  chart.textContent = '';
-  values.forEach(item => {
-    const wrap = document.createElement('div');
-    wrap.className = 'bar-wrap';
-    const value = document.createElement('div');
-    value.className = 'bar-value';
-    value.textContent = Number(item.value).toLocaleString('ja-JP',{maximumFractionDigits:1});
-    const bar = document.createElement('div');
-    bar.className = 'bar';
-    bar.style.height = Math.max(3, Number(item.value) / max * 78) + '%';
-    bar.title = item.year + '年：' + item.value.toLocaleString('ja-JP') + '件';
-    const year = document.createElement('div');
-    year.className = 'bar-year';
-    year.textContent = item.year;
-    wrap.append(value,bar,year);
-    chart.appendChild(wrap);
-  });
-
-  if (data.lastCheckedAt) {
-    document.getElementById('connectionStatus').textContent = 'Apps Script 接続済み';
-  } else {
-    document.getElementById('connectionStatus').textContent = '公表統計データ';
-  }
-}
-
-async function loadData() {
-  render(FALLBACK);
-  if (!GAS_API_URL || GAS_API_URL.indexOf('ここにApps Script') === 0) return;
-  try {
-    const response = await fetch(GAS_API_URL, {cache:'no-store'});
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    const data = await response.json();
-    if (data && data.ok && data.metric) render(data);
-  } catch (error) {
-    document.getElementById('connectionStatus').textContent = '公開統計データ（API未接続）';
-  }
-}
-loadData();
-</script>
-</body>
-</html>
+let allItems=[];
+const $=id=>document.getElementById(id);
+function dateText(v){if(!v)return'未確認';const d=new Date(v);return isNaN(d)?'未確認':new Intl.DateTimeFormat('ja-JP',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Tokyo'}).format(d)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function load(){ $('status').textContent='データ取得中'; const old=document.getElementById('siJsonp');if(old)old.remove();const script=document.createElement('script');script.id='siJsonp';script.src=location.href.split('?')[0]+'?api=1&callback=siReceive&ts='+Date.now();script.onerror=()=>{$('status').textContent='データ取得に失敗';$('items').innerHTML='<div class="empty">Apps Scriptの公開設定・データ取得状況を確認してください。</div>'};document.body.appendChild(script)}
+window.siReceive=function(data){if(!data||!data.ok){$('status').textContent='データ未取得';return}allItems=data.vulnerabilities||[];$('updated').textContent=dateText(data.lastSuccessfulUpdate);$('kevCount').textContent=allItems.filter(x=>x.knownExploited).length.toLocaleString('ja-JP');$('criticalCount').textContent=allItems.filter(x=>x.severity==='CRITICAL').length.toLocaleString('ja-JP');$('status').textContent=data.setupRequired?'初期設定が必要':'最終更新 '+dateText(data.lastSuccessfulUpdate);const cats=[...new Set(allItems.map(x=>x.category||'その他・未分類'))].sort();$('category').innerHTML='<option value="">すべての分類</option>'+cats.map(x=>'<option>'+esc(x)+'</option>').join('');renderList()};
+function renderList(){const q=$('search').value.trim().toLowerCase(),cat=$('category').value,sev=$('severity').value,range=$('range').value;let list=allItems.filter(x=>{const hay=[x.id,x.description,x.category,(x.products||[]).join(' ')].join(' ').toLowerCase();return(!q||hay.includes(q))&&(!cat||x.category===cat)&&(!sev||x.severity===sev)&&(range!=='kev'||x.knownExploited)&&(range!=='critical'||['CRITICAL','HIGH'].includes(x.severity))});$('count').textContent=list.length.toLocaleString('ja-JP');$('resultInfo').textContent='全'+allItems.length.toLocaleString('ja-JP')+'件中 '+list.length.toLocaleString('ja-JP')+'件';if(!list.length){$('items').innerHTML='<div class="empty">該当する情報はありません。</div>';return} $('items').innerHTML=list.slice(0,250).map(x=>{const sev=(x.severity||'不明').toLowerCase();return '<article class="item"><div><a class="cve" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.id)+'</a><div class="meta">'+esc(x.category||'未分類')+'</div></div><div class="details"><div>'+esc(x.description)+'</div><p class="meta">CVSS: '+esc(x.cvss==null?'未評価':x.cvss)+' ・ 公開: '+esc(dateText(x.published))+' ・ 更新: '+esc(dateText(x.lastModified))+(x.knownExploited?' ・ <strong style="color:#ff969a">CISA KEV掲載</strong>':'')+'</p></div><span class="sev '+sev+'">'+esc(x.severity||'不明')+'</span></article>'}).join('');if(list.length>250)$('items').insertAdjacentHTML('beforeend','<div class="empty">表示は先頭250件までです。検索条件を追加してください。</div>')}
+['search','category','severity','range'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderList));$('reload').addEventListener('click',load);load();
+</script></body></html>
