@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b70">
+<title>地震モニター｜BAINARI</title>
+<style>
+:root{--blue:#1768d5;--deep:#123b70;--ink:#172943;--muted:#6c7c91;--line:#e2e9f2;--paper:#f5f8fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.7}
+header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1080px)/2));position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:850;letter-spacing:.1em;color:var(--deep);text-decoration:none}.brand small{display:block;font-size:9px;letter-spacing:.16em;color:#7a8ca5;font-weight:700;line-height:1}
+.header-link{font-size:12px;color:var(--blue);text-decoration:none;font-weight:700}
+main{width:min(1080px,100%);margin:auto;padding:42px 22px 70px}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--blue)}
+h1{font-size:clamp(30px,5vw,43px);line-height:1.25;letter-spacing:-.04em;color:var(--deep);margin:8px 0 10px}
+.lead{color:var(--muted);font-size:14px;margin:0 0 25px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 14px}
+.state{font-size:12px;color:var(--muted)}.state:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#20a36a;margin-right:8px}
+button{border:1px solid #cdd9e8;background:#fff;color:var(--deep);border-radius:6px;padding:9px 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}button:hover{background:#edf4ff;border-color:#a9c6ec}
+.feed{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:82px 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:0 5px 20px rgba(17,43,79,.035)}
+.scale{align-self:start;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;border-radius:7px;background:#edf4ff;color:var(--deep);font-weight:850}
+.scale strong{font-size:22px;line-height:1.2}.scale span{font-size:10px;color:#58718f}
+.meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.tag{font-size:10px;font-weight:800;border-radius:4px;padding:2px 7px;background:#eef3f8;color:#53677f}
+.place{font-size:17px;font-weight:800;color:var(--ink);margin:5px 0 3px}.detail{font-size:12px;color:var(--muted)}
+.empty{background:#fff;border:1px solid var(--line);border-radius:10px;padding:32px;text-align:center;color:var(--muted);font-size:13px}
+.notice{margin-top:22px;padding:16px 18px;background:#eef4fb;border-left:3px solid #6f9bd2;border-radius:5px;color:#53677f;font-size:11px}
+footer{text-align:center;padding:25px;color:#8997a9;font-size:11px;border-top:1px solid var(--line);background:#fff}
+@media(max-width:560px){main{padding:30px 14px 50px}.item{grid-template-columns:65px 1fr;gap:11px;padding:14px 12px}.scale{min-height:62px}.place{font-size:15px}.lead{font-size:13px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">BAINARI<small>EARTHQUAKE MONITOR</small></a><a class="header-link" href="/">ホームページへ戻る</a></header>
+<main>
+<div class="eyebrow">EARTHQUAKE INFORMATION</div>
+<h1>地震モニター</h1>
+<p class="lead">国内で発表された地震情報を、配信形式で時系列に表示します。</p>
+<div class="toolbar"><div class="state" id="state">情報を取得しています</div><button id="refresh" type="button">再読み込み</button></div>
+<section class="feed" id="feed" aria-live="polite"><div class="empty">地震情報を読み込んでいます…</div></section>
+<div class="notice">このページは地震情報の確認を補助するものです。緊急地震速報や自治体・気象庁からの避難情報を代替するものではありません。身の安全を最優先にし、最新の公式発表を確認してください。<br>情報取得元：P2P地震情報 API（気象庁発表情報をもとにした配信）</div>
+</main>
+<footer>© BAINARI　|　地震情報は発表後に反映されるまで時間差が生じる場合があります。</footer>
+<script>
+const API='https://api.p2pquake.net/v2/jma/quake?limit=30';
+const feed=document.getElementById('feed'),state=document.getElementById('state');
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function scaleText(n){const map={10:'震度1',20:'震度2',30:'震度3',40:'震度4',45:'震度5弱',50:'震度5強',55:'震度6弱',60:'震度6強',70:'震度7',-1:'不明'};return map[n]||'情報あり';}
+function fmt(t){if(!t)return '発表時刻不明';const d=new Date(t);return isNaN(d)?esc(t):d.toLocaleString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});}
+function render(rows){const quakes=rows.filter(x=>x&&x.earthquake);if(!quakes.length){feed.innerHTML='<div class="empty">現在、表示できる地震情報はありません。</div>';return;}
+feed.innerHTML=quakes.map(x=>{const q=x.earthquake||{},h=q.hypocenter||{},s=q.maxScale;const label=scaleText(s);const mag=q.magnitude;const place=h.name||'震源地情報なし';const depth=h.depth!=null?'深さ '+h.depth+' km':'深さ情報なし';const m=mag!=null&&mag>=0?'M '+Number(mag).toFixed(1):'マグニチュード不明';const time=fmt(x.issue?.time||x.time);return '<article class="item"><div class="scale"><strong>'+esc(label.replace('震度',''))+'</strong><span>最大震度</span></div><div><div class="meta"><span>'+esc(time)+'</span><span class="tag">地震情報</span></div><div class="place">'+esc(place)+'</div><div class="detail">'+esc(m)+'　/　'+esc(depth)+'</div></div></article>';}).join('');}
+async function load(){state.textContent='情報を取得しています';try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();if(!Array.isArray(data))throw new Error('データ形式が正しくありません');render(data);state.textContent='最終確認 '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}catch(e){feed.innerHTML='<div class="empty">地震情報を取得できませんでした。通信状況を確認して、しばらくしてから再読み込みしてください。</div>';state.textContent='情報を取得できません';}}
+document.getElementById('refresh').addEventListener('click',load);load();setInterval(load,60000);
+</script>
+</body>
+</html>
