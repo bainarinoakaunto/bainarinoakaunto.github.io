@@ -43,15 +43,58 @@ footer{text-align:center;padding:25px;color:#8997a9;font-size:11px;border-top:1p
 </main>
 <footer>© BAINARI　|　地震情報は発表後に反映されるまで時間差が生じる場合があります。</footer>
 <script>
-const API='https://api.p2pquake.net/v2/history?codes=551&limit=30';
-const feed=document.getElementById('feed'),state=document.getElementById('state');
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function scaleText(n){const map={10:'震度1',20:'震度2',30:'震度3',40:'震度4',45:'震度5弱',50:'震度5強',55:'震度6弱',60:'震度6強',70:'震度7',-1:'不明'};return map[n]||'情報あり';}
-function fmt(t){if(!t)return '発表時刻不明';const d=new Date(t);return isNaN(d)?esc(t):d.toLocaleString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});}
-function render(rows){const quakes=rows.filter(x=>x&&x.earthquake);if(!quakes.length){feed.innerHTML='<div class="empty">現在、表示できる地震情報はありません。</div>';return;}
-feed.innerHTML=quakes.map(x=>{const q=x.earthquake||{},h=q.hypocenter||{},s=q.maxScale;const label=scaleText(s);const mag=q.magnitude;const place=h.name||'震源地情報なし';const depth=h.depth!=null?'深さ '+h.depth+' km':'深さ情報なし';const m=mag!=null&&mag>=0?'M '+Number(mag).toFixed(1):'マグニチュード不明';const time=fmt(x.issue?.time||x.time);return '<article class="item"><div class="scale"><strong>'+esc(label.replace('震度',''))+'</strong><span>最大震度</span></div><div><div class="meta"><span>'+esc(time)+'</span><span class="tag">地震情報</span></div><div class="place">'+esc(place)+'</div><div class="detail">'+esc(m)+'　/　'+esc(depth)+'</div></div></article>';}).join('');}
-async function load(){state.textContent='情報を取得しています';const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(API,{cache:'no-store',signal:controller.signal});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();if(!Array.isArray(data))throw new Error('データ形式が正しくありません');render(data.filter(x=>x&&x.code===551));state.textContent='最終確認 '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}catch(e){feed.innerHTML='<div class="empty">地震情報を取得できませんでした。時間をおいて再読み込みしてください。</div>';state.textContent=e&&e.name==='AbortError'?'情報取得がタイムアウトしました':'情報を取得できません';}finally{clearTimeout(timer);}}
-document.getElementById('refresh').addEventListener('click',load);load();setInterval(load,60000);
+(function(){
+'use strict';
+var feed=document.getElementById('feed');
+var state=document.getElementById('state');
+var button=document.getElementById('refresh');
+var busy=false;
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
+function scaleText(n){var map={10:'震度1',20:'震度2',30:'震度3',40:'震度4',45:'震度5弱',50:'震度5強',55:'震度6弱',60:'震度6強',70:'震度7',-1:'不明'};return map[n]||'不明';}
+function fmt(t){if(!t)return '発表時刻不明';var d=new Date(t);return isNaN(d.getTime())?esc(t):d.toLocaleString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});}
+function render(rows){
+ var quakes=rows.filter(function(x){return x&&x.earthquake;});
+ if(!quakes.length){feed.innerHTML='<div class="empty">現在、表示できる地震情報はありません。</div>';return;}
+ feed.innerHTML=quakes.map(function(x){
+  var q=x.earthquake||{},h=q.hypocenter||{},s=q.maxScale;
+  var label=scaleText(s),mag=q.magnitude,place=h.name||'震源地情報なし';
+  var depth=h.depth!=null&&h.depth>=0?'深さ '+h.depth+' km':'深さ情報なし';
+  var m=mag!=null&&mag>=0?'M '+Number(mag).toFixed(1):'マグニチュード不明';
+  var time=fmt((x.issue&&x.issue.time)||x.time);
+  return '<article class="item"><div class="scale"><strong>'+esc(label.replace('震度',''))+'</strong><span>最大震度</span></div><div><div class="meta"><span>'+esc(time)+'</span><span class="tag">地震情報</span></div><div class="place">'+esc(place)+'</div><div class="detail">'+esc(m)+'　/　'+esc(depth)+'</div></div></article>';
+ }).join('');
+}
+function request(url){
+ return new Promise(function(resolve,reject){
+  var xhr=new XMLHttpRequest();
+  xhr.open('GET',url,true);xhr.timeout=10000;
+  xhr.setRequestHeader('Accept','application/json');
+  xhr.onload=function(){if(xhr.status<200||xhr.status>=300){reject(new Error('HTTP '+xhr.status));return;}
+   try{var d=JSON.parse(xhr.responseText);if(!Array.isArray(d))throw new Error('JSON配列ではありません');resolve(d);}catch(e){reject(e);}
+  };
+  xhr.onerror=function(){reject(new Error('通信エラー（CORS・接続先を確認）'));};
+  xhr.ontimeout=function(){reject(new Error('10秒で応答がありません'));};
+  xhr.send();
+ });
+}
+async function load(){
+ if(busy)return;busy=true;button.disabled=true;state.textContent='情報を取得しています';
+ var stamp=Date.now();
+ try{
+  var rows;
+  try{rows=await request('https://api.p2pquake.net/v2/history?codes=551&limit=30&_='+stamp);}
+  catch(firstError){rows=await request('https://api.p2pquake.net/v2/jma/quake?limit=30&_='+stamp);}
+  render(rows);
+  state.textContent='最終確認 '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ }catch(e){
+  feed.innerHTML='<div class="empty">地震情報を取得できませんでした。<br>原因：'+esc(e&&e.message?e.message:'不明なエラー')+'<br>通信環境を確認して再読み込みしてください。</div>';
+  state.textContent='情報を取得できません';
+ }finally{busy=false;button.disabled=false;}
+}
+button.addEventListener('click',load);
+load();
+window.setInterval(load,60000);
+})();
 </script>
 </body>
 </html>
