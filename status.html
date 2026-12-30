@@ -1352,23 +1352,56 @@ footer{color:#aab8ca;}
 
 
 
-<style id="reference-white-black-design">
+
+<style id="final-light-readable-layout">
 html,body{background:#fff!important;color:#111!important}
 body{background:#fff!important;color:#111!important}
+main,section,.system-section{background:#fff!important;color:#111!important}
 header{background:#fff!important;color:#111!important;border-bottom:1px solid #e5e7eb!important;box-shadow:none!important}
-nav{background:#fff!important;border:1px solid #e1e5eb!important;box-shadow:0 2px 10px rgba(0,0,0,.06)!important}
-nav a{color:#111!important}
-.status-heading,.system-section-title,.service-title,.service-title a,.meta{color:#111!important}
-.status-card{background:#fff!important;color:#111!important;border:1px solid #dce2e9!important;border-radius:18px!important;box-shadow:0 4px 16px rgba(20,35,55,.09)!important}
-.service-title{font-size:17px!important;line-height:1.5!important;text-shadow:none!important}
-.service-icon{flex:0 0 36px!important}
-.service-status{font-weight:850!important}
+nav{background:#fff!important;border:1px solid #dfe4eb!important;box-shadow:0 2px 10px rgba(0,0,0,.06)!important}
+nav a,.status-heading,.system-section-title,.service-title,.service-title a,.meta,#system,#noTempSystemMsg,footer{color:#111!important}
+.monitoring-notice{background:#f7fafc!important;color:#111!important;border:1px solid #d8e0e8!important;border-left:4px solid #087f78!important}
+.monitoring-notice *,.monitoring-notice p{color:#222!important}
+.status-heading::after,.system-section-title::after{background:#d8e0e8!important}
+.status-heading-icon,.system-section-title::before{color:#087f78!important;background-color:#087f78}
+.status-card{background:#fff!important;color:#111!important;border:1px solid #dce2e9!important;border-radius:16px!important;box-shadow:0 4px 14px rgba(20,35,55,.08)!important}
+.status-card *:not(svg):not(path):not(.status-dot){text-shadow:none!important}
+.service-title{color:#111!important;font-size:17px!important;line-height:1.5!important;overflow-wrap:anywhere!important}
+.service-title a{color:#111!important}
+.service-status{font-weight:800!important}
+.status-card .service-status{background:#e5f7ef!important;color:#075b43!important;border:1px solid #9bd8bd!important}
+.status-card.warning .service-status{background:#fff4dc!important;color:#704500!important;border-color:#e8c77e!important}
+.status-card.error .service-status{background:#fde8ef!important;color:#9b1748!important;border-color:#ef9bb8!important}
+.status-card.maintenance .service-status{background:#eaf3ff!important;color:#174b82!important;border-color:#a9c9ee!important}
+.status-dot{color:#fff!important}
 .uptime-labels,.uptime-labels span{color:#333!important}
-.report-box{background:#fff!important;color:#111!important;border:1px solid #dce2e9!important;border-top:4px solid #087f78!important;box-shadow:0 8px 28px rgba(0,0,0,.14)!important;width:min(560px,calc(100vw - 28px))!important;right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;max-height:42vh;overflow:auto}
-.report-box h3{color:#111!important}.report-box p{color:#374151!important}.report-btn{background:#087f78!important;color:#fff!important}
-@media(max-width:700px){.status-grid{grid-template-columns:1fr!important;gap:18px!important}.status-card{padding:18px!important}.card-top{align-items:flex-start!important;flex-wrap:wrap!important}.service-title{flex:1 1 100%!important}.service-status{margin-left:42px!important}.uptime{gap:3px!important}.uptime span{height:20px!important}}
-</style>
-</head>
+.admin-filter{background:#f4f8f7!important;border:1px solid #d4e2df!important}
+.admin-filter-label,.filter-count{color:#183b36!important}
+.filter-button{background:#fff!important;border:1px solid #aac5bf!important;color:#173b35!important}
+.filter-button.active{background:#087f78!important;border-color:#087f78!important;color:#fff!important}
+.filter-empty{color:#333!important}
+.bar-tooltip{background:#fff!important;color:#111!important;border-color:#cbd5e1!important}
+.report-box{position:fixed!important;z-index:9999!important;right:18px!important;bottom:calc(18px + env(safe-area-inset-bottom))!important;width:min(390px,calc(100vw - 28px))!important;max-height:230px!important;overflow:auto!important;padding:16px!important;background:#fff!important;color:#111!important;border:1px solid #d5dde6!important;border-top:4px solid #087f78!important;border-radius:15px!important;box-shadow:0 8px 28px rgba(0,0,0,.18)!important}
+.report-box *{color:#111!important}
+.report-box h3{font-size:17px!important;line-height:1.4!important;color:#111!important;margin:0 24px 8px 0!important}
+.report-box p{font-size:13px!important;line-height:1.6!important;color:#374151!important;margin:0 0 12px!important}
+.report-box .close-btn,.report-box button.close-btn{color:#475569!important;background:transparent!important}
+.report-box .report-btn{display:block!important;width:100%!important;padding:12px 14px!important;text-align:center!important;background:#087f78!important;color:#fff!important;border:0!important;border-radius:10px!important;font-weight:800!important}
+.report-box .report-btn *{color:#fff!important}
+@media(max-width:700px){
+ .status-grid{grid-template-columns:1fr!important;gap:16px!important}
+ .status-card{padding:17px 15px!important}
+ .card-top{align-items:flex-start!important;flex-wrap:wrap!important;row-gap:10px!important}
+ .service-title{flex:1 1 100%!important}
+ .service-status{margin-left:42px!important}
+ .uptime{gap:3px!important}
+ .uptime span{height:19px!important}
+ .report-box{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:calc(100vw - 24px)!important;max-height:205px!important;padding:13px!important}
+ .report-box h3{font-size:16px!important}
+ .report-box p{font-size:12px!important;line-height:1.5!important}
+ .report-box .report-btn{padding:11px!important}
+}
+</style></head>
 
 
 <body>
