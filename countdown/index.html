@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#006F68">
+<title>年越しカウントダウン｜BAINARI</title>
+<link rel="icon" type="image/png" href="https://bainarinoakaunto.github.io/bainariweb/243101166.png">
+<link rel="stylesheet" href="/site-theme.css?v=20261226-4">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#f5f8fa;color:#173b4b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{height:64px;background:#006F68;display:flex;align-items:center;padding:0 max(20px,calc((100vw - 1100px)/2));}
+header a{color:#fff;text-decoration:none;font-weight:700}
+main{min-height:calc(100vh - 130px);display:flex;align-items:center;justify-content:center;padding:35px 18px}
+.panel{width:min(850px,100%);background:#fff;border:1px solid #dce8ec;border-radius:16px;padding:clamp(28px,6vw,64px) 22px;text-align:center;box-shadow:0 10px 35px rgba(20,55,70,.07)}
+.eyebrow{font-size:12px;letter-spacing:.22em;font-weight:800;color:#087b83}
+h1{font-size:clamp(27px,5vw,42px);margin:12px 0;color:#173b4b}
+.lead{color:#607581;line-height:1.8}
+#countdown{margin:38px 0 24px;display:flex;justify-content:center;gap:clamp(8px,2vw,22px);flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.unit{min-width:clamp(65px,13vw,130px);padding:18px 10px;background:#eef6f7;border-radius:10px}
+.num{display:block;font-size:clamp(27px,6vw,52px);font-weight:800;color:#006f68;line-height:1.2}
+.caption{display:block;margin-top:8px;font-size:12px;color:#607581}
+#message{font-weight:700;color:#006f68;min-height:1.5em}
+.back{display:inline-block;margin-top:24px;padding:12px 24px;border-radius:7px;background:#006f68;color:white;text-decoration:none;font-weight:700}
+footer{text-align:center;padding:22px;color:#71818a;font-size:12px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><a href="https://bainarinoakaunto.github.io/">BAINARI　/　Home</a></header>
+<main><section class="panel" aria-labelledby="title">
+<p class="eyebrow">NEW YEAR COUNTDOWN</p>
+<h1 id="title">新年まで、あと少し。</h1>
+<p class="lead">2027年の始まりまでの時間をお知らせします。<br>カウントダウンは日本時間（JST） 기준です。</p>
+<div id="countdown" role="timer" aria-live="off">
+<div class="unit"><span class="num" id="days">--</span><span class="caption">日</span></div>
+<div class="unit"><span class="num" id="hours">--</span><span class="caption">時間</span></div>
+<div class="unit"><span class="num" id="minutes">--</span><span class="caption">分</span></div>
+<div class="unit"><span class="num" id="seconds">--</span><span class="caption">秒</span></div>
+</div>
+<p id="message">新しい一年を迎える準備を。</p>
+<a class="back" href="https://bainarinoakaunto.github.io/">ホームページへ戻る</a>
+</section></main>
+<footer>© BAINARI</footer>
+<script>
+(function(){
+ const target=Date.UTC(2026,11,31,15,0,0);
+ const ids=["days","hours","minutes","seconds"];
+ function update(){
+  const left=target-Date.now();
+  if(left<=0){
+   document.getElementById("title").textContent="あけましておめでとうございます";
+   document.getElementById("countdown").innerHTML='<p class="num">2027</p>';
+   document.getElementById("message").textContent="2027年がスタートしました。";
+   clearInterval(timer);return;
+  }
+  const s=Math.floor(left/1000);
+  const values=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+  ids.forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,"0"));
+ }
+ update();const timer=setInterval(update,1000);
+})();
+</script>
+<script src="https://bainarinoakaunto.github.io/iroiro-group-Project/access-log.js" defer></script>
+</body></html>
