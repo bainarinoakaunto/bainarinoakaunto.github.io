@@ -1350,6 +1350,23 @@ footer{color:#aab8ca;}
 }
 </style>
 
+
+<style id="status-contrast-fix-v2">
+/* 文字のコントラストとスマートフォン表示を統一 */
+body{color:#f8fafc!important;background:#0b1220!important}
+.title,.status-heading,.system-section-title,.service-title,.service-title a{color:#f8fafc!important}
+.description{color:#d4deea!important}
+.meta,#system,.uptime-labels{color:#c0cede!important}
+.monitoring-notice{color:#e7eef8!important;background:#172438!important;border-color:#40536d!important}
+.monitoring-notice *{color:inherit}
+.status-card{background:#172438!important;border:1px solid #465a75!important}
+.service-title{font-size:clamp(15px,2vw,18px)!important;line-height:1.55!important;text-shadow:none!important}
+.service-status{font-weight:800!important}
+.uptime span.normal{background:#32c9a4!important}.uptime span.warning{background:#f4bd58!important}.uptime span.error{background:#ed83a9!important}.uptime span.maintenance{background:#8ab9ee!important}
+.report-box{width:min(560px,calc(100vw - 24px))!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;padding:16px!important;border:1px solid #40536d!important;border-top:4px solid #38bdf8!important;border-radius:14px!important;max-height: min(42vh,300px);overflow:auto}
+.report-box h3{font-size:18px!important;color:#7dd3fc!important}.report-box p{font-size:13px!important;line-height:1.65!important;color:#e2eaf4!important}.report-btn{padding:12px!important;background:#087f78!important;color:#fff!important}.close-btn{color:#e2eaf4!important}
+@media(max-width:700px){.status-card{padding:17px 16px 14px!important}.uptime{gap:2px!important}.uptime span{height:19px!important}.service-title{flex-basis:100%!important}.card-top{gap:10px!important}}
+</style>
 </head>
 
 
